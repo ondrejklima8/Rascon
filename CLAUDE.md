@@ -1,54 +1,27 @@
 # Rascon Construction — projekt
 
 ## Co je to
-Jednoduchý statický web (HTML/CSS/JS, žádný framework) pro českou stavební firmu Rascon construction s.r.o.
-Live: https://ondrejklima8.github.io/Rascon/
+Jednostránkový statický web (čisté HTML/CSS/JS, žádný framework ani build) pro stavební firmu RASCON Construction s.r.o. Verze 13.
+Live: https://ondrejklima8.github.io/Rascon/ (GitHub Pages z větve `main`)
 
 ## Soubory
-- `index.html` — jediná stránka (631 řádků)
-- `style.css` — veškeré styly (1243 řádků)
-- `main.js` — veškerá logika (456 řádků)
-- `img/` — složka s obrázky (není v gitu, musíš dodat lokálně)
+- `index.html` — celá stránka
+- `style.css` — veškeré styly
+- `main.js` — logika (úvodní animace, rotující slovo, karusel fotek, menu, přepínání jazyků, šipka nahoru/dolů)
+- `languages.js` — překlady: cs, en, de, hu, pl, sv
+- `assets/` — fotky realizací (webp v několika velikostech), loga klientů, font Geist (licence `OFL.txt`), logo `mark.svg`
 
-## Chybějící stránky (vedou na 404)
-- `sluzby-retail.html`
-- `sluzby-kancelare.html`
-- `sluzby-rezidence.html`
+## Sekce
+Úvod (hero) · karusel fotek · O nás · Služby (Retail, Stavby, Demolice, Interiéry) · Realizace (galerie/seznam) · Klienti · Kontakt · patička · cookies
 
-## Chybějící obrázky (složka img/ není v gitu)
-- `img/favicon.jpg`
-- `img/logo.png`
-- `img/clients/` — 17 log klientů: swarovski.jpg, hervis-sports.png, intersport.png, c-amp-a.svg, hamleys.jpg, lagard-re-paul.jpg, immofinanz.png, cpi-property-group.jpg, technopark.png, centrum-pivovar-d-n.jpg, central-most.jpg, es-te-design-amp-consulting.jpg, gemini-o-n-klinika.jpg, tipox.jpg, excipia.jpg, dehotel.jpg, umber-amp-co.jpg
+## Mobil (≤ 720 px)
+- Bez spodní lišty a bez tlačítka pro zvětšení fotky; fotka se zvětší klepnutím.
+- Vpravo dole jedna šipka: nahoře míří dolů a vede ke galerii, po 48 px posunu se otočí o 180° a vede nahoru.
+- Vlevo dole ikona cookies.
 
-## Design systém
-- Barvy: `--accent: #6B9AB8`, `--bg: #fbf8f2`, `--bg-panel: #0d1419`, `--text: #0a1420`
-- Fonty: DM Serif Display (nadpisy), DM Sans (text), JetBrains Mono (kódy/štítky)
-- Styl: "blueprint minimalism", světlé téma, mřížka na pozadí
-
-## Sekce v index.html (v pořadí)
-1. `site-nav` — navigace (fixed, hamburger menu na mobilu pod 860px)
-2. `#hero` — animovaný SVG půdorys + typewriter nadpis
-3. `#stats` — 3 countery (80+ projektů, 17+ let, CZ·SK·HU)
-4. `#about` — O nás (centrovaný text)
-5. `#services` — 3 service karty (Retail, Kanceláře, Rezidence)
-6. `#process` — 4kroková timeline
-7. `#clients` — grid 5×4 loga klientů (18 buněk, z toho 1 inline SVG = Forum Liberec)
-8. `#career` — kariéra
-9. `#contact` — 3 karty (telefon, email, fakturační údaje) + social strip
-10. footer
-11. cookie modal (FAB tlačítko vlevo dole)
-
-## Klíčové technické detaily
-- i18n: CS/EN přes JS dictionary v main.js, atributy `data-i18n` a `data-i18n-html`
-- Email ochrana: injektován JS za runtime (atributy `data-email-user`, `data-email-domain`)
-- Scroll animace: třída `.reveal` + IntersectionObserver v main.js
-- Countery: atribut `data-count-to` na `<span>`
-- Mobilní menu: id=`mobile-menu`, toggle id=`mobile-toggle`
-- Breakpointy: 1100px, 1024px, 860px (hamburger), 720px
+## Pohyb
+`?motion=off` v URL nebo systémové „omezit pohyb“ vypne animace.
 
 ## Kontakt firmy
-- Tel: +420 739 316 574
-- Email: info@rascon.cz
-- Adresa: Hlučkova 813/12, Praha 9 — Letňany, 199 00
-- IČO: 14280299, DIČ: CZ14280299
-- Sociální sítě: Facebook, LinkedIn, Instagram (@rascon_construction)
+- Tel: +420 739 316 574 · Email: info@rascon.cz
+- Hlučkova 813/12, Praha 9 — Letňany, 199 00 · IČO 14280299 · DIČ CZ14280299
