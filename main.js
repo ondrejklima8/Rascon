@@ -2,23 +2,31 @@
 // Preserve v6's two-step transition. Swap text only when the old word is invisible.
 const rotatingWord = document.getElementById('rotating-word');
 let words = ['důvěře.', 'férovosti.', 'odbornosti.', 'termínech.'];
-// The normal page follows the device. A direct animation preview can opt in via its URL.
+// On small or touch screens with reduced motion, reveal each part in place.
 const motionPreference=(()=>{
  const system=matchMedia('(prefers-reduced-motion: reduce)');
- const root=document.documentElement;
+ const mobile=matchMedia('(max-width:720px), (pointer:coarse)');
  const mode=new URL(location.href).searchParams.get('motion');
+ const root=document.documentElement;
  const state=new EventTarget();
- function setMotion(disabled){
-   const previous=state.matches;
-   state.matches=disabled;
-   root.dataset.motion=disabled?'off':'on';
-   if(disabled || system.matches)root.classList.remove('intro');
-   if(previous!==undefined && previous!==disabled)state.dispatchEvent(new Event('change'));
+ function sync(){
+   const reduced=system.matches && mode!=='on';
+   const gentle=reduced && mobile.matches && mode!=='off';
+   const disabled=mode==='off'||(reduced&&!gentle);
+   const next=disabled?'off':gentle?'gentle':'on';
+   const previous=root.dataset.motion;
+   state.matches=disabled||gentle;
+   state.gentle=gentle;
+   state.autoplay=!disabled;
+   root.dataset.motion=next;
+   if(disabled||system.matches)root.classList.remove('intro');
+   if(previous && previous!==next)state.dispatchEvent(new Event('change'));
  }
- setMotion(mode==='off'||(mode!=='on'&&system.matches));
- const followSystem=()=>setMotion(system.matches);
- if(system.addEventListener)system.addEventListener('change',followSystem);
- else system.addListener(followSystem);
+ sync();
+ for(const query of [system,mobile]){
+   if(query.addEventListener)query.addEventListener('change',sync);
+   else query.addListener(sync);
+ }
  return state;
 })();
 
@@ -26,12 +34,12 @@ let wordIndex = 0, rotationTimer, transitionTimer;
 
 function scheduleRotation(delay = 2790) {
   clearTimeout(rotationTimer);
-  if (!motionPreference.matches && !document.hidden) {
+  if (motionPreference.autoplay && !document.hidden) {
     rotationTimer = setTimeout(rotateWord, delay);
   }
 }
 function rotateWord() {
-  if (motionPreference.matches || document.hidden) return;
+  if (!motionPreference.autoplay || document.hidden) return;
   rotatingWord.classList.add('leaving');
   transitionTimer = setTimeout(() => {
     wordIndex = (wordIndex + 1) % words.length;
@@ -46,7 +54,7 @@ function resetRotation() {
   clearTimeout(rotationTimer);
   clearTimeout(transitionTimer);
   rotatingWord.classList.remove('leaving', 'arriving');
-  if (motionPreference.matches) {
+  if (!motionPreference.autoplay) {
     wordIndex = 0;
     rotatingWord.textContent = words[0];
   } else {
@@ -262,84 +270,6 @@ window.addEventListener('scroll',updatePhoto,{passive:true});
 window.addEventListener('resize',updatePhoto);
 motionPreference.addEventListener('change',updatePhoto);
 
-// The pendants and the heading can be in separate columns or stacked.
-// Position beams using the projected SVG lens coordinates and the actual type.
-function interiorLights(){
-  const section=$('.trades'),label=$('#service-3 span'),svg=$$('.sketch')[3];
-  const lenses=$$('[data-light]',svg);
-  const local=$$('.local-light',svg);
-  const shades=$$('.lamp-shade',svg);
-  const layer=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  layer.classList.add('light-field');
-  layer.setAttribute('aria-hidden','true');
-  layer.setAttribute('focusable','false');
-  layer.innerHTML=`<defs>
-    <linearGradient id="spill" x1="0" x2="1" y1="0" y2="0">
-      <stop stop-color="#ffed58" stop-opacity=".75"/><stop offset=".20" stop-color="#ffe453" stop-opacity=".24"/>
-      <stop offset=".68" stop-color="#ffe782" stop-opacity=".12"/><stop offset=".86" stop-color="#fff28a" stop-opacity=".17"/>
-      <stop offset="1" stop-color="#ffdf4f" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="bounce"><stop stop-color="#fff372" stop-opacity=".54"/><stop offset=".52" stop-color="#ffdb29" stop-opacity=".21"/><stop offset="1" stop-color="#ffd900" stop-opacity="0"/></radialGradient>
-    <filter id="feather-ray" x="-.18" y="-.55" width="1.36" height="2.1" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3" /></filter>
-  </defs>
-  <g fill="url(#spill)" filter="url(#feather-ray)"><path/><path/></g>
-  <ellipse fill="url(#bounce)"/>`;
-  section.append(layer);
-  const glow=$('ellipse',layer), beams=$$('path',layer);
-  const angles=[0,0];
-  let progress=0,lastPaint=-1;
-  function geometry(){
-    const area=section.getBoundingClientRect(),title=label.getBoundingClientRect();
-    const cx=title.x-area.x+title.width*.48,cy=title.y-area.y+title.height*.5;
-    const mobile=area.width<=720;
-    layer.setAttribute('viewBox','0 0 '+area.width+' '+area.height);
-    for(const [key,value] of Object.entries({cx,cy,rx:title.width*.78,ry:title.height*1.03}))glow.setAttribute(key,value);
-    lenses.forEach((g,i)=>{
-      const m=g.getScreenCTM();
-      if(!m)return;
-      const x=m.e-area.left,y=m.f-area.top;
-      const target=cx+(i===0?-.22:.22)*title.width;
-      const dx=target-x,dy=cy-y,length=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI;
-      angles[i]=angle-90;
-      const width=mobile?title.width*.36:title.height*.9;
-      const beam=beams[i];
-      beam.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
-      const nose=length+width*1.22;
-      beam.setAttribute('d','M0 -3L'+nose+' '+(-width)+'V'+width+'L0 3Z');
-    });
-    lastPaint=-1;
-  }
-  function show(n){
-    progress=n;
-    if(lastPaint===n)return;
-    if(n>0&&lastPaint<=0)geometry();
-    lastPaint=n;
-    layer.style.opacity=n*(innerWidth<=720 ? .74 : .89);
-    layer.style.visibility=n>0?'visible':'hidden';
-    local.forEach(node=>node.setAttribute('opacity',(1-.70*n).toFixed(3)));
-    shades.forEach((node,i)=>node.setAttribute('transform','rotate('+(angles[Math.floor(i/2)]*.84*n).toFixed(2)+' 0 -7)'));
-    const strength=n*n*(3-2*n);
-    glow.setAttribute('opacity',strength*.66);
-    if(n>0){
-      label.style.color='rgb('+Math.round(251+4*strength)+','+Math.round(248-7*strength)+','+Math.round(242-82*strength)+')';
-      label.style.textShadow='0 0 .28em rgba(255,221,56,'+(.58*strength)+'),0 0 .86em rgba(255,218,49,'+(.37*strength)+')';
-    }else{
-      label.style.removeProperty('color');
-      label.style.removeProperty('text-shadow');
-    }
-  }
-  function reflow(){if(progress>0){geometry();show(progress)}}
-  if('ResizeObserver' in window){
-    const resize=new ResizeObserver(reflow);
-    [section,label,svg,$('.trade-side')].forEach(el=>resize.observe(el));
-  }
-  window.addEventListener('resize',reflow);
-  section.addEventListener('transitionend',e=>{if(e.propertyName==='grid-template-rows'||e.target===svg)reflow()});
-  show(0);
-  return {show,reflow};
-}
-const spill=interiorLights();
-
 // Thin warm-air currents. Every point moves up and drifts with altitude.
 function chimneyPlume(node){
   const paths=$$('path',node);
@@ -386,8 +316,13 @@ function assembly(svg,kind) {
       if(piece.previous===u)continue;
       piece.previous=u;
       if(u===0){el.setAttribute('opacity','0');continue}
-      const flight=(1-u)**3*(1+2*u);
       if(u===1){el.removeAttribute('opacity');el.removeAttribute('transform');continue}
+      if(motionPreference.gentle){
+        el.removeAttribute('transform');
+        el.setAttribute('opacity',eased(u).toFixed(3));
+        continue;
+      }
+      const flight=(1-u)**3*(1+2*u);
       el.setAttribute('opacity',eased(clamp(u*2.35)).toFixed(3));
       el.setAttribute('transform','translate('+(x*flight).toFixed(2)+' '+(y*flight).toFixed(2)+')');
     }
@@ -403,7 +338,11 @@ function assembly(svg,kind) {
   function paint(time,still=false){
     const t=Math.max(0,Math.min(time,length));
     stage(kind===2?Math.min(7.12,8.17-t):t);
-    if(kind===3)spill.show(eased(clamp((t-6.1)/1.14)));
+    if(smoke && motionPreference.gentle && !still){
+      smoke(2.45);
+      chimney.setAttribute('opacity',eased(clamp((time-5.22)/1.3)).toFixed(3));
+      return time>=6.52;
+    }
     if(smoke)smoke(still?2.45:time-5.22);
     return !smoke&&time>=length;
   }
@@ -425,7 +364,7 @@ function playDrawing(button,models,hero=false){
   let current=0,visible=false,paused=false,enabled=true,frame=0,last=null;
   let delay=hero && document.documentElement.classList.contains('intro')?1.26:hero?0:.35;
   let elapsed=0,manual=false,done=false;
-  const reduced=()=>motionPreference.matches&&!manual;
+  const reduced=()=>!motionPreference.autoplay&&!manual;
   function describe(){
     const code=document.documentElement.lang;
     const names=animationNames[code]||animationNames.cs;
@@ -454,7 +393,6 @@ function playDrawing(button,models,hero=false){
   function choose(i,active){
     if(i===current && active===enabled){describe();return}
     const restart=current!==i||!enabled;
-    if(current===3)spill.show(0);
     current=i;enabled=active;
     if(restart){
       elapsed=0;delay=.3;paused=false;manual=false;done=false;
@@ -482,7 +420,7 @@ function playDrawing(button,models,hero=false){
   document.addEventListener('visibilitychange',update);
   motionPreference.addEventListener('change',()=>{
     manual=false;paused=false;done=false;elapsed=0;delay=hero?0:.18;
-    if(!motionPreference.matches)models[current].paint(0);
+    if(motionPreference.autoplay)models[current].paint(0);
     update();
   });
   models[0].paint(0);update();
@@ -699,7 +637,6 @@ function fitHeadings(){
   if(narrow.matches)sizeLine($('.hero-claim'),[locale.claim.join('')],$('.hero-categories').clientWidth*.99);
   else $('.hero-claim').style.fontSize='';
   updatePhoto();
-  spill.reflow();
 }
 const tag=(name,value)=>{const el=document.createElement(name);if(value)el.textContent=value;return el};
 const aria=(sel,label)=>$$(sel).forEach(el=>el.setAttribute('aria-label',label));
