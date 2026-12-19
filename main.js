@@ -306,7 +306,7 @@ function assembly(svg,kind) {
     }
   }
   // Only the demolition scene runs the shop sequence in reverse.
-  const length=[7.12,6.85,9.78,7.36][kind]||5.8;
+  const length=[7.12,6.85,9.78][kind]||5.8;
   function paint(time){
     const t=Math.max(0,Math.min(time,length));
     stage(kind===2?Math.min(7.12,8.17-t):t);
@@ -527,8 +527,8 @@ function updateDrawing(i) {
   roomMotion.choose(i,chosenTrade!==-1);
   sketches.forEach((s,j) => s.classList.toggle('current',i===j));
   $('.number').textContent = String(i+1).padStart(2,'0');
-  planButton.style.setProperty('--length',((i+1)*25)+'%');
-  const next = chosenTrade===-1 ? i : (i+1)%4;
+  planButton.style.setProperty('--length',((i+1)*100/trades.length)+'%');
+  const next = chosenTrade===-1 ? i : (i+1)%trades.length;
   planButton.setAttribute('aria-label',locale.ui[13]+' – '+locale.services[next]);
 }
 function selectTrade(i) {
@@ -569,15 +569,16 @@ trades.forEach((trade,i) => {
     }
   });
   button.addEventListener('keydown',e=>{
-    const jump={ArrowDown:(i+1)%4,ArrowUp:(i+3)%4,Home:0,End:3}[e.key];
+    const jump={ArrowDown:(i+1)%trades.length,ArrowUp:(i+trades.length-1)%trades.length,Home:0,End:trades.length-1}[e.key];
     if(jump===undefined)return;
     e.preventDefault();
     $('button',trades[jump]).focus();
   });
 });
-planButton.addEventListener('click',()=>selectTrade(chosenTrade===-1?drawn:(chosenTrade+1)%4));
+planButton.addEventListener('click',()=>selectTrade(chosenTrade===-1?drawn:(chosenTrade+1)%trades.length));
 const requestedView=new URL(location.href).searchParams.get('sluzba');
-selectTrade(Math.max(0,['retail','stavby','demolice','interiery'].indexOf(requestedView)));
+const serviceIds=['retail','stavby','demolice'];
+selectTrade(Math.max(0,serviceIds.indexOf(requestedView==='interiery'?'stavby':requestedView)));
 
 // Keep the first line and the space for the second line fixed during rotation.
 const meter=document.createElement('span');
@@ -602,8 +603,8 @@ function fitHeadings(){
   const hero=$('.hero h1'), w=hero.clientWidth;
   sizeLine(hero,[locale.title,words[0]],w*(narrow.matches ? .988 : .944));
   fitWord();
-  const categories=$('.hero-categories');
-  sizeLine(categories,[categories.textContent],categories.clientWidth,3.8);
+  const coverage=$('.stats .coverage');
+  sizeLine($('strong',coverage),[locale.stats[3][0]],coverage.clientWidth*.98);
   const title=$('.trade-title'), titleBox=$('.trade-side');
   sizeLine(title,[locale.serviceTitle+'.'],narrow.matches?titleBox.clientWidth-$('.blueprint').offsetWidth-12:titleBox.clientWidth*.946);
   const about=$('.about h2');
@@ -611,8 +612,8 @@ function fitHeadings(){
   const heading=$('#client-heading');
   sizeLine(heading,[heading.textContent],heading.clientWidth);
   const portfolio=$('.projects-head h2');
-  sizeLine(portfolio,[locale.work[0]+'.'], $('.projects-head').clientWidth);
-  if(narrow.matches)sizeLine($('.hero-claim'),[locale.claim.join('')],$('.hero-categories').clientWidth*.99);
+  sizeLine(portfolio,[locale.work[0]+'.'],portfolio.clientWidth);
+  if(narrow.matches)sizeLine($('.hero-claim'),[locale.claim.join('')],hero.clientWidth*.99);
   else $('.hero-claim').style.fontSize='';
   updatePhoto();
 }
@@ -637,9 +638,7 @@ function setLocale(code,save=false){
   $('#client-heading').replaceChildren(clientTitles[code][1],tag('span','.'));
   clientLinks.forEach(btn=>btn.setAttribute('aria-label',t.ui[10]+' '+$('img',btn).alt));
   $$('.section .label').forEach((el,i)=>el.replaceChildren(el.querySelector('span'),' '+t.nav[i]));
-  const categories=$('.hero-categories');
-  categories.replaceChildren();
-  t.services.forEach((s,i)=>{if(i)categories.append(' ',tag('i','/'),' ');categories.append(s)});
+  setText('.hero-intro',t.intro);
   setText('.hero h1>span:first-child b',t.title);
   words=t.words;
   if(save){
@@ -662,7 +661,6 @@ function setLocale(code,save=false){
   });
   setText('.scope p',t.scope);
   setText('.scope p+p',t.team);
-  setText('.scale',t.scale);
   aria('.trades',t.nav[1]);
   $('.trade-title').replaceChildren(t.serviceTitle,tag('span','.'));
   trades.forEach((item,i)=>{

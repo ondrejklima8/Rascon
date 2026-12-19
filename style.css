@@ -78,8 +78,7 @@ header::after {content:"";position:absolute;height:1px;left:var(--edge);right:va
 
 /* The heading keeps the same two baselines for all four values. */
 .hero {padding-top:clamp(32px,3.35vw,76px);padding-bottom:clamp(34px,3vw,74px)}
-.hero-categories {text-align:right}
-.hero-categories i {font-style:normal;color:var(--blue);font-weight:700;margin:0 .55em}
+.hero-intro {color:#456780;font-size:clamp(16px,1.42vw,30px);line-height:1.32;letter-spacing:-.018em;font-weight:485;text-wrap:balance}
 .hero-main {display:flex;align-items:center;justify-content:space-between;margin-top:1.15vw}
 .hero h1 {font-size:12vw;line-height:.98;font-weight:620;letter-spacing:-.033em;white-space:nowrap;margin-left:-.043em;word-spacing:.008em}
 .hero h1 b {font-weight:inherit;display:block}
@@ -127,7 +126,7 @@ h2 span {color:var(--blue)}
 .about,.contact {display:grid;grid-template-columns:32% minmax(0,1fr);padding-block:clamp(54px,6.1vw,136px)}
 .about .label,.contact .label {padding-top:.7vw}
 .story h2,.brief h2 {font-size:clamp(42px,6.1vw,135px);line-height:1.04;letter-spacing:-.044em;text-wrap:balance}
-.story p,.brief p,.scale {max-width:34em;font-size:clamp(16px,1.58vw,28px);line-height:1.46;letter-spacing:-.02em;text-wrap:pretty}
+.story p,.brief p {max-width:34em;font-size:clamp(16px,1.58vw,28px);line-height:1.46;letter-spacing:-.02em;text-wrap:pretty}
 .story p,.brief p {margin-top:1.25em}
 .story h2+p {margin-top:clamp(24px,2.45vw,55px)}
 /* Architectural elevations share one ground line and reflow in pairs on phones. */
@@ -135,31 +134,29 @@ h2 span {color:var(--blue)}
 .stats li {min-width:0}
 .stats .elevation {pointer-events:none;-webkit-user-select:none;user-select:none}
 .elevation {width:100%;height:auto;color:#477a99}
+.coverage-scene {overflow:visible}
+.stats .coverage strong {white-space:nowrap}
 .stats .tally {position:relative;margin:.23em 4% 0;font-size:min(4.2vw,96px);line-height:1.04;font-weight:555;letter-spacing:-.05em}
 .stats span {display:block;margin:.56em auto 0;max-width:22em;padding-inline:5%;font-size:clamp(14px,1.28vw,24px);line-height:1.36;letter-spacing:-.018em;font-weight:525;text-wrap:balance;overflow-wrap:anywhere}
+.stats .coverage {display:grid;align-items:center;min-height:1.04em}
 .tally strong,.tally b {display:block;font:inherit;letter-spacing:inherit}
 .tally b {position:absolute;inset:0;pointer-events:none;user-select:none;font-variant-numeric:tabular-nums}
 .tally b:empty {display:none}
-@media (hover:hover) and (pointer:fine) and (min-width:721px){
- .stats .country-code {transition:opacity .2s,translate .32s var(--ease);translate:0 3px}
- .stats li:not(.drawing-in):hover .country-code {opacity:1;translate:0}
- .stats .location + .location .country-code {transition-delay:60ms}
- .stats .location + .location + .location .country-code {transition-delay:120ms}
-}
-html[data-motion="off"] .stats .country-code {translate:none}
+.stats.restored :is(.tally,strong,span) {opacity:1!important;transform:none!important}
+.stats.restored .tally b {display:none}
+.stats.restored .measure path {stroke-dasharray:none!important;clip-path:none!important}
 @media print {
- .stats :is(g,path,svg,.tally,strong,span) {opacity:1!important;transform:none!important;stroke-dasharray:none!important;fill-opacity:1!important;clip-path:none!important}
- .stats :is(.doorway,.glint,.streetlight,.impact,.country-code,.tally b) {display:none}
+ .stats :is(g,path,svg,.tally,strong,span) {opacity:1!important;stroke-dasharray:none!important;fill-opacity:1!important;clip-path:none!important}
+ .stats :is(.tally,.pin,.fascia,.slab,.awning,.door,.trolley,.hoist,.rope,.hook,.notch,.sapling) {transform:none!important}
+ .stats :is(.doorway,.glint,.streetlight,.impact,.tally b) {display:none}
 }
 .scope {width:87%;max-width:34em;margin-top:clamp(18px,1.8vw,40px);font-size:clamp(16px,1.33vw,26px);line-height:1.46;letter-spacing:-.015em;text-wrap:pretty}
 .scope p:first-child {font-size:clamp(22px,2.1vw,44px);line-height:1.17;font-weight:550;letter-spacing:-.034em;text-wrap:balance}
 .scope p+p {margin-top:.85em}
-.projects-head {display:grid;grid-template-columns:1fr auto;align-items:end;gap:clamp(18px,1.9vw,44px) 4vw;margin:2vw 0 3.2vw}
-.projects-head h2 {grid-column:1/-1}
-.scale {max-width:40em}
+.projects-head {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2vw 4vw;margin:2vw 0 3.2vw}
 .projects-head h2 {font-size:clamp(48px,8.75vw,199px);line-height:1.08;letter-spacing:-.043em}
 .view-switch,.view-switch button {display:flex;align-items:center;font-size:var(--caption);font-weight:525;letter-spacing:-.025em}
-.view-switch {gap:1.8em;padding-bottom:.3vw}
+.view-switch {gap:1.8em;padding-bottom:max(0px,1.2vw - 10px)}
 .view-switch button {padding:12px 0;gap:9px;color:#575e63;transition:color .25s}
 .view-switch svg {width:1em;height:1em}
 .view-switch button[aria-pressed=true],.view-switch button:hover {color:var(--ink)}
@@ -236,7 +233,6 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto}
   .hero-main {margin-top:24px}
   .hero-foot {margin-top:27px}
   .hero-claim {font-size:20px}
-  .hero-categories i {margin:0 .35em}
   .about {grid-template-columns:26% minmax(0,1fr)}
   .stage {height:58vw}
   .projects-head {margin:22px 0 36px}
@@ -260,7 +256,6 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto}
   .nav a::after {height:1px;background:var(--line);transform:none}
   .nav a:last-child::after {display:none}
   .hero {position:relative;padding-block:31px 25px}
-  .hero-categories {font-size:clamp(9px,2.52vw,11px);letter-spacing:.034em}
   .hero-main {display:block;margin-top:27px}
   .hero h1 {font-size:16.8vw;line-height:1.04}
   .word-line {height:1.04em}
@@ -328,7 +323,6 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto}
 @media(max-width:370px) {
   .mobile-toggle {width:36px}
   .footer {font-size:10px}
-  .hero-categories i {margin:0 .24em}
   .contact-link {font-size:12px}
 }
 @media(min-width:541px) and (max-width:720px) {
@@ -343,7 +337,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto}
   .intro-name>svg:first-child path {transform-box:fill-box;transform-origin:center;animation:stripes .65s calc(var(--i) * .017s) var(--ease) both}
   .intro-name>svg:first-child path:nth-child(n+14) {animation-name:bars}
   .intro-name .name {filter:brightness(0) invert(98%) sepia(6%);animation:brand-type .64s .2s var(--ease) both}
-  .intro .hero h1 b,.intro .hero-foot,.intro .hero-categories {animation:headline-in .76s 1.15s var(--ease) both}
+  .intro .hero h1 b,.intro .hero-foot,.intro .hero-intro {animation:headline-in .76s 1.15s var(--ease) both}
   .intro .hero h1 .word-in {animation-delay:1.24s}
   .intro .hero-foot {animation-delay:1.29s}
   .nav.open {animation:headline-in .32s var(--ease)}
@@ -430,7 +424,6 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto}
   .locale svg{display:none}
   .mobile-toggle{width:34px}
   .logo{font-size:clamp(19px,5.6vw,27px)}
-  .hero-categories{font-size:clamp(9px,2.52vw,11px);white-space:nowrap;letter-spacing:.015em}
   .hero h1{width:100%}
   .hero-claim{line-height:1.36}
   .hero-foot .link{max-width:47%;line-height:1.25}
@@ -469,7 +462,7 @@ dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto}
 .sketch path {vector-effect:non-scaling-stroke}
 .step {display:flex;align-items:center;gap:11px;font-size:var(--small);font-weight:570;letter-spacing:.055em;font-variant-numeric:tabular-nums;margin-top:0}
 .step .rule {width:4.7vw;background:#0d14194d;height:1px;display:block;position:relative}
-.step .rule::before {content:'';position:absolute;inset:-.5px auto auto 0;background:var(--ink);height:2px;width:var(--length,25%);transition:width .5s var(--ease)}
+.step .rule::before {content:'';position:absolute;inset:-.5px auto auto 0;background:var(--ink);height:2px;width:var(--length,33.333%);transition:width .5s var(--ease)}
 .step svg {margin-left:.36em;width:1.7em;height:1.7em;transition:translate .4s var(--ease)}
 .blueprint:hover .step svg {translate:5px 0}
 .trade-list {border-top:1px solid var(--rule);min-width:0}
@@ -757,14 +750,13 @@ html[data-motion="off"] .reveal.waiting{opacity:1;transform:none}
  header .contact-link .arrow{display:block;color:#487b99;width:15px;height:15px}
  header .mobile-toggle{width:30px}
  header .mobile-toggle i{width:25px}
- .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'kinds' 'title' 'claim' 'drawing';padding:clamp(22px,6.6vw,36px) var(--edge) 10px;justify-items:start;align-items:center}
+ .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'kinds' 'title' 'claim' 'drawing';padding:clamp(16px,5.1vw,30px) var(--edge) 8px;justify-items:start;align-items:center}
  .hero-main,.hero-foot{display:contents}
- .hero-categories{grid-area:kinds;text-align:left;width:100%;font-size:clamp(10px,2.7vw,13px);letter-spacing:.03em;line-height:1.4}
- .hero-categories i{margin:0 .49em}
- .hero h1{grid-area:title;font-size:min(17vw,106px);width:100%;min-width:0;margin:clamp(17px,4.7vw,30px) 0 0 -.046em;line-height:1.01}
+ .hero-intro{grid-area:kinds;width:100%;font-size:clamp(14px,3.8vw,18px);line-height:1.28}
+ .hero h1{grid-area:title;font-size:min(17vw,106px);width:100%;min-width:0;margin:clamp(12px,3.65vw,26px) 0 0 -.046em;line-height:1.01}
  .word-line{height:1.01em}
  .hero-claim{grid-area:claim;min-width:0;margin-top:clamp(14px,4.3vw,24px);font-size:clamp(17px,4.85vw,27px);line-height:1.31}
- .hero .model.motion{grid-area:drawing;position:relative;inset:auto;justify-self:center;width:clamp(186px,min(64vw,35svh),330px);margin:clamp(16px,4vw,25px) 0}
+ .hero .model.motion{grid-area:drawing;position:relative;inset:auto;justify-self:center;width:clamp(186px,min(64vw,35svh),330px);margin:clamp(10px,3vw,20px) 0}
  .model .motion-status{bottom:3%;right:-6%;opacity:0}
  .model.motion:hover .motion-status,.model.motion.finished:focus:not(:focus-visible):not(:hover) .motion-status{opacity:0}
  .model.motion.paused .motion-status,.model.motion:focus-visible .motion-status{opacity:1}
@@ -789,7 +781,6 @@ html[data-motion="off"] .reveal.waiting{opacity:1;transform:none}
  header .contact-link .arrow{display:none}
  header .mobile-toggle{width:26px}
  header .locale{font-size:13px}
- .hero-categories i{margin:0 .32em}
 }
 @media(max-width:720px) and (max-height:665px){
  :root{--head:59px}

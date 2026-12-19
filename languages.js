@@ -5,27 +5,26 @@ cs: {
  nav:['O nás','Služby','Realizace','Kontakt'],
  title:'Stavíme na',words:["důvěře.","zkušenostech.","lidech.","přípravě."],
  claim:['Hledáme ','řešení',', ne výmluvy.'],
+ intro:"Generální dodavatel pro retail, kanceláře a průmyslové prostory",
  about:[
   "Stavby známe",
   "z obou stran",
-  "Část našeho týmu dřív řídila výstavbu a přestavby prodejen přímo na straně obchodních řetězců. Dnes jako generální dodavatel působíme po celé České republice a zakázky jsme realizovali i na Slovensku a v Maďarsku.",
-  "Víme, jak to chodí ve velkých firmách – schvalování změn má své procesy, a proto s ním v harmonogramu počítáme předem. Když termín reálně nedává smysl, řekneme vám to na rovinu hned na začátku."
+  "Roky jsme na straně obchodních řetězců řídili výstavbu, přestavby i provoz prodejen. Dnes jako dodavatel působíme po celé České republice.",
+  "Víme, co všechno musí v rámci projektu projít schválením, a počítáme s tím už při plánování stavby. Když zadání nebo termín nesedí, řekneme vám to na rovinu hned na začátku."
  ],
  stats:[
   [yearsOfExperience,"Let zkušeností týmu"],
   ["2022","Založeno"],
   ["83","Dokončených projektů"],
-  ["3","Země"]
+  ["Celá ČR","Působnost po celé republice"]
  ],
- serviceTitle:'Co děláme',services:["Retail","Stavby","Demolice","Interiéry"],
- scope:"Převezmeme celou stavbu nebo jen část prací.",
- team:"Máme vlastní stavební tým a na specializované práce si přibíráme subdodavatele, kteří se nám už osvědčili.",
- scale:"Můžete se na nás obrátit i s úpravou malé prodejny o 50 m². Na projektu o celkové ploše zhruba 20 000 m² jsme měli na starosti podlahy a úpravy food courtu.",
+ serviceTitle:'Co děláme',services:["Retail","Stavby","Demolice"],
+ scope:"Přebíráme kompletní realizace na klíč i samostatné etapy.",
+ team:"Zajišťujeme veškeré stavební a technologické profese – stavíme vlastním týmem a na specializované činnosti nasazujeme dlouhodobě ověřené subdodavatele.",
  answers:[
-  "Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Stavíme nové prodejny a přestavujeme ty stávající i za plného provozu obchodního centra. S jeho správou domlouváme zásobování, hlučné práce i noční směny.",
-  "Měníme dispozice kanceláří a průmyslových prostor. Stavíme příčky a podle nového rozmístění pracovišť upravujeme elektroinstalaci a vzduchotechniku. Kompletně rekonstruujeme i šatny a sociální zařízení.",
-  "Bouráme příčky, demontujeme zařízení a vyklízíme celé provozy. Jednotky uvádíme do stavu Shell & Core přesně podle technických podmínek pronajímatele – od vybourání podlah na požadovanou výšku až po šetrnou demontáž nájemnických rozvodů a vzduchotechniky.",
-  "Montujeme podhledy, pokládáme podlahy, instalujeme osvětlení a v obchodech osazujeme prodejní pulty. Už při přípravě podkladu hlídáme, aby na sebe různé podlahové krytiny navázaly v jedné rovině."
+  "Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Stavíme nové obchodní jednotky na klíč a přestavujeme stávající prodejny i za plného provozu centra. Řešíme kompletní stavbu, všechny technologie i finální interiér podle standardů značky. Se správou centra domlouváme zásobování, hlučné práce i noční směny.",
+  "Realizujeme rekonstrukce a stavební úpravy kanceláří, průmyslových prostor, šaten i sociálních zařízení. Přebíráme dispoziční změny, suchou výstavbu, elektroinstalaci, vzduchotechniku, ZTI i veškeré dokončovací práce včetně podlah, podhledů a osvětlení.",
+  "Máme vlastní pracovníky i mechanizaci na bourací práce, demontáže technologií a vyklízení celých provozů. Jednotky uvádíme do stavu Shell & Core podle technických podmínek pronajímatele – včetně vybourání podlah na požadovanou výšku a šetrné demontáže nájemnických rozvodů i vzduchotechniky."
  ],
  work:['Naše práce','Galerie','Seznam'],
  contact:{
@@ -45,33 +44,32 @@ cs: {
  ['Výstavba pekárny · Liberec','Výstavba pekárny pro Lagardère na libereckém nádraží.'],
  ['Demolice eskalátoru · Praha','Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze.']],
  ui:["Přejít na obsah","Úvod","Hlavní navigace","Menu","Zavřít menu","Zobrazit celou fotografii","Předchozí fotografie","Další fotografie","Fotografie realizací","Zobrazení realizací","Zobrazit realizaci","Detail realizace","Zavřít detail","Další služba","Čas pořízení snímku","Jazyk","Karusel"],
- description:"Stavíme a přestavujeme prodejny, upravujeme kanceláře a průmyslové prostory po celém Česku. Zajišťujeme demolice, předání ve stavu Shell & Core i dokončení interiérů."
+ description:"Generální dodavatel pro retail, kanceláře a průmyslové prostory po celé ČR. Stavíme prodejny na klíč, rekonstruujeme komerční prostory a zajišťujeme demolice i předání ve stavu Shell & Core."
 },
 en: {
  nav:['About us','Services','Projects','Contact'],
  title:'We build on',words:["trust.","experience.","people.","planning."],
  claim:['We find ','solutions',', not excuses.'],
+ intro:"General contractor for retail, office and industrial projects",
  about:[
   "We know both sides",
   "of a building project",
-  "Some of our team used to manage new store builds and refits in-house for retail chains. Today we work as a general contractor across Czechia. We’ve also completed projects in Slovakia and Hungary.",
-  "We know how large companies work. Changes have to go through an approval process, so we allow time for it in the schedule. If a deadline is unrealistic, we tell you straight away."
+  "For years we worked for retail chains, managing store construction, refits and day-to-day operations. Today we deliver projects as a contractor across Czechia.",
+  "We know which decisions need approval and allow time for them in the construction schedule. If the brief or the deadline is unrealistic, we tell you up front."
  ],
  stats:[
   [yearsOfExperience,"Years of experience"],
   ["2022","Founded"],
   ["83","Completed projects"],
-  ["3","Countries"]
+  ["Czechia","Nationwide coverage"]
  ],
- serviceTitle:'What we do',services:["Retail","Construction","Demolition","Interiors"],
- scope:"We can manage the entire project or take on part of the work.",
- team:"We have our own construction crew. For specialist work, we bring in subcontractors we know and trust.",
- scale:"We take on refurbishments of shops as small as 50 m². On a project with a total area of around 20,000 m², we were responsible for the flooring and alterations to the food court.",
+ serviceTitle:'What we do',services:["Retail","Construction","Demolition"],
+ scope:"We take on turnkey projects and individual phases of construction.",
+ team:"We coordinate all construction trades and building services. Our own crews carry out the work alongside specialist subcontractors we’ve worked with for years.",
  answers:[
-  "First we ask when you’re opening and when you need to start bringing in stock. We fit out new shops and refit existing ones while the shopping centre stays open. We agree delivery times, noisy work and night shifts with centre management.",
-  "We change the layout of offices and industrial premises. We build partitions and adapt the electrical and ventilation systems to the new workstation layout. We also fully refurbish changing rooms and washrooms.",
-  "We take down partitions, dismantle equipment and clear entire premises. We return units to shell and core condition in line with the landlord’s technical requirements. We strip floors back to the specified level and carefully remove the tenant’s service lines and ventilation systems.",
-  "We fit suspended ceilings, flooring and lighting in shops and offices. In shops we also install sales counters. When we prepare the subfloor, we make sure different floor finishes will meet flush."
+  "First we ask when you open and when you need to start bringing in stock. We deliver new stores on a turnkey basis and refit existing ones while the shopping centre stays open. We handle construction, building services and interior fit-out to your brand standards. We agree delivery times, noisy work and night shifts with centre management.",
+  "We refurbish and remodel offices, industrial premises, changing rooms and washrooms. We handle layout changes, drylining, electrical installations, ventilation, plumbing and drainage, as well as all finishing work, including floors, suspended ceilings and lighting.",
+  "We have our own crews and equipment for demolition, dismantling building systems and clearing entire premises. We return units to shell and core condition to the landlord’s specifications. This includes breaking out floors to the required level and carefully removing the tenant’s pipework, cabling and ventilation systems."
  ],
  work:['Our work','Gallery','List'],
  contact:{
@@ -91,33 +89,32 @@ en: {
  ['Bakery fit-out · Liberec','Building a bakery for Lagardère at Liberec railway station.'],
  ['Escalator removal · Prague','Dismantling an escalator at Hamleys on Na Příkopě in Prague.']],
  ui:["Skip to content","Home","Main navigation","Menu","Close menu","Show full photo","Previous photo","Next photo","Project photos","Project view","View project","Project details","Close details","Next service","Photo taken at","Language","Carousel"],
- description:"We fit out shops, offices and industrial premises across Czechia. We also handle demolition, strip-outs to shell and core, and interior finishes."
+ description:"General contractor for retail, office and industrial projects across Czechia. Turnkey stores, commercial refurbishments, demolition and strip-outs to shell and core."
 },
 de: {
  nav:['Über uns','Leistungen','Projekte','Kontakt'],
  title:'Wir bauen auf',words:["Vertrauen.","Erfahrung.","Menschen.","gute Planung."],
  claim:['Wir finden ','Lösungen',', keine Ausreden.'],
+ intro:"Generalunternehmer für Einzelhandel, Büros und Industrie",
  about:[
   "Wir kennen beide Seiten",
   "eines Bauprojekts",
-  "Ein Teil unseres Teams hat früher direkt bei Handelsketten den Bau und Umbau von Filialen geleitet. Heute sind wir als Generalunternehmer in ganz Tschechien tätig und haben auch in der Slowakei und in Ungarn Projekte realisiert.",
-  "Wir kennen die Abläufe in Großunternehmen und planen die Zeit für die Freigabe von Änderungen von Anfang an mit ein. Wenn ein Termin unrealistisch ist, sagen wir Ihnen das gleich zu Beginn offen."
+  "Jahrelang waren wir bei Handelsketten für den Bau, den Umbau und den Betrieb von Filialen verantwortlich. Heute führen wir Bauprojekte in ganz Tschechien aus.",
+  "Wir wissen, welche Entscheidungen eine Freigabe erfordern, und planen die Zeit dafür von Anfang an ein. Wenn sich eine Vorgabe oder ein Termin nicht einhalten lässt, sagen wir Ihnen das gleich zu Beginn."
  ],
  stats:[
   [yearsOfExperience,"Jahre Erfahrung im Team"],
   ["2022","Gegründet"],
   ["83","Abgeschlossene Projekte"],
-  ["3","Länder"]
+  ["Tschechien","Landesweit im Einsatz"]
  ],
- serviceTitle:'Was wir tun',services:["Ladenbau","Umbau","Rückbau","Innenausbau"],
- scope:"Wir übernehmen das gesamte Bauprojekt oder einzelne Gewerke.",
- team:"Für Spezialarbeiten ergänzen wir unser eigenes Bauteam durch bewährte Nachunternehmer.",
- scale:"Wir übernehmen auch den Umbau eines kleinen Ladens mit 50 m². Bei einem Projekt mit insgesamt rund 20.000 m² waren wir für die Böden und den Umbau des Gastronomiebereichs zuständig.",
+ serviceTitle:'Was wir tun',services:["Ladenbau","Umbau","Rückbau"],
+ scope:"Wir übernehmen schlüsselfertige Projekte und einzelne Bauabschnitte.",
+ team:"Wir koordinieren sämtliche Baugewerke und die technische Gebäudeausrüstung. Unser eigenes Team arbeitet bei Spezialaufgaben mit langjährig bewährten Nachunternehmen zusammen.",
  answers:[
-  "Zuerst fragen wir, wann Sie eröffnen und ab wann Sie die Ware anliefern müssen. Wir bauen neue Läden aus und bestehende Filialen um, auch bei laufendem Betrieb des Einkaufszentrums. Anlieferungen, lärmintensive Arbeiten und Nachtschichten stimmen wir mit dem Centermanagement ab.",
-  "Wir ändern die Raumaufteilung in Büros und Industriegebäuden. Wir ziehen Trennwände ein und passen die Elektro- und Lüftungsanlagen an die neue Anordnung der Arbeitsplätze an. Auch Umkleiden und Sanitäranlagen sanieren wir komplett.",
-  "Wir entfernen Trennwände, demontieren Anlagen und räumen ganze Betriebsstätten. Wir versetzen Mietflächen nach den technischen Vorgaben des Vermieters in den Rohbauzustand (Shell & Core) zurück. Dazu tragen wir Böden bis zur geforderten Höhe ab und demontieren behutsam die vom Mieter eingebauten Leitungen und Lüftungsanlagen.",
-  "In Läden und Büros montieren wir abgehängte Decken, verlegen Bodenbeläge und installieren die Beleuchtung. Im Ladenbau montieren wir auch Verkaufstheken. Schon beim Vorbereiten des Untergrunds achten wir darauf, dass verschiedene Bodenbeläge bündig aneinander anschließen."
+  "Als Erstes fragen wir, wann Sie eröffnen und ab wann Sie Ware anliefern müssen. Wir bauen neue Filialen schlüsselfertig aus und modernisieren bestehende Geschäfte bei laufendem Betrieb des Einkaufszentrums. Bau, Haustechnik und Innenausbau richten wir nach Ihren Markenstandards aus. Anlieferungen, lärmintensive Arbeiten und Nachtschichten stimmen wir mit dem Centermanagement ab.",
+  "Wir sanieren und verändern Büros, Industrieflächen, Umkleiden und Sanitärbereiche. Wir übernehmen Grundrissänderungen, Trockenbau, Elektroinstallation, Lüftungs- und Sanitärtechnik sowie den gesamten Ausbau einschließlich Bodenbelägen, abgehängten Decken und Beleuchtung.",
+  "Mit eigenem Personal und eigenen Maschinen führen wir Abbrucharbeiten aus, demontieren technische Anlagen und räumen ganze Betriebsstätten. Wir versetzen Mietflächen nach den technischen Vorgaben des Vermieters in den vereinbarten Rohbauzustand (Shell & Core). Dazu tragen wir Böden bis zur geforderten Höhe ab und entfernen Leitungen und Lüftungsanlagen des Mieters fachgerecht."
  ],
  work:['Unsere Arbeit','Galerie','Liste'],
  contact:{
@@ -137,33 +134,32 @@ de: {
  ['Bäckereiausbau · Liberec','Ausbau einer Bäckerei für Lagardère am Bahnhof Liberec.'],
  ['Rolltreppenrückbau · Prag','Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag.']],
  ui:["Zum Inhalt","Startseite","Hauptnavigation","Menü","Menü schließen","Ganzes Foto anzeigen","Vorheriges Foto","Nächstes Foto","Projektfotos","Projektansicht","Projekt ansehen","Projektdetails","Details schließen","Nächste Leistung","Aufnahmezeit","Sprache","Karussell"],
- description:"Wir bauen Läden aus und gestalten Büros und Industrieflächen in ganz Tschechien um. Wir übernehmen auch Rückbau bis zum Rohbauzustand und Innenausbau."
+ description:"Generalunternehmer für Einzelhandel, Büros und Industrie in ganz Tschechien. Schlüsselfertiger Ladenbau, Umbau von Gewerbeflächen und Rückbau bis zum Rohbauzustand (Shell & Core)."
 },
 hu: {
  nav:['Rólunk','Szolgáltatások','Munkáink','Kapcsolat'],
  title:'Munkánk alapja',words:["a bizalom.","a tapasztalat.","a csapat.","a tervezés."],
  claim:['','Megoldást',' keresünk, nem kifogást.'],
+ intro:"Üzletek, irodák és ipari létesítmények generálkivitelezése",
  about:[
   "Az építkezés mindkét",
   "oldalát ismerjük",
-  "Csapatunk egyes tagjai korábban közvetlenül áruházláncoknál irányították üzletek építését és átalakítását. Ma generálkivitelezőként egész Csehországban dolgozunk, és Szlovákiában, valamint Magyarországon is valósítottunk már meg projekteket.",
-  "Ismerjük a nagyvállalatok működését. A módosítások jóváhagyásának megvan a maga folyamata, ezért már az ütemtervben számolunk az ehhez szükséges idővel. Ha egy határidő nem tartható, azt már az elején őszintén megmondjuk."
+  "Évekig kereskedelmi láncoknál irányítottuk az üzletek építését, átalakítását és üzemeltetését. Ma kivitelezőként Csehország egész területén dolgozunk.",
+  "Tudjuk, mely döntésekhez kell jóváhagyás, és ennek átfutási idejével már az ütemezéskor számolunk. Ha egy műszaki elvárás vagy határidő nem tartható, azt már az elején őszintén megmondjuk."
  ],
  stats:[
   [yearsOfExperience,"Év szakmai tapasztalat"],
   ["2022","Alapítás éve"],
   ["83","Befejezett projekt"],
-  ["3","Ország"]
+  ["Csehország","Országos lefedettség"]
  ],
- serviceTitle:'Amit csinálunk',services:["Üzletépítés","Átalakítás","Bontás","Belsőépítészet"],
- scope:"A teljes kivitelezést vagy a munkák egy részét is vállaljuk.",
- team:"Saját kivitelezőcsapattal dolgozunk, a speciális feladatokhoz pedig bevált alvállalkozókat vonunk be.",
- scale:"Akár egy 50 m²-es üzlet átalakításával is kereshetnek minket. Egy közel 20 000 m² összterületű projektben a padlóburkolatokért és az ételudvar átalakításáért feleltünk.",
+ serviceTitle:'Amit csinálunk',services:["Üzletépítés","Átalakítás","Bontás"],
+ scope:"Kulcsrakész kivitelezést és önálló építési szakaszokat is vállalunk.",
+ team:"Minden építőipari és épületgépészeti szakág munkáját összehangoljuk. Saját csapattal dolgozunk, a speciális feladatokhoz régóta bevált alvállalkozókat vonunk be.",
  answers:[
-  "Először azt kérdezzük, mikor nyitnak, és mikor kell elkezdeniük az áru beszállítását. Új üzleteket alakítunk ki és meglévőket építünk át, akár a bevásárlóközpont nyitvatartása alatt is. A szállításokat, a zajos munkákat és az éjszakai műszakokat az üzemeltetővel egyeztetjük.",
-  "Irodák és ipari terek elrendezését alakítjuk át. Válaszfalakat építünk, az elektromos hálózatot és a szellőzőrendszert pedig a munkaállomások új helyéhez igazítjuk. Öltözők és vizesblokkok teljes felújítását is vállaljuk.",
-  "Válaszfalakat bontunk, berendezéseket szerelünk le és teljes üzemi területeket ürítünk ki. A bérleményeket a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő által kiépített vezetékeket és légtechnikai rendszereket gondosan leszereljük.",
-  "Üzletekben és irodákban álmennyezeteket szerelünk, padlóburkolatokat fektetünk le és világítást építünk ki. Az üzletekben az eladópultokat is beszereljük. Már az aljzat előkészítésénél ügyelünk arra, hogy a különböző burkolatok szintkülönbség nélkül találkozzanak."
+  "Először azt kérdezzük meg, mikor nyit az üzlet, és mikor kell elkezdeni az áru beszállítását. Új üzleteket alakítunk ki kulcsrakészen, a meglévőket pedig a bevásárlóközpont zavartalan működése mellett is átépítjük. Az építési munkákat, a műszaki rendszereket és a belső kialakítást a márka előírásaihoz igazítjuk. Az áruszállítást, a zajos munkákat és az éjszakai műszakokat a központ üzemeltetőjével egyeztetjük.",
+  "Irodákat, ipari helyiségeket, öltözőket és vizesblokkokat újítunk fel és építünk át. Vállaljuk az alaprajz módosítását, a szárazépítést, a villanyszerelést, a szellőzés, valamint a víz- és csatornahálózat kialakítását. A befejező munkákhoz tartozik a padlóburkolás, az álmennyezet és a világítás szerelése is.",
+  "Saját szakemberekkel és gépekkel végezzük a bontást, a műszaki berendezések leszerelését és teljes telephelyek kiürítését. A bérleményeket a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő vezetékeit és szellőzőrendszerét körültekintően szereljük le."
  ],
  work:['Munkáink','Galéria','Lista'],
  contact:{
@@ -183,33 +179,32 @@ hu: {
  ['Pékség kialakítása · Liberec','Pékség kialakítása a Lagardère számára a libereci vasútállomáson.'],
  ['Mozgólépcső bontása · Prága','Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban.']],
  ui:["Ugrás a tartalomra","Kezdőlap","Főmenü","Menü","Menü bezárása","Teljes kép megjelenítése","Előző kép","Következő kép","Fotók a munkáinkról","Nézet","Projekt megtekintése","A projekt részletei","Bezárás","Következő szolgáltatás","A fotó készítésének időpontja","Nyelv","Képgaléria"],
- description:"Üzleteket, irodákat és ipari tereket alakítunk ki és újítunk fel Csehország egész területén. Bontást, Shell & Core állapotú visszaadást és belsőépítészeti munkákat is vállalunk."
+ description:"Üzletek, irodák és ipari létesítmények generálkivitelezése Csehország egész területén. Kulcsrakész üzletépítés, átalakítás, bontás és visszaállítás Shell & Core állapotba."
 },
 pl: {
  nav:['O nas','Usługi','Realizacje','Kontakt'],
  title:'Budujemy na',words:["zaufaniu.","doświadczeniu.","ludziach.","przygotowaniu."],
  claim:['Szukamy ','rozwiązań',', nie wymówek.'],
+ intro:"Generalny wykonawca dla handlu, biur i przemysłu",
  about:[
   "Znamy budowę",
   "z obu stron",
-  "Część naszego zespołu pracowała wcześniej bezpośrednio w sieciach handlowych, kierując budową i przebudową sklepów. Dziś jako generalny wykonawca działamy w całych Czechach. Zrealizowaliśmy też projekty na Słowacji i Węgrzech.",
-  "Wiemy, jak działają duże firmy. Zatwierdzanie zmian wymaga czasu, dlatego od początku uwzględniamy go w harmonogramie. Jeśli termin jest nierealny, od razu mówimy o tym wprost."
+  "Przez lata pracowaliśmy po stronie sieci handlowych, odpowiadając za budowę, przebudowę i funkcjonowanie sklepów. Dziś jako wykonawca realizujemy projekty w całych Czechach.",
+  "Wiemy, które decyzje wymagają zatwierdzenia, i już w harmonogramie uwzględniamy czas na ich podjęcie. Jeśli założenia lub termin są nierealne, mówimy o tym wprost od samego początku."
  ],
  stats:[
   [yearsOfExperience,"Lat doświadczenia zespołu"],
   ["2022","Rok założenia"],
   ["83","Ukończone projekty"],
-  ["3","Kraje"]
+  ["Czechy","Działamy w całym kraju"]
  ],
- serviceTitle:'Co robimy',services:["Sklepy","Przebudowy","Rozbiórki","Wnętrza"],
- scope:"Możemy przejąć całą inwestycję lub część prac.",
- team:"Mamy własną ekipę budowlaną, a do prac specjalistycznych angażujemy sprawdzonych podwykonawców.",
- scale:"Możecie się do nas zgłosić nawet z przebudową sklepu o powierzchni 50 m². W projekcie o łącznej powierzchni około 20 000 m² odpowiadaliśmy za podłogi i przebudowę strefy gastronomicznej.",
+ serviceTitle:'Co robimy',services:["Sklepy","Przebudowy","Rozbiórki"],
+ scope:"Realizujemy inwestycje pod klucz i poszczególne etapy budowy.",
+ team:"Koordynujemy wszystkie branże budowlane i instalacyjne. Pracujemy własną ekipą, a do specjalistycznych zadań angażujemy sprawdzonych podwykonawców, z którymi współpracujemy od lat.",
  answers:[
-  "Najpierw pytamy, kiedy otwieracie sklep i kiedy musicie zacząć zwozić towar. Budujemy nowe sklepy i przebudowujemy istniejące, również podczas pracy centrum handlowego. Z jego zarządcą uzgadniamy dostawy, głośne prace i nocne zmiany.",
-  "Zmieniamy układ biur i pomieszczeń przemysłowych. Stawiamy ścianki działowe i dostosowujemy instalacje elektryczne oraz wentylację do nowego rozmieszczenia stanowisk pracy. Remontujemy też od podstaw szatnie i sanitariaty.",
-  "Wyburzamy ścianki działowe, demontujemy urządzenia i opróżniamy całe obiekty. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Skuwamy posadzki do wskazanego poziomu i ostrożnie demontujemy instalacje oraz wentylację wykonane przez najemcę.",
-  "W sklepach i biurach montujemy sufity podwieszane, układamy podłogi i instalujemy oświetlenie. W sklepach montujemy też lady. Już przy przygotowaniu podłoża dbamy o to, by różne rodzaje posadzek łączyły się na tym samym poziomie."
+  "Najpierw pytamy, kiedy otwieracie sklep i kiedy musicie zacząć zwozić towar. Budujemy nowe sklepy pod klucz i przebudowujemy istniejące lokale także w czasie normalnej pracy centrum handlowego. Prace budowlane, instalacje i wykończenie wnętrz dostosowujemy do standardów marki. Z zarządcą centrum uzgadniamy dostawy, głośne prace i nocne zmiany.",
+  "Remontujemy i przebudowujemy biura, pomieszczenia przemysłowe, szatnie i sanitariaty. Zmieniamy układ pomieszczeń, wykonujemy suchą zabudowę, instalacje elektryczne, wentylacyjne i wodno-kanalizacyjne oraz wszystkie prace wykończeniowe, w tym posadzki, sufity podwieszane i oświetlenie.",
+  "Mamy własną ekipę i sprzęt do prac rozbiórkowych, demontażu instalacji i opróżniania całych obiektów. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Obejmuje to skucie posadzek do wymaganej wysokości oraz ostrożny demontaż instalacji i systemów wentylacyjnych najemcy."
  ],
  work:['Nasze prace','Galeria','Lista'],
  contact:{
@@ -229,33 +224,32 @@ pl: {
  ['Budowa piekarni · Liberec','Budowa piekarni dla Lagardère na dworcu kolejowym w Libercu.'],
  ['Demontaż schodów ruchomych · Praga','Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze.']],
  ui:["Przejdź do treści","Strona główna","Nawigacja główna","Menu","Zamknij menu","Pokaż całe zdjęcie","Poprzednie zdjęcie","Następne zdjęcie","Zdjęcia realizacji","Widok realizacji","Pokaż realizację","Szczegóły realizacji","Zamknij szczegóły","Następna usługa","Godzina wykonania zdjęcia","Język","Karuzela"],
- description:"Budujemy i przebudowujemy sklepy, biura i obiekty przemysłowe w całych Czechach. Wykonujemy rozbiórki, przywracamy lokale do stanu Shell & Core i wykańczamy wnętrza."
+ description:"Generalny wykonawca dla handlu, biur i przemysłu w całych Czechach. Budujemy sklepy pod klucz, przebudowujemy lokale użytkowe, prowadzimy rozbiórki i przywracamy lokale do stanu Shell & Core."
 },
 sv: {
  nav:['Om oss','Tjänster','Projekt','Kontakt'],
  title:'Vi bygger på',words:["förtroende.","erfarenhet.","människor.","planering."],
  claim:['Vi hittar ','lösningar',', inga ursäkter.'],
+ intro:"Generalentreprenör för butiker, kontor och industrilokaler",
  about:[
   "Vi har sett byggprojekt",
   "från båda sidor",
-  "Flera av oss har tidigare arbetat direkt hos butikskedjor och lett nybyggnation och ombyggnad av butiker. I dag är vi generalentreprenör i hela Tjeckien. Vi har även genomfört projekt i Slovakien och Ungern.",
-  "Vi vet hur det fungerar på stora företag. Det tar tid att få ändringar godkända, så vi räknar med det redan när vi gör tidsplanen. Om en tidsfrist är orealistisk säger vi det direkt."
+  "I många år ansvarade vi för butikskedjornas nybyggnader, ombyggnader och den dagliga driften av butikerna. I dag utför vi byggprojekt i hela Tjeckien.",
+  "Vi vet vilka beslut som behöver godkännas och tar höjd för det i tidplanen från början. Om kraven eller tidsplanen är orealistiska säger vi det direkt."
  ],
  stats:[
   [yearsOfExperience,"Års erfarenhet i teamet"],
   ["2022","Grundat"],
   ["83","Slutförda projekt"],
-  ["3","Länder"]
+  ["Tjeckien","Uppdrag i hela landet"]
  ],
- serviceTitle:'Vad vi gör',services:["Butiker","Ombyggnad","Rivning","Inredning"],
- scope:"Vi kan ta hand om hela bygget eller delar av arbetet.",
- team:"Vi har egen byggpersonal och anlitar underentreprenörer som vi har goda erfarenheter av för specialarbeten.",
- scale:"Ni kan vända er till oss även för att bygga om en liten butik på 50 m². I ett projekt på totalt cirka 20 000 m² ansvarade vi för golven och ombyggnaden av restaurangområdet.",
+ serviceTitle:'Vad vi gör',services:["Butiker","Ombyggnad","Rivning"],
+ scope:"Vi tar oss an både totalentreprenader och enskilda etapper.",
+ team:"Vi samordnar alla bygg- och installationsarbeten. Vi har egen byggpersonal och anlitar underentreprenörer som vi har arbetat med länge för specialistuppdrag.",
  answers:[
-  "Först frågar vi när ni öppnar och när ni behöver börja ta emot varor. Vi bygger nya butiker och bygger om befintliga medan köpcentrumet håller öppet. Vi kommer överens med centrumledningen om leveranser, bullrande arbeten och nattpass.",
-  "Vi ändrar planlösningen i kontor och industrilokaler. Vi bygger innerväggar och anpassar el och ventilation efter arbetsplatsernas nya placering. Vi totalrenoverar även omklädningsrum och toaletter.",
-  "Vi river innerväggar, monterar ner utrustning och tömmer hela lokaler. Vi återställer lokalerna till Shell & Core-skick enligt hyresvärdens tekniska krav. Vi tar bort golven ner till angiven nivå och demonterar varsamt de ledningar och ventilationssystem som hyresgästen har installerat.",
-  "Vi monterar undertak, lägger golv och installerar belysning i butiker och kontor. I butiker monterar vi även försäljningsdiskar. Redan när vi förbereder undergolvet ser vi till att olika golvmaterial möts utan nivåskillnad."
+  "Först frågar vi när ni öppnar och när ni behöver börja ta emot varor. Vi bygger nyckelfärdiga butiker och bygger om befintliga lokaler medan köpcentret håller öppet. Vi ansvarar för byggarbeten, installationer och inredning enligt era varumärkeskrav. Vi samordnar leveranser, bullrande arbeten och nattpass med centrumledningen.",
+  "Vi renoverar och bygger om kontor, industrilokaler, omklädningsrum och hygienutrymmen. Vi ändrar planlösningar och utför torrbyggnad, elinstallationer, ventilation, vatten och avlopp. Vi tar även hand om allt färdigställande, bland annat golv, undertak och belysning.",
+  "Vi har egen personal och egna maskiner för rivning, demontering av tekniska installationer och tömning av hela verksamhetslokaler. Vi återställer lokaler till Shell & Core enligt hyresvärdens tekniska krav. Vi bilar upp golven till föreskriven nivå och demonterar hyresgästens ledningar och ventilationssystem varsamt."
  ],
  work:['Våra projekt','Galleri','Lista'],
  contact:{
@@ -275,7 +269,7 @@ sv: {
  ['Bageri · Liberec','Inredning av ett bageri för Lagardère på järnvägsstationen i Liberec.'],
  ['Demontering av rulltrappa · Prag','Demontering av en rulltrappa hos Hamleys på Na Příkopě i Prag.']],
  ui:["Till innehållet","Startsida","Huvudmeny","Meny","Stäng menyn","Visa hela bilden","Föregående bild","Nästa bild","Projektbilder","Projektvy","Visa projekt","Projektdetaljer","Stäng detaljer","Nästa tjänst","Bilden togs","Språk","Bildspel"],
- description:"Vi bygger om butiker, kontor och industrilokaler i hela Tjeckien. Vi utför rivningar, återställer lokaler till Shell & Core och färdigställer interiörer."
+ description:"Generalentreprenör för butiker, kontor och industrilokaler i hela Tjeckien. Vi bygger nyckelfärdiga butiker, bygger om lokaler, river och återställer till Shell & Core."
 }
 };
 

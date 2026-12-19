@@ -3,7 +3,7 @@
 // Each elevation is a complete static drawing. Animate its parts once, in reading order.
 (() => {
   const strip = document.querySelector('.stats');
-  if (!strip || !window.IntersectionObserver || !motionPreference.autoplay) return;
+  if (!strip || !motionPreference.autoplay) return;
 
   const items = [...strip.children];
   const mobile = matchMedia('(max-width:720px)');
@@ -89,7 +89,6 @@
 
   function storefront(svg, add, replay) {
     const awning = svg.querySelector('.awning');
-    const light = svg.querySelector('.streetlight');
     const doorway = svg.querySelector('.doorway');
     const doors = [...svg.querySelectorAll('.door')];
     const at = replay ? 0 : 550;
@@ -97,12 +96,11 @@
       const extension = replay ? 1 - .34 * Math.sin(Math.PI * u) ** 2 : stop(u);
       scale(awning, 138, 44, 1, extension);
     });
-    add(at + 335, 820, u => {
-      const opening = .37 * Math.sin(Math.PI * u) ** 2;
-      opacity(doorway, opening * 1.8);
-      doors.forEach((door, i) => scale(door, i ? 159 : 115, 66, 1 - opening, 1));
+    if (!replay) add(at + 335, 530, u => {
+      const opening = smooth(u);
+      opacity(doorway, opening * .8);
+      doors.forEach((door, i) => scale(door, i ? 159 : 115, 66, 1 - .48 * opening, 1));
     });
-    add(at + 175, 1040, u => opacity(light, smooth(clamp(u * 5)) * smooth(clamp((1 - u) * 3))));
     sheen(svg, add, at + 375, 221);
   }
 
@@ -145,7 +143,14 @@
     add(arrival, 315, u => { if (u > 0) lower(1 - smooth(u)); });
   }
 
-  function countries(svg, add, replay) {
+  function coverage(svg, add, replay) {
+    if (!replay) {
+      const map = svg.querySelector('.cz-map');
+      add(70, 760, u => {
+        opacity(map, .58 * smooth(u));
+        map.style.clipPath = u === 1 ? '' : `inset(-15% ${85 - 75 * u}% 0 0)`;
+      });
+    }
     svg.querySelectorAll('.location').forEach((point, i) => {
       const [x, y] = point.dataset.point.split(' ').map(Number);
       const pin = point.querySelector('.pin');
@@ -175,20 +180,19 @@
       number.style.transform = `translateY(${(1 - stop(u)) * .34}em)`;
     });
     add(at + 65, 275, u => opacity(label, smooth(u)));
-    if (i < 2) return;
+    if (i !== 2) return;
     const value = number.querySelector('strong');
     const digits = number.querySelector('b');
     const total = Number(value.textContent);
-    add(at, (i === 2 ? finalFloor : pinHits[2]) - at, u => {
-      const count = i === 2 ? Math.floor(total * (1 - (1 - u) ** 1.65))
-        : pinHits.filter(hit => hit <= at + u * (pinHits[2] - at)).length;
+    add(at, finalFloor - at, u => {
+      const count = Math.floor(total * (1 - (1 - u) ** 1.65));
       opacity(value, u === 1 ? 1 : 0);
       const text = u === 1 ? '' : String(count);
       if (digits.textContent !== text) digits.textContent = text;
     });
   }
 
-  const details = [storefront, headquarters, construction, countries];
+  const details = [storefront, headquarters, construction, coverage];
   const starts = new Map();
   const active = new Map();
   let frame = 0;
@@ -216,6 +220,8 @@
     } else {
       build(svg, entry.add);
       details[i](svg, entry.add, false);
+      const light = svg.querySelector('.streetlight');
+      if (light) entry.add(725, 270, u => opacity(light, smooth(u)));
       figures(item, i, entry.add);
     }
     pending.set(item, entry);
@@ -228,35 +234,92 @@
     });
   });
 
-  // On phones wait until each row actually enters the viewport. The second row
-  // follows the first even if both cross the threshold in a single frame.
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || entry.intersectionRatio < .32) continue;
-      const first = items.indexOf(entry.target);
+  // Skip the browser's initial scroll to a fragment or restored position.
+  // Leave the figures readable there until the visitor starts scrolling.
+  const navigation = performance.getEntriesByType('navigation')[0];
+  let automatic = !!location.hash || scrollY > 0 || ['reload','back_forward'].includes(navigation?.type);
+  const intent = ['wheel','touchmove','pointerdown','keydown'];
+  const header = document.querySelector('header');
+  let settleTimer, restoreTimer;
+  let scrolled = false;
+
+  function allowScroll() {
+    automatic = false;
+    clearTimeout(restoreTimer);
+    for (const type of intent) window.removeEventListener(type, allowScroll);
+  }
+  function stopWatching() {
+    clearTimeout(settleTimer);
+    allowScroll();
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', schedule);
+    document.removeEventListener('visibilitychange', schedule);
+  }
+
+  // Keep the header out of the visible area and wait for most of a row.
+  function startVisibleRows() {
+    if (document.hidden || !scrolled) return;
+    const top = header.getBoundingClientRect().bottom;
+    const available = innerHeight - top;
+    if (available <= 0) return;
+    const columns = mobile.matches ? 2 : 4;
+    const gap = motionPreference.gentle ? 85 : step;
+    const now = performance.now();
+    for (let first = 0; first < items.length; first += columns) {
+      const row = items.slice(first, first + columns).filter(item => pending.has(item));
+      if (!row.length) continue;
+      const rect = row[0].getBoundingClientRect();
+      const visible = Math.min(innerHeight, rect.bottom) - Math.max(top, rect.top);
+      if (visible < .85 * Math.min(rect.height, available)) continue;
       const previous = starts.get(items[first - 1]);
-      const gap = motionPreference.gentle ? 85 : step;
-      const start = Math.max(performance.now(), (previous ?? -Infinity) + gap);
-      const row = items.slice(first, first + (mobile.matches ? 2 : 4));
+      const start = Math.max(now, (previous ?? -Infinity) + gap);
       row.forEach((item, i) => {
-        if (!pending.has(item)) return;
         const time = start + i * gap;
         starts.set(item, time);
         play(item, pending.get(item), time);
         pending.delete(item);
       });
-      observer.unobserve(entry.target);
     }
-  }, {threshold: .32});
+    if (!pending.size) stopWatching();
+  }
+  function schedule() {
+    if (document.hidden || !scrolled || settleTimer) return;
+    const from = scrollY;
+    settleTimer = setTimeout(() => {
+      settleTimer = 0;
+      // Slow reading should work without requiring a complete stop. Skip
+      // fast jumps through the strip to a section further down the page.
+      if (Math.abs(scrollY - from) > innerHeight * .08) schedule();
+      else startVisibleRows();
+    }, 150);
+  }
+  function onScroll() {
+    if (automatic) {
+      clearTimeout(restoreTimer);
+      restoreTimer = setTimeout(allowScroll, 250);
+      return;
+    }
+    if (!scrolled) {
+      scrolled = true;
+      strip.classList.remove('restored');
+    }
+    schedule();
+  }
   for (const [item, sequence] of pending) {
     item.classList.add('drawing-in');
     sequence.render(0);
   }
-  observer.observe(items[0]);
-  if (mobile.matches) observer.observe(items[2]);
+  if (automatic) {
+    strip.classList.add('restored');
+    for (const type of intent) window.addEventListener(type, allowScroll, {passive:true});
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', schedule);
+  document.addEventListener('visibilitychange', schedule);
 
   function finish() {
-    observer.disconnect();
+    stopWatching();
+    strip.classList.remove('restored');
     cancelAnimationFrame(frame);
     frame = 0;
     for (const sequence of pending.values()) sequence.render(Infinity);
@@ -266,5 +329,4 @@
     active.clear();
   }
   motionPreference.addEventListener('change', finish);
-  mobile.addEventListener('change', finish);
 })();
