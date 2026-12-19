@@ -1,7 +1,7 @@
 'use strict';
 // Preserve v6's two-step transition. Swap text only when the old word is invisible.
 const rotatingWord = document.getElementById('rotating-word');
-let words = ['důvěře.', 'férovosti.', 'odbornosti.', 'termínech.'];
+let words = translations.cs.words;
 // On small or touch screens with reduced motion, reveal each part in place.
 const motionPreference=(()=>{
  const system=matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,6 +44,7 @@ function rotateWord() {
   transitionTimer = setTimeout(() => {
     wordIndex = (wordIndex + 1) % words.length;
     rotatingWord.textContent = words[wordIndex];
+    fitWord();
     rotatingWord.classList.remove('leaving');
     rotatingWord.classList.add('arriving');
     requestAnimationFrame(() => requestAnimationFrame(() => rotatingWord.classList.remove('arriving')));
@@ -57,6 +58,7 @@ function resetRotation() {
   if (!motionPreference.autoplay) {
     wordIndex = 0;
     rotatingWord.textContent = words[0];
+    fitWord();
   } else {
     scheduleRotation();
   }
@@ -243,12 +245,6 @@ for (const view of views) {
     for (const item of $$('figure',gallery)) item.classList.remove('waiting');
   });
 }
-// These are the local capture times in the original site photographs.
-$('.night').addEventListener('click', () => {
-  fromStage = false;
-  showProject(projects.find(project => project.dataset.time === '22:30'));
-});
-
 // Translate the elevation into the real view as it enters the viewport.
 const drawing = $('.drawing');
 let scheduled = false;
@@ -270,49 +266,25 @@ window.addEventListener('scroll',updatePhoto,{passive:true});
 window.addEventListener('resize',updatePhoto);
 motionPreference.addEventListener('change',updatePhoto);
 
-// Thin warm-air currents. Every point moves up and drifts with altitude.
-function chimneyPlume(node){
-  const paths=$$('path',node);
-  let frame=-1;
-  return function plume(t){
-    if(t<0){node.setAttribute('opacity','0');frame=-1;return}
-    const k=Math.floor(t*28);
-    if(frame===k)return;
-    frame=k;
-    const length=47*Math.min(1,t/1.76);
-    node.setAttribute('opacity',Math.min(1,t*1.78).toFixed(2));
-    paths.forEach((path,j)=>{
-      let d='';
-      for(let i=0;i<27;i++){
-        const h=i*length/26,f=h/47,tau=t-h*.056;
-        const x=(j===2?2:-1)+f*f*15+(1.1+f*4.4)*Math.sin(tau*2.7+j*.71)*Math.min(1,f*4)
-                  +f*2.3*Math.sin(tau*4.3+.82*j)+1.4*f*Math.cos(t*1.22);
-        d+=(i?'L':'M')+x.toFixed(2)+' '+(-h).toFixed(2);
-      }
-      path.setAttribute('d',d);
-    });
-  };
-}
-
 // Orthographic architectural pieces. One clock per illustration, in seconds.
 // The same coordinates are used to put a piece in place and to take it away.
 function assembly(svg,kind) {
   const members=$$('[data-fit]',svg).map(el=>{
     const [at,duration,x,y]=el.dataset.fit.split(' ').map(Number);
-    return {el,at,duration,x,y,previous:-1};
+    return {el,at,duration,x,y,remove:el.hasAttribute('data-remove'),previous:-1};
   });
   const bulbs=$$('[data-light]',svg).map(el=>({el,at:+el.dataset.light,previous:-1}));
   const clamp=x=>Math.max(0,Math.min(x,1));
   const eased=x=>x*x*(3-2*x);
-  const chimney=$('[data-smoke]',svg);
-  const smoke=chimney?chimneyPlume(chimney):null;
   let previousPosition=-1;
   function stage(position) {
     if(position===previousPosition)return;
     previousPosition=position;
     for(const piece of members){
       const {el,at,duration,x,y}=piece;
-      const u=clamp((position-at)/duration);
+      // The office's existing partition comes out before the replacement goes in.
+      const progress=clamp((position-at)/duration);
+      const u=piece.remove ? 1-progress : progress;
       if(piece.previous===u)continue;
       piece.previous=u;
       if(u===0){el.setAttribute('opacity','0');continue}
@@ -334,19 +306,13 @@ function assembly(svg,kind) {
     }
   }
   // Only the demolition scene runs the shop sequence in reverse.
-  const length=[7.12,5.25,9.78,7.36][kind]||5.8;
-  function paint(time,still=false){
+  const length=[7.12,6.85,9.78,7.36][kind]||5.8;
+  function paint(time){
     const t=Math.max(0,Math.min(time,length));
     stage(kind===2?Math.min(7.12,8.17-t):t);
-    if(smoke && motionPreference.gentle && !still){
-      smoke(2.45);
-      chimney.setAttribute('opacity',eased(clamp((time-5.22)/1.3)).toFixed(3));
-      return time>=6.52;
-    }
-    if(smoke)smoke(still?2.45:time-5.22);
-    return !smoke&&time>=length;
+    return time>=length;
   }
-  function still(){paint(length,true)}
+  function still(){paint(length)}
   return {paint,still};
 }
 
@@ -359,7 +325,6 @@ const animationNames={
  sv:['Byggnadsanimation','Animation av tjänsten','Pausa','Fortsätt','Spela upp igen']
 };
 // One pass per selection, starting when the illustration enters the viewport.
-// The smoke remains live until paused, hidden or the service is changed.
 function playDrawing(button,models,hero=false){
   let current=0,visible=false,paused=false,enabled=true,frame=0,last=null;
   let delay=hero && document.documentElement.classList.contains('intro')?1.26:hero?0:.35;
@@ -524,7 +489,7 @@ function syncCorners(){
  const mobile=narrow.matches;
  const down=mobile&&scrollY<48;
  const target=down?'#fotografie':'#uvod';
- const label=down?locale.ui[8]:locale.contact[4];
+ const label=down?locale.ui[8]:locale.contact.back;
  if(topLink.getAttribute('href')!==target)topLink.setAttribute('href',target);
  if(topLink.title!==label){
    topLink.setAttribute('aria-label',label);
@@ -603,7 +568,7 @@ planButton.addEventListener('click',()=>selectTrade(chosenTrade===-1?drawn:(chos
 const requestedView=new URL(location.href).searchParams.get('sluzba');
 selectTrade(Math.max(0,['retail','stavby','demolice','interiery'].indexOf(requestedView)));
 
-// Measure the entire set once so each translated headline keeps one size.
+// Keep the first line and the space for the second line fixed during rotation.
 const meter=document.createElement('span');
 meter.setAttribute('aria-hidden','true');
 meter.style.cssText='position:fixed;left:0;top:0;width:max-content;white-space:nowrap;visibility:hidden;pointer-events:none;line-height:1';
@@ -619,15 +584,19 @@ function sizeLine(node,strings,limit,extra=0) {
   if(widest>limit)node.style.fontSize=(size*limit/widest*.99)+'px';
   meter.textContent='';
 }
+function fitWord(){
+  sizeLine(rotatingWord,[rotatingWord.textContent],$('.word-line').clientWidth*.985);
+}
 function fitHeadings(){
   const hero=$('.hero h1'), w=hero.clientWidth;
-  sizeLine(hero,[locale.title,...words],w*(narrow.matches ? .988 : .944));
+  sizeLine(hero,[locale.title,words[0]],w*(narrow.matches ? .988 : .944));
+  fitWord();
+  const countries=$('.stats li:last-child strong');
+  sizeLine(countries,[countries.textContent],countries.clientWidth);
   const categories=$('.hero-categories');
   sizeLine(categories,[categories.textContent],categories.clientWidth,3.8);
   const title=$('.trade-title'), titleBox=$('.trade-side');
   sizeLine(title,[locale.serviceTitle+'.'],narrow.matches?titleBox.clientWidth-$('.blueprint').offsetWidth-12:titleBox.clientWidth*.946);
-  const contact=$('.contact h2');
-  sizeLine(contact,[locale.contact[1]],contact.clientWidth,1.22);
   const about=$('.about h2');
   sizeLine(about,[locale.about[0],locale.about[1]+'.'],about.clientWidth);
   const heading=$('#client-heading');
@@ -648,7 +617,7 @@ function setLocale(code,save=false){
   document.documentElement.lang=code;
   setText('.locale span',code==='cs'?'CZ':code.toUpperCase());
   document.title='RASCON Construction — '+t.title+' '+t.words[0];
-  $('meta[name=description]').content='RASCON Construction – '+t.ui[17];
+  $('meta[name=description]').content='RASCON Construction – '+t.description;
   setText('.skip',t.ui[0]);
   aria('.logo','RASCON Construction — '+t.ui[1]);
   aria('#nav',t.ui[2]);
@@ -674,13 +643,16 @@ function setLocale(code,save=false){
   pencil.replaceChildren(t.claim[1],$('svg',pencil));
   $('.hero-claim').replaceChildren(t.claim[0],pencil,t.claim[2]);
   $('.hero-foot .link').firstChild.nodeValue=t.work[0]+' ';
-  const paragraph=$('.about p'),night=$('.night');
-  night.textContent=t.about[3];
-  aria('.night',t.about[3]+' – '+t.ui[5]+' · Hamleys');
-  paragraph.replaceChildren(t.about[2],night,t.about[4]);
-  $('.about h2').replaceChildren(t.about[0],tag('br'),t.about[1],tag('span','.'));
-  setText('.about p+p',t.about[5]);
-  $('.about .link').firstChild.nodeValue=t.about[6]+' ';
+  $('.story h2').replaceChildren(t.about[0],tag('br'),t.about[1],tag('span','.'));
+  setText('.story p',t.about[2]);
+  setText('.story p+p',t.about[3]);
+  $$('.stats li').forEach((item,i)=>{
+    const [value,label]=t.stats[i];
+    $('strong',item).textContent=value;
+    $('span',item).textContent=label;
+  });
+  setText('.scope p',t.scope);
+  setText('.scope p+p',t.scale);
   aria('.trades',t.nav[1]);
   $('.trade-title').replaceChildren(t.serviceTitle,tag('span','.'));
   trades.forEach((item,i)=>{
@@ -702,10 +674,20 @@ function setLocale(code,save=false){
   aria('.expand',t.ui[5]);aria('.prev',t.ui[6]);aria('.next',t.ui[7]);
   aria('.showcase',t.ui[8]);showcase.setAttribute('aria-roledescription',t.ui[16]);
   aria('.view-switch',t.ui[9]);aria('#detail',t.ui[11]);aria('.close',t.ui[12]);
-  $('.contact h2 a').replaceChildren(t.contact[0],tag('br'),t.contact[1]+' ',$('.contact h2 svg'));
+  const contact=t.contact;
+  const enquiry=$('.brief h2 a');
+  enquiry.replaceChildren(contact.title.slice(0,-1),tag('span','.'));
+  const meeting=$('.meeting');
+  meeting.firstChild.nodeValue=contact.meeting+' ';
+  meeting.href=enquiry.href+'?subject='+encodeURIComponent(contact.subject);
+  setText('.brief p',contact.start);
+  setText('.brief p+p',contact.project);
+  setText('.enquiries h3',contact.enquiries);
+  setText('.position',contact.position);
+  setText('.general h3',contact.general);
   const office=$('.contact-grid address');
-  office.replaceChildren('RASCON Construction s.r.o.',tag('br'),'Hlučkova 813/12',tag('br'),'199 00 Praha 9 – Letňany',tag('br'),t.contact[2]+' 14280299',tag('br'),t.contact[3]+' CZ14280299');
-  $('.foot-top').firstChild.nodeValue=t.contact[4]+' ';
+  office.replaceChildren('RASCON Construction s.r.o.',tag('br'),'Hlučkova 813/12',tag('br'),'199 00 Praha 9 – Letňany',tag('br'),contact.companyId+' 14280299',tag('br'),contact.vatId+' CZ14280299');
+  $('.foot-top').firstChild.nodeValue=contact.back+' ';
   fitHeadings();
   if(save){
     if(before){
