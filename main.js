@@ -549,9 +549,20 @@ trades.forEach((trade,i) => {
     if(chosenTrade<0)return;
     const panelTop=sceneControl.getBoundingClientRect().top;
     const navHeight=$('header').offsetHeight;
-    if(panelTop<navHeight-10&&window.innerHeight>520){
+    if(innerHeight<=520)return;
+    if(narrow.matches){
+      // Include only the selected answer, even while the previous one is closing.
+      const headings=trades.slice(0,i+1).reduce((h,t)=>h+$('h3',t).offsetHeight+1,0);
+      const end=trades[0].getBoundingClientRect().top+headings+$('.answer p',trade).offsetHeight;
+      const spaceAbove=panelTop-navHeight-10;
+      const overflow=end-innerHeight+60;
+      if(spaceAbove < -20 || (spaceAbove>0 && overflow>0)){
+        const top=spaceAbove<0 ? spaceAbove : Math.min(spaceAbove,overflow);
+        window.scrollBy({top,behavior:motionPreference.matches?'instant':'smooth'});
+      }
+    }else if(panelTop<navHeight-10){
       const labelTop=$('.trade-title').getBoundingClientRect().top;
-      const room=innerHeight-navHeight-(narrow.matches?56:0);
+      const room=innerHeight-navHeight;
       const end=trades[i].getBoundingClientRect().top+button.offsetHeight+$('.answer p',trade).offsetHeight;
       const destination=end-labelTop<room-20?labelTop:panelTop;
       window.scrollBy({top:destination-navHeight-10,behavior:motionPreference.matches?'instant':'smooth'});
@@ -591,8 +602,6 @@ function fitHeadings(){
   const hero=$('.hero h1'), w=hero.clientWidth;
   sizeLine(hero,[locale.title,words[0]],w*(narrow.matches ? .988 : .944));
   fitWord();
-  const countries=$('.stats li:last-child strong');
-  sizeLine(countries,[countries.textContent],countries.clientWidth);
   const categories=$('.hero-categories');
   sizeLine(categories,[categories.textContent],categories.clientWidth,3.8);
   const title=$('.trade-title'), titleBox=$('.trade-side');
@@ -602,7 +611,7 @@ function fitHeadings(){
   const heading=$('#client-heading');
   sizeLine(heading,[heading.textContent],heading.clientWidth);
   const portfolio=$('.projects-head h2');
-  sizeLine(portfolio,[locale.work[0]+'.'], $('.projects-head').clientWidth-(narrow.matches?0:$('.view-switch').offsetWidth+28));
+  sizeLine(portfolio,[locale.work[0]+'.'], $('.projects-head').clientWidth);
   if(narrow.matches)sizeLine($('.hero-claim'),[locale.claim.join('')],$('.hero-categories').clientWidth*.99);
   else $('.hero-claim').style.fontSize='';
   updatePhoto();
@@ -652,7 +661,8 @@ function setLocale(code,save=false){
     $('span',item).textContent=label;
   });
   setText('.scope p',t.scope);
-  setText('.scope p+p',t.scale);
+  setText('.scope p+p',t.team);
+  setText('.scale',t.scale);
   aria('.trades',t.nav[1]);
   $('.trade-title').replaceChildren(t.serviceTitle,tag('span','.'));
   trades.forEach((item,i)=>{
@@ -679,12 +689,10 @@ function setLocale(code,save=false){
   enquiry.replaceChildren(contact.title.slice(0,-1),tag('span','.'));
   const meeting=$('.meeting');
   meeting.firstChild.nodeValue=contact.meeting+' ';
-  meeting.href=enquiry.href+'?subject='+encodeURIComponent(contact.subject);
   setText('.brief p',contact.start);
   setText('.brief p+p',contact.project);
   setText('.enquiries h3',contact.enquiries);
   setText('.position',contact.position);
-  setText('.general h3',contact.general);
   const office=$('.contact-grid address');
   office.replaceChildren('RASCON Construction s.r.o.',tag('br'),'Hlučkova 813/12',tag('br'),'199 00 Praha 9 – Letňany',tag('br'),contact.companyId+' 14280299',tag('br'),contact.vatId+' CZ14280299');
   $('.foot-top').firstChild.nodeValue=contact.back+' ';
