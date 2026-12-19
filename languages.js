@@ -1,3 +1,5 @@
+// The team's retail experience predates the incorporation of RASCON in 2022.
+const yearsOfExperience = String(new Date().getFullYear() - 2008);
 const translations = {
 cs: {
  nav:['O nás','Služby','Realizace','Kontakt'],
@@ -10,7 +12,7 @@ cs: {
   "Víme, jak to chodí ve velkých firmách – schvalování změn má své procesy, a proto s ním v harmonogramu počítáme předem. Když termín reálně nedává smysl, řekneme vám to na rovinu hned na začátku."
  ],
  stats:[
-  ["2008","Začátky týmu v retailu"],
+  [yearsOfExperience,"Let zkušeností týmu"],
   ["2022","Založeno"],
   ["83","Dokončených projektů"],
   ["3","Země"]
@@ -56,7 +58,7 @@ en: {
   "We know how large companies work. Changes have to go through an approval process, so we allow time for it in the schedule. If a deadline is unrealistic, we tell you straight away."
  ],
  stats:[
-  ["2008","Our team’s start in retail"],
+  [yearsOfExperience,"Years of experience"],
   ["2022","Founded"],
   ["83","Completed projects"],
   ["3","Countries"]
@@ -102,7 +104,7 @@ de: {
   "Wir kennen die Abläufe in Großunternehmen und planen die Zeit für die Freigabe von Änderungen von Anfang an mit ein. Wenn ein Termin unrealistisch ist, sagen wir Ihnen das gleich zu Beginn offen."
  ],
  stats:[
-  ["2008","Unser Start im Einzelhandel"],
+  [yearsOfExperience,"Jahre Erfahrung im Team"],
   ["2022","Gegründet"],
   ["83","Abgeschlossene Projekte"],
   ["3","Länder"]
@@ -148,7 +150,7 @@ hu: {
   "Ismerjük a nagyvállalatok működését. A módosítások jóváhagyásának megvan a maga folyamata, ezért már az ütemtervben számolunk az ehhez szükséges idővel. Ha egy határidő nem tartható, azt már az elején őszintén megmondjuk."
  ],
  stats:[
-  ["2008","Első évünk a kiskereskedelemben"],
+  [yearsOfExperience,"Év szakmai tapasztalat"],
   ["2022","Alapítás éve"],
   ["83","Befejezett projekt"],
   ["3","Ország"]
@@ -194,7 +196,7 @@ pl: {
   "Wiemy, jak działają duże firmy. Zatwierdzanie zmian wymaga czasu, dlatego od początku uwzględniamy go w harmonogramie. Jeśli termin jest nierealny, od razu mówimy o tym wprost."
  ],
  stats:[
-  ["2008","Początki zespołu w handlu"],
+  [yearsOfExperience,"Lat doświadczenia zespołu"],
   ["2022","Rok założenia"],
   ["83","Ukończone projekty"],
   ["3","Kraje"]
@@ -240,7 +242,7 @@ sv: {
   "Vi vet hur det fungerar på stora företag. Det tar tid att få ändringar godkända, så vi räknar med det redan när vi gör tidsplanen. Om en tidsfrist är orealistisk säger vi det direkt."
  ],
  stats:[
-  ["2008","Teamets start i handeln"],
+  [yearsOfExperience,"Års erfarenhet i teamet"],
   ["2022","Grundat"],
   ["83","Slutförda projekt"],
   ["3","Länder"]
