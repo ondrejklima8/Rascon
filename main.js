@@ -181,7 +181,24 @@ function expand() {
   showProject(projectFor(slide));
 }
 $('.expand').addEventListener('click', expand);
-$('.stage').addEventListener('click', expand);
+const galleryStage = $('.stage');
+galleryStage.addEventListener('click', expand);
+function syncStage(){
+  if(narrow.matches){
+    galleryStage.setAttribute('role','button');
+    galleryStage.setAttribute('aria-haspopup','dialog');
+    galleryStage.setAttribute('aria-label',locale.ui[5]);
+    galleryStage.tabIndex=0;
+  }else{
+    for(const attr of ['role','aria-haspopup','aria-label','tabindex'])galleryStage.removeAttribute(attr);
+  }
+}
+narrow.addEventListener('change',syncStage);
+galleryStage.addEventListener('keydown',e=>{
+  if(!narrow.matches || (e.key!=='Enter' && e.key!==' '))return;
+  e.preventDefault();
+  if(!e.repeat)expand();
+});
 
 function controls(root, area, move) {
   $('.next',root).addEventListener('click', () => move(1));
@@ -207,7 +224,7 @@ function controls(root, area, move) {
     }
   }, {passive:false});
 }
-controls(showcase, $('.stage'), moveSlide);
+controls(showcase, galleryStage, moveSlide);
 controls(detail, photo, moveDetail);
 
 const views = $$('[data-view]');
@@ -499,16 +516,8 @@ function translateControls(code,t){
  setText('.cookie-social',social);
  cookieButton.setAttribute('aria-label',heading);
  cookieButton.title=heading;
- topLink.dataset.up=t.contact[4];
- topLink.dataset.down=t.work[0];
- labelTopLink();
-}
-// On phones the corner arrow first leads down to the photos, then back to the top.
-function labelTopLink(){
- const name=topLink.classList.contains('down')?topLink.dataset.down:topLink.dataset.up;
- if(!name)return;
- topLink.setAttribute('aria-label',name);
- topLink.title=name;
+ syncStage();
+ syncCorners();
 }
 // Re-anchor the part the visitor is reading when translated paragraphs change height.
 function readingAnchor(){
@@ -562,45 +571,37 @@ $$('[aria-controls="cookies"]').forEach(opener=>opener.addEventListener('click',
 topLink.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
- if(topLink.classList.contains('down')){
-   const top=showcase.getBoundingClientRect().top+scrollY-$('header').offsetHeight;
-   showcase.focus({preventScroll:true});
-   window.scrollTo({top:Math.max(0,top),behavior:motionPreference.matches?'instant':'smooth'});
-   return;
- }
- $('#obsah').focus({preventScroll:true});
- try{history.replaceState(null,'','#uvod')}catch{}
- window.scrollTo({top:0,behavior:motionPreference.matches?'instant':'smooth'});
+ const hash=topLink.hash;
+ const down=hash==='#fotografie';
+ const top=down?showcase.getBoundingClientRect().top+scrollY-$('header').offsetHeight:0;
+ (down?showcase:$('#obsah')).focus({preventScroll:true});
+ try{history.replaceState(null,'',hash)}catch{}
+ window.scrollTo({top,behavior:motionPreference.matches?'instant':'smooth'});
 });
 
-// The bar and cookie share one viewport anchor, including when Safari hides its toolbar.
+// The href drives the icon as well as native link actions such as opening a new tab.
 const pageTools=$('.page-tools');
-const blueSection=$('#sluzby'),contactSection=$('#kontakt');
 let cornerFrame;
 function syncCorners(){
- cornerFrame=0;
- const limit=document.documentElement.scrollHeight-innerHeight;
- const progress=Math.max(0,Math.min(1,scrollY/Math.max(1,limit)));
  const mobile=narrow.matches;
- const reading=mobile && scrollY>64;
- const baseline=innerHeight-pageTools.offsetHeight;
- const serviceRect=blueSection.getBoundingClientRect();
- const dark=contactSection.getBoundingClientRect().top<=baseline;
- const blue=serviceRect.top<=baseline && serviceRect.bottom>=baseline;
- // Where the initial viewport ends in the headline or work link, avoid intercepting it.
- const covered=mobile&&!reading&&showcase.getBoundingClientRect().top>baseline-4;
- pageTools.classList.toggle('covered',covered);
- pageTools.classList.toggle('reading',reading);
- pageTools.classList.toggle('on-blue',reading&&blue);
- pageTools.classList.toggle('on-dark',reading&&dark);
- pageTools.style.setProperty('--progress',progress.toFixed(4));
- const down=mobile&&scrollY<=48;
- if(topLink.classList.contains('down')!==down){topLink.classList.toggle('down',down);labelTopLink()}
+ const down=mobile&&scrollY<48;
+ const target=down?'#fotografie':'#uvod';
+ const label=down?locale.ui[8]:locale.contact[4];
+ if(topLink.getAttribute('href')!==target)topLink.setAttribute('href',target);
+ if(topLink.title!==label){
+   topLink.setAttribute('aria-label',label);
+   topLink.title=label;
+ }
+ if(!mobile){
+   const limit=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   pageTools.style.setProperty('--progress',Math.max(0,Math.min(1,scrollY/limit)).toFixed(4));
+ }
  topLink.classList.toggle('visible',mobile||scrollY>Math.min(innerHeight*.58,460));
 }
-function queueCorners(){if(!cornerFrame)cornerFrame=requestAnimationFrame(syncCorners)}
+function queueCorners(){if(!cornerFrame)cornerFrame=requestAnimationFrame(()=>{cornerFrame=0;syncCorners()})}
 window.addEventListener('scroll',queueCorners,{passive:true});
 window.addEventListener('resize',queueCorners);
+window.addEventListener('pageshow',queueCorners);
 if('ResizeObserver' in window)new ResizeObserver(queueCorners).observe(document.body);
 queueCorners();
 
