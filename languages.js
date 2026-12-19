@@ -42,7 +42,10 @@ cs: {
  ['Demolice eskalátoru · Pardubice','Demolice eskalátoru v prodejně C&A v obchodním centru Pyramida v Pardubicích.'],
  ['Příprava prodejny','Příprava obchodní jednotky pro Hervis.'],
  ['Výstavba pekárny · Liberec','Výstavba pekárny pro Lagardère na libereckém nádraží.'],
- ['Demolice eskalátoru · Praha','Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze.']],
+ ['Demolice eskalátoru · Praha','Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze.'],
+ ["Propojení dvou jednotek · Galerie Teplice","Dvě obchodní jednotky jsme uvedli do stavu Shell & Core. Vybourali jsme příčky a oba prostory spojili v jednu větší prodejnu. Zhotovili jsme podlahy i zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč. Nábytek jsme demontovali v původní prodejně a přestěhovali o dvě patra níž do nové."],
+ ["2023 · Rekonstrukce toalet · RASCON","Ve druhém patře u food courtu jsme zrekonstruovali toalety, umývárny i přebalovací koutek. Vyměnili jsme obklady, dlažbu, kabinky, strop a osvětlení."],
+ ["2020 · Central Most · Zkušenost týmu","Ještě před založením RASCONu se členové našeho týmu podíleli na přestavbě jídelní zóny Central Bistro. Vzniklo tu posezení u knihovny, barové pulty i dětský koutek."]],
  ui:["Přejít na obsah","Úvod","Hlavní navigace","Menu","Zavřít menu","Zobrazit celou fotografii","Předchozí fotografie","Další fotografie","Fotografie realizací","Zobrazení realizací","Zobrazit realizaci","Detail realizace","Zavřít detail","Další služba","Čas pořízení snímku","Jazyk","Karusel"],
  description:"Generální dodavatel pro retail, kanceláře a průmyslové prostory po celé ČR. Stavíme prodejny na klíč, rekonstruujeme komerční prostory a zajišťujeme demolice i předání ve stavu Shell & Core."
 },
@@ -87,7 +90,10 @@ en: {
  ['Escalator removal · Pardubice','Dismantling an escalator at C&A in the Pyramida shopping centre in Pardubice.'],
  ['Shop preparation','Preparing a retail unit for Hervis.'],
  ['Bakery fit-out · Liberec','Building a bakery for Lagardère at Liberec railway station.'],
- ['Escalator removal · Prague','Dismantling an escalator at Hamleys on Na Příkopě in Prague.']],
+ ['Escalator removal · Prague','Dismantling an escalator at Hamleys on Na Příkopě in Prague.'],
+ ["Joining two retail units · Galerie Teplice","We stripped two retail units back to shell and core and removed the partitions to create one larger store. We built the floors and staff facilities and installed the water lines, ventilation and electrical distribution board. We dismantled the furniture in the old store and moved it down two floors to the new one."],
+ ["2023 · Restroom refurbishment · RASCON","We refurbished the toilets, washrooms and baby changing area next to the food court on the second floor. We replaced the wall and floor tiles, cubicles, ceiling and lighting."],
+ ["2020 · Central Most · Team experience","Before RASCON was founded, members of our team worked on the Central Bistro food court refurbishment. The new space includes seating by the bookshelves, bar counters and a children’s play area."]],
  ui:["Skip to content","Home","Main navigation","Menu","Close menu","Show full photo","Previous photo","Next photo","Project photos","Project view","View project","Project details","Close details","Next service","Photo taken at","Language","Carousel"],
  description:"General contractor for retail, office and industrial projects across Czechia. Turnkey stores, commercial refurbishments, demolition and strip-outs to shell and core."
 },
@@ -132,7 +138,10 @@ de: {
  ['Rolltreppenrückbau · Pardubice','Demontage einer Rolltreppe bei C&A im Einkaufszentrum Pyramida in Pardubice.'],
  ['Ladenvorbereitung','Vorbereitung einer Ladenfläche für Hervis.'],
  ['Bäckereiausbau · Liberec','Ausbau einer Bäckerei für Lagardère am Bahnhof Liberec.'],
- ['Rolltreppenrückbau · Prag','Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag.']],
+ ['Rolltreppenrückbau · Prag','Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag.'],
+ ["Zusammenlegung zweier Ladenflächen · Galerie Teplice","Wir haben zwei Ladenflächen in den Rohbauzustand (Shell & Core) zurückversetzt und durch den Abbruch der Trennwände zu einer größeren Filiale verbunden. Wir bauten die Böden und Nebenräume aus und installierten Wasserleitungen, Lüftung und Stromverteiler. Die Möbel der alten Filiale demontierten wir und brachten sie zwei Etagen tiefer in die neue."],
+ ["2023 · Sanierung der WC-Anlagen · RASCON","Im zweiten Obergeschoss am Foodcourt sanierten wir die Toiletten, Waschbereiche und den Wickelbereich. Wir erneuerten Wand- und Bodenfliesen, Kabinen, Decke und Beleuchtung."],
+ ["2020 · Central Most · Erfahrung des Teams","Schon vor der Gründung von RASCON wirkten Mitglieder unseres Teams am Umbau des Foodcourts Central Bistro mit. Es entstanden Sitzplätze an den Bücherregalen, Bartheken und eine Spielecke."]],
  ui:["Zum Inhalt","Startseite","Hauptnavigation","Menü","Menü schließen","Ganzes Foto anzeigen","Vorheriges Foto","Nächstes Foto","Projektfotos","Projektansicht","Projekt ansehen","Projektdetails","Details schließen","Nächste Leistung","Aufnahmezeit","Sprache","Karussell"],
  description:"Generalunternehmer für Einzelhandel, Büros und Industrie in ganz Tschechien. Schlüsselfertiger Ladenbau, Umbau von Gewerbeflächen und Rückbau bis zum Rohbauzustand (Shell & Core)."
 },
@@ -177,7 +186,10 @@ hu: {
  ['Mozgólépcső bontása · Pardubice','Mozgólépcső bontása a pardubicei Pyramida bevásárlóközpont C&A üzletében.'],
  ['Üzlethelyiség előkészítése','Üzlethelyiség előkészítése a Hervis számára.'],
  ['Pékség kialakítása · Liberec','Pékség kialakítása a Lagardère számára a libereci vasútállomáson.'],
- ['Mozgólépcső bontása · Prága','Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban.']],
+ ['Mozgólépcső bontása · Prága','Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban.'],
+ ["Két üzlethelyiség összenyitása · Galerie Teplice","Két üzlethelyiséget bontottunk vissza Shell & Core állapotig, majd a válaszfalak elbontásával egy nagyobb üzletet alakítottunk ki. Elkészítettük a padlókat és a kiszolgálóhelyiségeket, kiépítettük a vízvezetékeket és a szellőzést, valamint beszereltük az elektromos elosztószekrényt. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."],
+ ["2023 · Mosdók felújítása · RASCON","A második emeleten, az ételudvar mellett felújítottuk az illemhelyeket, a kézmosókat és a pelenkázót. Kicseréltük a fal- és padlóburkolatokat, a fülkéket, a mennyezetet és a világítást."],
+ ["2020 · Central Most · A csapat tapasztalata","Csapatunk tagjai már a RASCON megalapítása előtt részt vettek a Central Bistro ételudvar átalakításában. A könyvespolcok mellett ülőhelyek, az ételudvarban bárpultok és játszósarok készültek."]],
  ui:["Ugrás a tartalomra","Kezdőlap","Főmenü","Menü","Menü bezárása","Teljes kép megjelenítése","Előző kép","Következő kép","Fotók a munkáinkról","Nézet","Projekt megtekintése","A projekt részletei","Bezárás","Következő szolgáltatás","A fotó készítésének időpontja","Nyelv","Képgaléria"],
  description:"Üzletek, irodák és ipari létesítmények generálkivitelezése Csehország egész területén. Kulcsrakész üzletépítés, átalakítás, bontás és visszaállítás Shell & Core állapotba."
 },
@@ -222,7 +234,10 @@ pl: {
  ['Demontaż schodów ruchomych · Pardubice','Demontaż schodów ruchomych w sklepie C&A w centrum handlowym Pyramida w Pardubicach.'],
  ['Przygotowanie lokalu','Przygotowanie lokalu handlowego dla sieci Hervis.'],
  ['Budowa piekarni · Liberec','Budowa piekarni dla Lagardère na dworcu kolejowym w Libercu.'],
- ['Demontaż schodów ruchomych · Praga','Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze.']],
+ ['Demontaż schodów ruchomych · Praga','Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze.'],
+ ["Połączenie dwóch lokali · Galerie Teplice","Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."],
+ ["2023 · Remont toalet · RASCON","Na drugim piętrze przy strefie gastronomicznej wyremontowaliśmy toalety, umywalnie i kącik do przewijania dzieci. Wymieniliśmy płytki ścienne i podłogowe, kabiny, sufit oraz oświetlenie."],
+ ["2020 · Central Most · Doświadczenie zespołu","Jeszcze przed powstaniem firmy RASCON członkowie naszego zespołu brali udział w przebudowie strefy gastronomicznej Central Bistro. Powstały tam miejsca przy biblioteczce, lady barowe i kącik zabaw dla dzieci."]],
  ui:["Przejdź do treści","Strona główna","Nawigacja główna","Menu","Zamknij menu","Pokaż całe zdjęcie","Poprzednie zdjęcie","Następne zdjęcie","Zdjęcia realizacji","Widok realizacji","Pokaż realizację","Szczegóły realizacji","Zamknij szczegóły","Następna usługa","Godzina wykonania zdjęcia","Język","Karuzela"],
  description:"Generalny wykonawca dla handlu, biur i przemysłu w całych Czechach. Budujemy sklepy pod klucz, przebudowujemy lokale użytkowe, prowadzimy rozbiórki i przywracamy lokale do stanu Shell & Core."
 },
@@ -267,7 +282,10 @@ sv: {
  ['Demontering av rulltrappa · Pardubice','Demontering av en rulltrappa hos C&A i köpcentrumet Pyramida i Pardubice.'],
  ['Förberedelse av butikslokal','Förberedelse av en butikslokal för Hervis.'],
  ['Bageri · Liberec','Inredning av ett bageri för Lagardère på järnvägsstationen i Liberec.'],
- ['Demontering av rulltrappa · Prag','Demontering av en rulltrappa hos Hamleys på Na Příkopě i Prag.']],
+ ['Demontering av rulltrappa · Prag','Demontering av en rulltrappa hos Hamleys på Na Příkopě i Prag.'],
+ ["Två lokaler blev en butik · Galerie Teplice","Vi återställde två butikslokaler till Shell & Core och rev mellanväggarna för att skapa en större butik. Vi byggde golv och personalutrymmen och installerade vattenledningar, ventilation och elcentral. Vi monterade ner inredningen i den gamla butiken och flyttade den två våningar ner till den nya."],
+ ["2023 · Renovering av toaletter · RASCON","På andra våningen vid restaurangtorget renoverade vi toaletterna, tvättutrymmena och skötplatsen. Vi bytte väggkakel, golvklinker, toalettbås, tak och belysning."],
+ ["2020 · Central Most · Teamets erfarenhet","Innan RASCON grundades medverkade flera i vårt team i ombyggnaden av restaurangtorget Central Bistro. Här finns nu sittplatser vid bokhyllorna, bardiskar och en lekhörna."]],
  ui:["Till innehållet","Startsida","Huvudmeny","Meny","Stäng menyn","Visa hela bilden","Föregående bild","Nästa bild","Projektbilder","Projektvy","Visa projekt","Projektdetaljer","Stäng detaljer","Nästa tjänst","Bilden togs","Språk","Bildspel"],
  description:"Generalentreprenör för butiker, kontor och industrilokaler i hela Tjeckien. Vi bygger nyckelfärdiga butiker, bygger om lokaler, river och återställer till Shell & Core."
 }
@@ -288,36 +306,184 @@ const photoAlts = {
     "Eskalátory v pardubickém obchodním centru před demolicí",
     "Prodejní plocha s odkrytým potrubím vzduchotechniky",
     "Prodejní pult a vitrína v nové pekárně na libereckém nádraží",
-    "Pracovníci nad odkrytým eskalátorem v pražském Hamleys"
+    "Pracovníci nad odkrytým eskalátorem v pražském Hamleys",
+    "Vstup do nové prodejny INTERSPORT v Galerii Teplice",
+    "Pánské toalety",
+    "Posezení u knihovny pod dřevěnými trámy"
   ],
   "en": [
     "Escalators in Pardubice before dismantling",
     "Shop floor with exposed ventilation ducts",
     "Counter and display case in the bakery at Liberec station",
-    "Crew above the exposed escalator at Hamleys in Prague"
+    "Crew above the exposed escalator at Hamleys in Prague",
+    "Entrance to the new INTERSPORT store at Galerie Teplice",
+    "Men’s toilets",
+    "Library seating under timber beams"
   ],
   "de": [
     "Rolltreppen in Pardubice vor der Demontage",
     "Ladenfläche mit offenen Lüftungsleitungen",
     "Verkaufstheke und Vitrine in der Bäckerei am Bahnhof Liberec",
-    "Team an der freigelegten Rolltreppe bei Hamleys in Prag"
+    "Team an der freigelegten Rolltreppe bei Hamleys in Prag",
+    "Eingang der neuen INTERSPORT-Filiale in der Galerie Teplice",
+    "Herren-WC",
+    "Sitzplätze unter Holzbalken an den Bücherregalen"
   ],
   "hu": [
     "Mozgólépcsők Pardubicében a bontás előtt",
     "Üzlettér látható légcsatornákkal",
     "Pult és vitrin a libereci vasútállomás pékségében",
-    "Munkások a prágai Hamleys kibontott mozgólépcsője felett"
+    "Munkások a prágai Hamleys kibontott mozgólépcsője felett",
+    "Az új INTERSPORT üzlet bejárata a Galerie Teplice bevásárlóközpontban",
+    "Férfimosdó",
+    "Ülőhelyek a fagerendák alatt a könyvespolcnál"
   ],
   "pl": [
     "Schody ruchome w Pardubicach przed demontażem",
     "Lokal z odsłoniętymi kanałami wentylacji",
     "Lada i witryna piekarni na dworcu w Libercu",
-    "Ekipa nad odsłoniętymi schodami ruchomymi w praskim Hamleys"
+    "Ekipa nad odsłoniętymi schodami ruchomymi w praskim Hamleys",
+    "Wejście do nowego sklepu INTERSPORT w centrum Galerie Teplice",
+    "Toaleta męska",
+    "Miejsca przy biblioteczce pod drewnianymi belkami"
   ],
   "sv": [
     "Rulltrappor i Pardubice före demontering",
     "Butikslokal med synliga ventilationskanaler",
     "Butiksdisk och monter i bageriet på stationen i Liberec",
-    "Arbetslaget ovanför den frilagda rulltrappan på Hamleys i Prag"
+    "Arbetslaget ovanför den frilagda rulltrappan på Hamleys i Prag",
+    "Entrén till den nya INTERSPORT-butiken i Galerie Teplice",
+    "Herrtoalett",
+    "Sittplatser vid bokhyllan under träbjälkar"
   ]
+};
+
+// The two Central Most albums have distinct dates and project credits.
+const albumText = {
+  "cs": {
+    "credit": "Foto",
+    "wc": [
+      "Pánské toalety",
+      "Bezbariérové WC s přebalovacím koutkem",
+      "Úklidová místnost",
+      "Dámské toalety"
+    ],
+    "bistro": [
+      "Posezení u knihovny pod dřevěnými trámy",
+      "Zelené lavice pod závěsnými rostlinami",
+      "Stoly a barový pult s červenými stoličkami",
+      "Jídelní zóna s dřevěnou konstrukcí a zelení",
+      "Červená křesla pod závěsnými svítidly",
+      "Čtenářský koutek vedle knihovny",
+      "Posezení u stěny s hodinami",
+      "Dětský koutek s barevnou herní plochou",
+      "Průchod mezi jídelními zónami",
+      "Detail závěsných svítidel nad barem"
+    ]
+  },
+  "en": {
+    "credit": "Photo",
+    "wc": [
+      "Men’s toilets",
+      "Accessible toilet with baby changing facilities",
+      "Cleaning cupboard",
+      "Women’s toilets"
+    ],
+    "bistro": [
+      "Library seating under timber beams",
+      "Green benches under hanging plants",
+      "Dining tables and red bar stools",
+      "Dining area with timber framing and plants",
+      "Red armchairs under pendant lights",
+      "Reading area by the bookshelves",
+      "Seating by the wall clock",
+      "Children’s play area",
+      "Walkway between seating areas",
+      "Pendant lights above the bar"
+    ]
+  },
+  "de": {
+    "credit": "Foto",
+    "wc": [
+      "Herren-WC",
+      "Barrierefreies WC mit Wickeltisch",
+      "Putzraum",
+      "Damen-WC"
+    ],
+    "bistro": [
+      "Sitzplätze unter Holzbalken an den Bücherregalen",
+      "Grüne Sitzbänke unter Hängepflanzen",
+      "Tische und rote Barhocker",
+      "Essbereich mit Holzkonstruktion und Pflanzen",
+      "Rote Sessel unter Pendelleuchten",
+      "Leseecke an den Bücherregalen",
+      "Sitzplätze bei der Wanduhr",
+      "Kinderspielecke",
+      "Durchgang zwischen Sitzbereichen",
+      "Pendelleuchten über der Theke"
+    ]
+  },
+  "hu": {
+    "credit": "Fotó",
+    "wc": [
+      "Férfimosdó",
+      "Akadálymentes mosdó pelenkázóval",
+      "Takarítószertár",
+      "Női mosdó"
+    ],
+    "bistro": [
+      "Ülőhelyek a fagerendák alatt a könyvespolcnál",
+      "Zöld padok függő növények alatt",
+      "Asztalok és piros bárszékek",
+      "Fa szerkezetű étkező növényekkel",
+      "Piros fotelek függőlámpák alatt",
+      "Olvasósarok a könyvespolcnál",
+      "Ülőhelyek a falióránál",
+      "Játszósarok",
+      "Átjáró az étkezőrészek között",
+      "Függőlámpák a pult felett"
+    ]
+  },
+  "pl": {
+    "credit": "Zdjęcie",
+    "wc": [
+      "Toaleta męska",
+      "Toaleta dostępna z przewijakiem",
+      "Pomieszczenie gospodarcze",
+      "Toaleta damska"
+    ],
+    "bistro": [
+      "Miejsca przy biblioteczce pod drewnianymi belkami",
+      "Zielone ławki pod wiszącymi roślinami",
+      "Stoły i czerwone stołki barowe",
+      "Strefa jadalna z drewnianą konstrukcją i roślinami",
+      "Czerwone fotele pod lampami",
+      "Kącik czytelniczy",
+      "Stoliki przy zegarze ściennym",
+      "Kącik zabaw",
+      "Przejście między strefami",
+      "Lampy wiszące nad barem"
+    ]
+  },
+  "sv": {
+    "credit": "Foto",
+    "wc": [
+      "Herrtoalett",
+      "Tillgänglig toalett med skötbord",
+      "Städrum",
+      "Damtoalett"
+    ],
+    "bistro": [
+      "Sittplatser vid bokhyllan under träbjälkar",
+      "Gröna bänkar under hängväxter",
+      "Bord och röda barstolar",
+      "Matplats med trästomme och växter",
+      "Röda fåtöljer under pendellampor",
+      "Läshörna vid bokhyllorna",
+      "Sittplatser vid väggklockan",
+      "Lekhörna",
+      "Gång mellan matplatserna",
+      "Pendellampor ovanför baren"
+    ]
+  }
 };

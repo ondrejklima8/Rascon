@@ -140,10 +140,10 @@ const detail = $('#detail');
 const photo = $('.photo');
 const projectFor = i => projects.find(p => Number(p.dataset.project) === i);
 const titleFor = p => $('h3', p.closest('figure')).textContent;
-const wrap = n => (n + slides.length) % slides.length;
+const wrap = (n, length) => (n + length) % length;
 let slide = 0;
 function moveSlide(step) {
-  slide = wrap(slide + step);
+  slide = wrap(slide + step, slides.length);
   slides.forEach((s,i) => {
     s.classList.toggle('active', i === slide);
     s.setAttribute('aria-hidden', String(i !== slide));
@@ -156,31 +156,54 @@ function moveSlide(step) {
 
 let selected;
 let fromStage;
-function showProject(project) {
+let shot = 0;
+const photosFor = project => albumText[document.documentElement.lang][project.dataset.album];
+function showProject(project, position = 0) {
   selected = project;
+  shot = position;
+  const set = photosFor(project);
   const image = new Image();
-  image.src = project.href;
-  image.alt = $('img',project).alt;
+  image.src = set ? project.href.replace(/-1\.webp$/, '-' + (shot+1) + '.webp') : project.href;
+  image.alt = set ? set[shot] : $('img',project).alt;
   photo.replaceChildren(image);
   $('.detail-copy h2').textContent = titleFor(project);
-  $('.detail-copy p').textContent = project.dataset.desc;
-  $(".shot-time").textContent = locale.ui[14] + " " + project.dataset.time;
+  const caption = $('figcaption span', project.closest('figure')).textContent;
+  $('.detail-copy p').textContent = set ? caption + ' · ' + image.alt : project.dataset.desc;
+  const meta = $('.shot-time');
+  if (project.dataset.source) {
+    const source = document.createElement('a');
+    source.href = project.dataset.source;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = albumText[document.documentElement.lang].credit + ' · ' + project.dataset.credit + ' ↗';
+    meta.replaceChildren(set ? (shot+1) + ' / ' + set.length + '　' : '', source);
+  } else {
+    meta.textContent = locale.ui[14] + ' ' + project.dataset.time;
+  }
   if (!detail.open) detail.showModal();
 }
 function moveDetail(step) {
   if (fromStage) {
     moveSlide(step);
     showProject(projectFor(slide));
-  } else {
-    showProject(projects[wrap(projects.indexOf(selected)+step)]);
+    return;
   }
+  const next = shot + step;
+  const set = photosFor(selected);
+  if (set && next >= 0 && next < set.length) {
+    showProject(selected, next);
+    return;
+  }
+  const project = projects[wrap(projects.indexOf(selected)+step,projects.length)];
+  showProject(project,step < 0 ? (photosFor(project)?.length || 1)-1 : 0);
 }
 for (const project of projects) {
   project.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !detail.showModal) return;
     e.preventDefault();
     fromStage = false;
-    showProject(project);
+    const pos = $$('img',project).indexOf(e.target);
+    showProject(project,Math.max(0,pos));
   });
   $('figcaption',project.closest('figure')).addEventListener('click', () => project.click());
 }
@@ -675,8 +698,12 @@ function setLocale(code,save=false){
     p.setAttribute('aria-label',t.ui[10]+' '+titleFor(p));
     p.dataset.desc=t.projects[i][1];
     $('figcaption span',p.closest('figure')).textContent=t.projects[i][0];
-    $('img',p).alt=photoAlts[code][i];
-    $('img',slides[i]).alt=photoAlts[code][i];
+    const caption = $('figcaption',p.closest('figure'));
+    const note = $('.case-note', caption);
+    if(note) note.textContent = p.dataset.desc;
+    const alts = albumText[code][p.dataset.album];
+    $$('img',p).forEach((img,j)=>img.alt = alts ? alts[j] : photoAlts[code][i]);
+    if(slides[i]) $('img',slides[i]).alt=photoAlts[code][i];
   });
   moveSlide(0);
   aria('.expand',t.ui[5]);aria('.prev',t.ui[6]);aria('.next',t.ui[7]);
