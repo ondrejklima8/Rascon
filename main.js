@@ -152,6 +152,7 @@ function moveSlide(step) {
   $('#slide-index').textContent = String(slide+1).padStart(2,'0');
   $('#slide-name').textContent = titleFor(slideProject());
   $(".task").textContent = $("figcaption span",slideProject().closest("figure")).textContent;
+  queueCorners();
   $('.progress').style.setProperty('--p', ((slide+1) / slides.length * 100) + '%');
 }
 
@@ -504,9 +505,15 @@ topLink.addEventListener('click',e=>{
 
 // The href drives the icon as well as native link actions such as opening a new tab.
 const pageTools=$('.page-tools');
-const readingBlocks=$$('.story,.scope,.trade-list');
+const readingBlocks=$$('.story,.scope,.trade-list,.person,.networks,.projects-head');
+const storefront=$('.slide[data-id="4"]');
 function obscuresCopy(){
  const controls=topLink.getBoundingClientRect();
+ // Fade floating controls while they cross the shop sign.
+ if(storefront.classList.contains('active')){
+   const front=storefront.getBoundingClientRect();
+   if(front.top+front.height*.18<controls.bottom && front.top+front.height*.30>controls.top)return true;
+ }
  return readingBlocks.some(block=>{
    const rect=block.getBoundingClientRect();
    return rect.top<controls.bottom+4 && rect.bottom>controls.top-4;
@@ -547,21 +554,24 @@ for(const [id,t] of Object.entries(translations))t.nav.splice(3,0,clientTitles[i
 const clientLinks=$$('button[data-client]');
 clientLinks.forEach(link=>link.addEventListener('click',()=>projectFor(Number(link.dataset.client)).click()));
 const trades = $$('.trade');
-const planButton = $('.blueprint');
+const tradeVisual=$('.trade-visual');
 const locales = Object.keys(translations);
 let locale = translations.cs;
 let chosenTrade = 0;
 let drawn = 0;
 const sceneControl=$('.machine');
+// Use the same player at both breakpoints, keeping the replay action and current frame.
+function placeDrawing(){
+  const target=narrow.matches?$('.art-slot',trades[drawn]):tradeVisual;
+  if(sceneControl.parentElement!==target)target.append(sceneControl);
+}
+narrow.addEventListener('change',placeDrawing);
 function updateDrawing(i) {
   drawn = i;
+  placeDrawing();
   pavilionMotion.describe();
   roomMotion.choose(i,chosenTrade!==-1);
   sketches.forEach((s,j) => s.classList.toggle('current',i===j));
-  $('.number').textContent = String(i+1).padStart(2,'0');
-  planButton.style.setProperty('--length',((i+1)*100/trades.length)+'%');
-  const next = chosenTrade===-1 ? i : (i+1)%trades.length;
-  planButton.setAttribute('aria-label',locale.ui[13]+' – '+locale.services[next]);
 }
 function selectTrade(i) {
   chosenTrade = i;
@@ -578,26 +588,19 @@ trades.forEach((trade,i) => {
   button.addEventListener('click',()=>{
     selectTrade(i===chosenTrade ? -1 : i);
     if(chosenTrade<0)return;
-    const panelTop=sceneControl.getBoundingClientRect().top;
-    const navHeight=$('header').offsetHeight;
-    if(innerHeight<=520)return;
+    // Measure the destination without the height of the answer that is closing.
+    const top=$('.trade-list').getBoundingClientRect().top;
+    const inset=$('header').offsetHeight+8;
+    let delta=0;
     if(narrow.matches){
-      // Include only the selected answer, even while the previous one is closing.
-      const headings=trades.slice(0,i+1).reduce((h,t)=>h+$('h3',t).offsetHeight+1,0);
-      const end=trades[0].getBoundingClientRect().top+headings+$('.answer>div',trade).scrollHeight;
-      const spaceAbove=panelTop-navHeight-10;
-      const overflow=end-innerHeight+60;
-      if(spaceAbove < -20 || (spaceAbove>0 && overflow>0)){
-        const top=spaceAbove<0 ? spaceAbove : Math.min(spaceAbove,overflow);
-        window.scrollBy({top,behavior:motionPreference.matches?'instant':'smooth'});
-      }
-    }else if(panelTop<navHeight-10){
-      const labelTop=$('.trade-title').getBoundingClientRect().top;
-      const room=innerHeight-navHeight;
-      const end=trades[i].getBoundingClientRect().top+button.offsetHeight+$('.answer>div',trade).scrollHeight;
-      const destination=end-labelTop<room-20?labelTop:panelTop;
-      window.scrollBy({top:destination-navHeight-10,behavior:motionPreference.matches?'instant':'smooth'});
+      const offset=trades.slice(0,i).reduce((sum,t)=>sum+$('h3',t).getBoundingClientRect().height+1,0);
+      const heading=top+offset;
+      const end=heading+button.offsetHeight+$('.answer>div',trade).scrollHeight;
+      if(heading<inset || end>innerHeight-12)delta=heading-inset;
+    }else if(top<inset || top+sceneControl.offsetHeight>innerHeight){
+      delta=top-inset;
     }
+    if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:motionPreference.matches?'instant':'smooth'});
   });
   button.addEventListener('keydown',e=>{
     const jump={ArrowDown:(i+1)%trades.length,ArrowUp:(i+trades.length-1)%trades.length,Home:0,End:trades.length-1}[e.key];
@@ -606,7 +609,6 @@ trades.forEach((trade,i) => {
     $('button',trades[jump]).focus();
   });
 });
-planButton.addEventListener('click',()=>selectTrade(chosenTrade===-1?drawn:(chosenTrade+1)%trades.length));
 const requestedView=new URL(location.href).searchParams.get('sluzba');
 const serviceIds=['retail','stavby','demolice'];
 selectTrade(Math.max(0,serviceIds.indexOf(requestedView==='interiery'?'stavby':requestedView)));
@@ -636,8 +638,8 @@ function fitHeadings(){
   fitWord();
   const coverage=$('.stats .coverage');
   sizeLine($('strong',coverage),[locale.stats[3][0]],coverage.clientWidth*.98);
-  const title=$('.trade-title'), titleBox=$('.trade-side');
-  sizeLine(title,[locale.serviceTitle+'.'],narrow.matches?titleBox.clientWidth-$('.blueprint').offsetWidth-12:titleBox.clientWidth*.946);
+  const title=$('.trade-title');
+  sizeLine(title,[locale.serviceTitle+'.'],$('.trade-list').clientWidth*.99);
   const about=$('.about h2');
   sizeLine(about,[locale.about[0],locale.about[1]+'.'],about.clientWidth);
   const heading=$('#client-heading');
@@ -664,7 +666,7 @@ function setLocale(code,save=false){
   aria('#nav',t.ui[2]);
   translateControls(code,t);
   menu(false);
-  links.forEach((a,i)=>a.textContent=t.nav[i]);
+  links.forEach((a,i)=>a.firstChild.nodeValue=t.nav[i]);
   $('.contact-link').firstChild.nodeValue=t.nav[4]+' ';
   $('#client-heading').replaceChildren(clientTitles[code][1],tag('span','.'));
   clientLinks.forEach(btn=>btn.setAttribute('aria-label',t.ui[10]+' '+$('img',btn).alt));
@@ -703,7 +705,7 @@ function setLocale(code,save=false){
       p.append(tag('strong',line.emphasis));
       return p;
     });
-    $('.answer>div',item).replaceChildren(...paragraphs);
+    $('.answer-copy',item).replaceChildren(...paragraphs);
   });
   updateDrawing(drawn);
   $('.projects-head h2').replaceChildren(t.work[0],tag('span','.'));
