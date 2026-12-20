@@ -1,9 +1,7 @@
 ---
 import type { Dictionary } from '../../i18n/types';
-import { asset } from '../../utils/paths';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
-const A = asset('');
 ---
 <dialog id="cookies" class="sheet" aria-labelledby="cookie-title">
  <div class="sheet-inner">

@@ -1,0 +1,45 @@
+# Realizace: Hervis
+# Koncept – případová studie se zatím nepublikuje (status: draft).
+# Údaje převzaté z hlavní stránky. Nevyplněné údaje se na stránce nezobrazí.
+status: draft
+order: 7
+kind: rascon
+client: "Hervis"
+services: [retail]
+photos:
+  after:
+    - src: assets/hervis-1536.webp
+      width: 1536
+      height: 2048
+      alt:
+        cs: "Prodejní plocha s odkrytým potrubím vzduchotechniky"
+        en: "Shop floor with exposed ventilation ducts"
+        de: "Ladenfläche mit offenen Lüftungsleitungen"
+        hu: "Üzlettér látható légcsatornákkal"
+        pl: "Lokal z odsłoniętymi kanałami wentylacji"
+        sv: "Butikslokal med synliga ventilationskanaler"
+translations:
+  cs:
+    title: "Hervis"
+    projectType: "Příprava prodejny"
+    summary: "Příprava obchodní jednotky pro Hervis."
+  en:
+    title: "Hervis"
+    projectType: "Shop preparation"
+    summary: "Preparing a retail unit for Hervis."
+  de:
+    title: "Hervis"
+    projectType: "Ladenvorbereitung"
+    summary: "Vorbereitung einer Ladenfläche für Hervis."
+  hu:
+    title: "Hervis"
+    projectType: "Üzlethelyiség előkészítése"
+    summary: "Üzlethelyiség előkészítése a Hervis számára."
+  pl:
+    title: "Hervis"
+    projectType: "Przygotowanie lokalu"
+    summary: "Przygotowanie lokalu handlowego dla sieci Hervis."
+  sv:
+    title: "Hervis"
+    projectType: "Förberedelse av butikslokal"
+    summary: "Förberedelse av en butikslokal för Hervis."

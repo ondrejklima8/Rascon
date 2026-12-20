@@ -1,0 +1,31 @@
+# Služba: Retail
+# Koncept – podstránka se zatím nepublikuje (status: draft).
+status: draft
+order: 1
+homeIndex: 0
+translations:
+  cs:
+    title: "Retail"
+    intro: "Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Od těchto termínů plánujeme celou realizaci."
+    phases:
+      - title: "Prohlídka a posouzení prostoru"
+      - title: "Demontáže a Shell & Core"
+      - title: "Stavební úpravy a příčky"
+      - title: "Elektroinstalace, voda a vzduchotechnika"
+      - title: "Podlahy, osvětlení a vybavení"
+      - title: "Dokončení a předání prodejny"
+  en:
+    title: "Retail"
+    intro: "First we ask when you plan to open and when you need to start bringing in stock. We work backwards from those dates."
+  de:
+    title: "Ladenbau"
+    intro: "Zuerst fragen wir, wann Sie eröffnen und ab wann Sie Ware anliefern möchten. Von diesen Terminen aus planen wir rückwärts."
+  hu:
+    title: "Üzletépítés"
+    intro: "Először azt kérdezzük meg, mikor nyit az üzlet, és mikor kell megkezdeni az áru beszállítását. Ezekből az időpontokból kiindulva ütemezzük a munkát."
+  pl:
+    title: "Sklepy"
+    intro: "Najpierw pytamy, kiedy otwieracie sklep i kiedy musicie zacząć przyjmować dostawy towaru. Na tej podstawie ustalamy harmonogram prac."
+  sv:
+    title: "Butiker"
+    intro: "Först frågar vi när ni ska öppna och när ni behöver börja ta emot varor. Sedan planerar vi arbetet utifrån de datumen."

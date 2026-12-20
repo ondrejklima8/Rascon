@@ -1,0 +1,127 @@
+# RASCON Construction — společná dokumentace pro AI asistenty
+
+Tento soubor čtou **Claude** i **ChatGPT** (a kdokoli další, kdo na webu pracuje). Popisuje strukturu projektu, rozdělení práce a pravidla, aby na sebe změny navazovaly.
+
+## Rozdělení práce
+
+| Claude (technika) | ChatGPT (kreativa) |
+|---|---|
+| Architektura, Astro a TypeScript | Kreativní směr, vizuální identita, UX/UI |
+| Komponenty, datová struktura, překladový systém | Návrhy stránek, ilustrace a výkresy |
+| Výkon, technické SEO, přístupnost | Animace a jejich choreografie |
+| Testy, sestavení, nasazení, údržba | Marketingové texty a případové studie |
+
+Kreativní změny dělejte v souborech označených níže jako **kreativní**. Technické soubory měňte jen po dohodě, jinak se změny přepíší nebo rozbijí sestavení.
+
+## Technologie
+
+- [Astro](https://astro.build) 7, statický výstup (`output: 'static'`) – výsledek je obyčejné HTML/CSS/JS ve složce `dist/`, server nepotřebuje Node.js.
+- TypeScript pro architekturu (`src/i18n`, `src/utils`, `src/content.config.ts`). Skripty animací jsou čistý JavaScript (ES moduly), aby šly snadno upravovat.
+- CSS bez frameworku, font Geist (lokálně), SVG a Canvas pro animace. Bez databáze, serveru, WordPressu i Three.js.
+
+## Struktura
+
+```
+src/
+├── components/
+│   ├── layout/        Header, Footer, IntroScreen (úvodní logo), PageTools (cookies + šipka)
+│   ├── sections/      sekce hlavní stránky: Hero, Showcase (karusel), About, Services, Projects, References, Contact
+│   ├── animations/    ★ kreativní: výkresy a animace (každá ve vlastním souboru)
+│   │   ├── BuildingModel.astro        výstavba budovy RASCON v úvodu
+│   │   ├── RetailScene.astro          služba Retail
+│   │   ├── OfficeScene.astro          služba Kanceláře (canvas, kreslí scripts/animations/office.js)
+│   │   ├── DemolitionScene.astro      služba Demolice
+│   │   └── milestones/                milníky v sekci O nás (4 výkresy)
+│   ├── navigation/    LanguageDialog (jazykové menu), CookieDialog, Breadcrumbs
+│   ├── ui/            Logo, PencilUnderline (ručně kreslené podtržení), AnswerCopy, ProjectDetailDialog
+│   └── HomePage.astro  složení hlavní stránky
+├── layouts/
+│   ├── BaseLayout.astro      <head>, SEO, globální styly
+│   ├── SubpageLayout.astro   rámec podstránek (hlavička, drobečková navigace, patička)
+│   ├── ServiceLayout.astro   šablona podstránky služby
+│   └── ProjectLayout.astro   šablona případové studie
+├── content/           ★ kreativní: obsah podstránek (YAML)
+│   ├── services/      retail.yaml, kancelare-a-komercni-prostory.yaml, demolice.yaml
+│   └── projects/      intersport-teplice.yaml, central-most.yaml, …
+├── content.config.ts  schéma (kontrola) obsahu služeb a realizací
+├── i18n/
+│   ├── cs/ en/ de/ hu/ pl/ sv/   ★ kreativní: texty v jednotlivých jazycích (index.ts)
+│   ├── locales.ts     seznam jazyků
+│   ├── routes.ts      lokalizované adresy (/sluzby/ × /en/services/ …)
+│   ├── index.ts       pomocné funkce
+│   └── client.ts      překlady pro skripty v prohlížeči
+├── pages/             adresy webu: index.astro (čeština), [locale]/ (ostatní jazyky), [...path].astro (podstránky), sitemap.xml, robots.txt
+├── scripts/
+│   ├── main.js        logika hlavní stránky (slogan, menu, galerie, služby, přepínání jazyka)
+│   ├── site.js        ovládání podstránek
+│   ├── core/          motion.js (vypnutí pohybu), dom.js
+│   └── animations/    ★ kreativní: assembly.js (přehrávač SVG výkresů), office.js, milestones.js
+├── styles/            ★ kreativní: global.css importuje 01-…11-*.css (pořadí je důležité)
+├── data/company.ts    firemní údaje (adresa, IČO, telefon, sociální sítě)
+└── assets/fonts/      Geist + licence
+public/assets/         fotografie a loga (kopírují se beze změny)
+legacy/                původní web před migrací (jen pro porovnání, po schválení se smaže)
+deploy/forpsi/         .htaccess pro FORPSI
+scripts/               kontroly: check-i18n.mjs, test-build.mjs, screenshots.mjs
+```
+
+## Jak upravit animaci (příklad: kanceláře)
+
+1. Kresba a časování jsou v `src/scripts/animations/office.js` (canvas), plátno je `src/components/animations/OfficeScene.astro`.
+2. Přehrávání, opakování kliknutím a spuštění při doscrollování zajišťuje `playDrawing` v `src/scripts/main.js` – to není potřeba měnit.
+3. Animace musí vracet objekt `{ paint(časVSekundách) → hotovo?, still() }`. Délku si určuje sama.
+4. SVG výkresy (budova, Retail, Demolice) používají atributy `data-fit="začátek délka posunX posunY"` a `data-light="čas"`; délky scén jsou v `SCENE_LENGTH` v `scripts/animations/assembly.js`.
+5. Respektujte `motionPreference` (`scripts/core/motion.js`): při „omezit pohyb“ se má zobrazit konečný stav.
+
+Novou animaci přidejte jako nový soubor v `src/components/animations/` (+ případně skript v `src/scripts/animations/`) a vložte ji do sekce nebo šablony.
+
+## Texty a jazyky
+
+- Texty hlavní stránky: `src/i18n/<jazyk>/index.ts`. Čeština je vzor; každý jazyk musí mít **stejné klíče a stejný počet položek**. `npm run build` to kontroluje a při chybě skončí.
+- Adresy: čeština v kořeni (`/`), ostatní `/en/`, `/de/`, `/hu/`, `/pl/`, `/sv/`. Názvy sekcí v adrese se překládají v `src/i18n/routes.ts`.
+- Na hlavní stránce přepne jazyk text bez načtení stránky a změní adresu; staré odkazy `?lang=en` fungují dál.
+- Při přepnutí jazyka zůstává návštěvník na stejné podstránce (jazykové menu má pro každý jazyk adresu té samé stránky).
+- Neměňte marketingové texty bez schválení (kreativní tým).
+
+## Podstránky služeb a realizací
+
+- Nová realizace = nový soubor `src/content/projects/<adresa>.yaml`. Šablona se nemění. Pole popisuje `src/content.config.ts`; všechny údaje kromě názvu jsou volitelné a nevyplněné se nezobrazí.
+- `kind: rascon` = zakázka RASCONu, `kind: team` = předchozí zkušenost členů týmu.
+- `status: draft` = koncept, na webu není. Náhled konceptů: `SHOW_DRAFTS=true npm run dev`.
+- `status: published` vyžaduje texty ve všech šesti jazycích, jinak sestavení skončí chybou.
+- Šablony `ServiceLayout` a `ProjectLayout` jsou zatím jen technický základ bez finálního designu.
+- **Nevymýšlet** reference, hodnocení, certifikace ani údaje o zakázkách. Používat jen ověřená fakta.
+
+## Spuštění a kontrola
+
+```bash
+npm install            # poprvé
+npm run dev            # vývojový server na http://localhost:4321/Rascon/
+npm run build          # kontrola překladů + sestavení do dist/
+npm test               # překlady, typy, sestavení a kontrola výsledku (odkazy, SEO značky)
+npm run screenshots -- --old <adresa původní verze> --new <adresa nové verze>   # porovnání vzhledu
+```
+
+Parametry v URL: `?motion=off` vypne animace, `?sluzba=retail|stavby|demolice` otevře danou službu.
+
+## Prostředí a nasazení
+
+| Prostředí | Adresa | Sestavení | Jak se nasazuje |
+|---|---|---|---|
+| Vývojová verze | ondrejklima8.github.io/Rascon/ | `npm run build:pages` | `.github/workflows/pages.yml` (po přepnutí Pages na GitHub Actions) |
+| Náhled ke schválení | ondrejklima8.github.io/Rascon/nahled/ | `npm run build:preview` | ručně, složka `nahled/` ve větvi main |
+| Testovací (FORPSI) | např. test.rascon.cz | proměnné prostředí `staging` | `.github/workflows/deploy-forpsi.yml`, ručně |
+| Produkce (FORPSI) | rascon.cz | `npm run build:production` | stejný workflow, **zatím vypnuto** |
+
+- Doménu a podadresář určují proměnné `SITE_URL` a `BASE_PATH` (žádná úprava kódu). Odkazy v kódu vždy přes `asset()` a `page()` z `src/utils/paths.ts`.
+- `NOINDEX=true` zakáže indexaci (testovací prostředí, náhled).
+- Přístupy k FTP/SFTP jsou jen v GitHub Secrets prostředí `staging`/`production`, nikdy v kódu.
+- Nasazení na FORPSI: šifrovaně (SFTP nebo FTPS), nejdřív nové soubory, pak HTML, nakonec smazání starých. Před nasazením se stáhne záloha serveru. Návrat k předchozí verzi = spustit workflow s předchozí značkou `deploy-<prostředí>-<datum>`.
+
+## Pravidla
+
+- Zachovat schválený vzhled: krémové pozadí, modrá, černobílá typografie, Geist, technické výkresy, kótovací čáry, logo a jeho proporce.
+- Nové soubory a cesty vždy přes `src/utils/paths.ts` (funguje v podadresáři i v kořeni domény).
+- Přístupnost WCAG 2.2 AA: popisky tlačítek, ovládání klávesnicí, `alt` u fotografií, respektovat „omezit pohyb“.
+- Jedna stránka = jeden `<h1>`.
+- Po změně spusťte `npm test`. Změny dělejte ve vlastní větvi a slučujte přes pull request.

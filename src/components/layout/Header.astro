@@ -1,12 +1,10 @@
 ---
 import type { Dictionary } from '../../i18n/types';
-import { asset } from '../../utils/paths';
 import Logo from '../ui/Logo.astro';
 interface Props { t: Dictionary; locale: Locale; home?: string }
 // `home` is '' on the home page (plain #hash links) and the localized home URL on subpages.
 const { t, locale, home = '' } = Astro.props;
 const current = localeInfo[locale];
-const A = asset('');
 import { localeInfo, type Locale } from '../../i18n/locales';
 ---
 <header class="pad"><a class="logo" href={`${home}#uvod`} aria-label={`RASCON Construction — ${t.ui[1]}`}><Logo /></a>

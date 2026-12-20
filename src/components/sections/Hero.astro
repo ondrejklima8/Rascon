@@ -2,10 +2,8 @@
 import BuildingModel from '../animations/BuildingModel.astro';
 import PencilUnderline from '../ui/PencilUnderline.astro';
 import type { Dictionary } from '../../i18n/types';
-import { asset } from '../../utils/paths';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
-const A = asset('');
 ---
 <section class="hero pad" id="obsah" tabindex="-1"><p class="hero-intro">{t.intro}</p>
     <div class="hero-main">

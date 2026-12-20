@@ -1,0 +1,46 @@
+# Realizace: Hamleys
+# Koncept – případová studie se zatím nepublikuje (status: draft).
+# Údaje převzaté z hlavní stránky. Nevyplněné údaje se na stránce nezobrazí.
+status: draft
+order: 6
+kind: rascon
+client: "Hamleys"
+location: "Praha"
+services: [demolice]
+photos:
+  after:
+    - src: assets/hamleys-1536.webp
+      width: 1536
+      height: 2048
+      alt:
+        cs: "Pracovníci nad odkrytým eskalátorem v pražském Hamleys"
+        en: "Crew above the exposed escalator at Hamleys in Prague"
+        de: "Team an der freigelegten Rolltreppe bei Hamleys in Prag"
+        hu: "Munkások a prágai Hamleys kibontott mozgólépcsője felett"
+        pl: "Ekipa nad odsłoniętymi schodami ruchomymi w praskim Hamleys"
+        sv: "Arbetslaget ovanför den frilagda rulltrappan på Hamleys i Prag"
+translations:
+  cs:
+    title: "Hamleys"
+    projectType: "Demolice eskalátoru"
+    summary: "Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze."
+  en:
+    title: "Hamleys"
+    projectType: "Escalator removal"
+    summary: "Dismantling an escalator at Hamleys on Na Příkopě in Prague."
+  de:
+    title: "Hamleys"
+    projectType: "Rolltreppenrückbau"
+    summary: "Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag."
+  hu:
+    title: "Hamleys"
+    projectType: "Mozgólépcső bontása"
+    summary: "Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban."
+  pl:
+    title: "Hamleys"
+    projectType: "Demontaż schodów ruchomych"
+    summary: "Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze."
+  sv:
+    title: "Hamleys"
+    projectType: "Demontering av rulltrappa"
+    summary: "Demontering av en rulltrappa hos Hamleys på Na Příkopě i Prag."

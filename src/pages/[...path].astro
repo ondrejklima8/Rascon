@@ -1,0 +1,35 @@
+---
+// Všechny podstránky služeb a realizací ve všech jazycích. Adresy skládá i18n/routes.ts.
+// Nová realizace = nový soubor v src/content/projects/ (šablonu není třeba měnit).
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import { routePath } from '../i18n/routes';
+import { visibleEntries, entryLocales } from '../utils/content';
+
+export async function getStaticPaths() {
+  const services = await visibleEntries('services');
+  const projects = await visibleEntries('projects');
+  const paths = [];
+  for (const entry of services) {
+    const available = entryLocales(entry);
+    const related = projects.filter((p) => p.data.services.some((ref) => ref.id === entry.id));
+    const others = services.filter((s) => s.id !== entry.id);
+    for (const locale of available) {
+      const path = routePath(locale, { type: 'service', id: entry.id, slug: entry.data.slug }).replace(/\/$/, '');
+      paths.push({ params: { path }, props: { kind: 'service' as const, entry, locale, available, related, others } });
+    }
+  }
+  for (const entry of projects) {
+    const available = entryLocales(entry);
+    for (const locale of available) {
+      const path = routePath(locale, { type: 'project', id: entry.id, slug: entry.data.slug }).replace(/\/$/, '');
+      paths.push({ params: { path }, props: { kind: 'project' as const, entry, locale, available, services } });
+    }
+  }
+  return paths;
+}
+const props = Astro.props as any;
+---
+{props.kind === 'service'
+  ? <ServiceLayout entry={props.entry} locale={props.locale} available={props.available} related={props.related} others={props.others} />
+  : <ProjectLayout entry={props.entry} locale={props.locale} available={props.available} services={props.services} />}

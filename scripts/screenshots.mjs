@@ -34,7 +34,9 @@ for (const [device, vp] of Object.entries(viewports)) {
       await page.goto(url, { waitUntil: 'networkidle' });
       await page.evaluate(async () => {
         // Načíst líně načítané obrázky a vrátit se nahoru.
+        for (const img of document.images) img.loading = 'eager';
         for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+        await Promise.race([Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.addEventListener('load', r); img.addEventListener('error', r); })))), new Promise((r) => setTimeout(r, 4000))]);
         scrollTo(0, 0); await document.fonts.ready; await new Promise((r) => setTimeout(r, 400));
       });
       const file = `${out}/${device}-${lang}-${which}.png`;

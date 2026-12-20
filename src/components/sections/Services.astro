@@ -4,10 +4,8 @@ import OfficeScene from '../animations/OfficeScene.astro';
 import DemolitionScene from '../animations/DemolitionScene.astro';
 import AnswerCopy from '../ui/AnswerCopy.astro';
 import type { Dictionary } from '../../i18n/types';
-import { asset } from '../../utils/paths';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
-const A = asset('');
 ---
   <section class="section pad blue trades" id="sluzby" aria-label={t.nav[1]}>
     <div class="trade-side">

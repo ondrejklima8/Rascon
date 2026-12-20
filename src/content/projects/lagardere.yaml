@@ -1,0 +1,46 @@
+# Realizace: Lagardère
+# Koncept – případová studie se zatím nepublikuje (status: draft).
+# Údaje převzaté z hlavní stránky. Nevyplněné údaje se na stránce nezobrazí.
+status: draft
+order: 5
+kind: rascon
+client: "Lagardère"
+location: "Liberec"
+services: [retail]
+photos:
+  after:
+    - src: assets/pekarna-2048.webp
+      width: 2048
+      height: 1536
+      alt:
+        cs: "Prodejní pult a vitrína v nové pekárně na libereckém nádraží"
+        en: "Counter and display case in the bakery at Liberec station"
+        de: "Verkaufstheke und Vitrine in der Bäckerei am Bahnhof Liberec"
+        hu: "Pult és vitrin a libereci vasútállomás pékségében"
+        pl: "Lada i witryna piekarni na dworcu w Libercu"
+        sv: "Butiksdisk och monter i bageriet på stationen i Liberec"
+translations:
+  cs:
+    title: "Lagardère"
+    projectType: "Výstavba pekárny"
+    summary: "Výstavba pekárny pro Lagardère na libereckém nádraží."
+  en:
+    title: "Lagardère"
+    projectType: "Bakery fit-out"
+    summary: "Building a bakery for Lagardère at Liberec railway station."
+  de:
+    title: "Lagardère"
+    projectType: "Bäckereiausbau"
+    summary: "Ausbau einer Bäckerei für Lagardère am Bahnhof Liberec."
+  hu:
+    title: "Lagardère"
+    projectType: "Pékség kialakítása"
+    summary: "Pékség kialakítása a Lagardère számára a libereci vasútállomáson."
+  pl:
+    title: "Lagardère"
+    projectType: "Budowa piekarni"
+    summary: "Budowa piekarni dla Lagardère na dworcu kolejowym w Libercu."
+  sv:
+    title: "Lagardère"
+    projectType: "Bageri"
+    summary: "Inredning av ett bageri för Lagardère på järnvägsstationen i Liberec."

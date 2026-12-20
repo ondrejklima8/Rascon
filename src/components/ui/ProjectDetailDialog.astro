@@ -1,9 +1,7 @@
 ---
 import type { Dictionary } from '../../i18n/types';
-import { asset } from '../../utils/paths';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
-const A = asset('');
 ---
 <dialog aria-label={t.ui[11]} id="detail">
   <button type="button" class="circle close" aria-label={t.ui[12]} autofocus><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4L20 20M4 20L20 4"/></svg></button>

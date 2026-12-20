@@ -4,10 +4,8 @@ import HeadquartersElevation from '../animations/milestones/HeadquartersElevatio
 import ProjectsElevation from '../animations/milestones/ProjectsElevation.astro';
 import CoverageElevation from '../animations/milestones/CoverageElevation.astro';
 import type { Dictionary } from '../../i18n/types';
-import { asset } from '../../utils/paths';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
-const A = asset('');
 import { resolveStats } from '../../i18n';
 const stats = resolveStats(t);
 ---

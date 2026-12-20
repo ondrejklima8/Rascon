@@ -1,0 +1,24 @@
+# Služba: Demolice
+# Koncept – podstránka se zatím nepublikuje (status: draft).
+status: draft
+order: 3
+homeIndex: 2
+translations:
+  cs:
+    title: "Demolice"
+    intro: "Bouráme příčky, demontujeme zařízení a vyklízíme celé provozy. Jednotky uvádíme do stavu Shell & Core přesně podle technických podmínek pronajímatele – od vybourání podlah na požadovanou výšku až po šetrnou demontáž nájemnických rozvodů a vzduchotechniky."
+  en:
+    title: "Demolition"
+    intro: "We remove partitions, dismantle equipment and clear entire premises. We return units to shell and core condition to the landlord’s specifications, stripping floors back to the required level and carefully removing services and ventilation systems installed by the tenant."
+  de:
+    title: "Rückbau"
+    intro: "Wir entfernen Trennwände, demontieren Anlagen und räumen ganze Betriebsstätten. Beim Rückbau auf Shell & Core halten wir uns an die technischen Vorgaben des Vermieters. Wir tragen Böden bis zur geforderten Höhe ab und demontieren die vom Mieter eingebauten Leitungen und Lüftungsanlagen fachgerecht."
+  hu:
+    title: "Bontás"
+    intro: "Válaszfalakat bontunk, berendezéseket szerelünk le és teljes üzemeket ürítünk ki. A bérleményt a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő által kiépített vezetékeket és légtechnikai rendszereket gondosan leszereljük."
+  pl:
+    title: "Rozbiórki"
+    intro: "Wyburzamy ścianki działowe, demontujemy urządzenia i opróżniamy całe obiekty. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Skuwamy podłogi do wymaganej rzędnej i ostrożnie demontujemy instalacje oraz wentylację najemcy."
+  sv:
+    title: "Rivning"
+    intro: "Vi river mellanväggar, demonterar utrustning och tömmer hela lokaler. Vi återställer lokaler till Shell & Core enligt hyresvärdens tekniska krav. Vi bilar bort golv till rätt nivå och demonterar varsamt de ledningar och ventilationssystem som hyresgästen har installerat."

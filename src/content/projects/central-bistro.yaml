@@ -1,0 +1,114 @@
+# Realizace: Central Bistro
+# Koncept – případová studie se zatím nepublikuje (status: draft).
+# Údaje převzaté z hlavní stránky. Nevyplněné údaje se na stránce nezobrazí.
+status: draft
+order: 3
+kind: team
+client: "Central Most"
+location: "Most"
+year: 2020
+services: []
+credit:
+  name: "Central Most"
+  url: "https://centralmost.cz/rekonstrukce-central/"
+photos:
+  after:
+    - src: assets/central-most/bistro-1.webp
+      alt:
+        cs: "Posezení u knihovny pod dřevěnými trámy"
+        en: "Library seating under timber beams"
+        de: "Sitzplätze unter Holzbalken an den Bücherregalen"
+        hu: "Ülőhelyek a fagerendák alatt a könyvespolcnál"
+        pl: "Miejsca przy biblioteczce pod drewnianymi belkami"
+        sv: "Sittplatser vid bokhyllan under träbjälkar"
+    - src: assets/central-most/bistro-2.webp
+      alt:
+        cs: "Zelené lavice pod závěsnými rostlinami"
+        en: "Green benches under hanging plants"
+        de: "Grüne Sitzbänke unter Hängepflanzen"
+        hu: "Zöld padok függő növények alatt"
+        pl: "Zielone ławki pod wiszącymi roślinami"
+        sv: "Gröna bänkar under hängväxter"
+    - src: assets/central-most/bistro-3.webp
+      alt:
+        cs: "Stoly a barový pult s červenými stoličkami"
+        en: "Dining tables and red bar stools"
+        de: "Tische und rote Barhocker"
+        hu: "Asztalok és piros bárszékek"
+        pl: "Stoły i czerwone stołki barowe"
+        sv: "Bord och röda barstolar"
+    - src: assets/central-most/bistro-4.webp
+      alt:
+        cs: "Jídelní zóna s dřevěnou konstrukcí a zelení"
+        en: "Dining area with timber framing and plants"
+        de: "Essbereich mit Holzkonstruktion und Pflanzen"
+        hu: "Fa szerkezetű étkező növényekkel"
+        pl: "Strefa jadalna z drewnianą konstrukcją i roślinami"
+        sv: "Matplats med trästomme och växter"
+    - src: assets/central-most/bistro-5.webp
+      alt:
+        cs: "Červená křesla pod závěsnými svítidly"
+        en: "Red armchairs under pendant lights"
+        de: "Rote Sessel unter Pendelleuchten"
+        hu: "Piros fotelek függőlámpák alatt"
+        pl: "Czerwone fotele pod lampami"
+        sv: "Röda fåtöljer under pendellampor"
+    - src: assets/central-most/bistro-6.webp
+      alt:
+        cs: "Čtenářský koutek vedle knihovny"
+        en: "Reading area by the bookshelves"
+        de: "Leseecke an den Bücherregalen"
+        hu: "Olvasósarok a könyvespolcnál"
+        pl: "Kącik czytelniczy"
+        sv: "Läshörna vid bokhyllorna"
+    - src: assets/central-most/bistro-7.webp
+      alt:
+        cs: "Posezení u stěny s hodinami"
+        en: "Seating by the wall clock"
+        de: "Sitzplätze bei der Wanduhr"
+        hu: "Ülőhelyek a falióránál"
+        pl: "Stoliki przy zegarze ściennym"
+        sv: "Sittplatser vid väggklockan"
+    - src: assets/central-most/bistro-8.webp
+      alt:
+        cs: "Dětský koutek s barevnou herní plochou"
+        en: "Children’s play area"
+        de: "Kinderspielecke"
+        hu: "Játszósarok"
+        pl: "Kącik zabaw"
+        sv: "Lekhörna"
+    - src: assets/central-most/bistro-9.webp
+      alt:
+        cs: "Průchod mezi jídelními zónami"
+        en: "Walkway between seating areas"
+        de: "Durchgang zwischen Sitzbereichen"
+        hu: "Átjáró az étkezőrészek között"
+        pl: "Przejście między strefami"
+        sv: "Gång mellan matplatserna"
+    - src: assets/central-most/bistro-10.webp
+      alt:
+        cs: "Detail závěsných svítidel nad barem"
+        en: "Pendant lights above the bar"
+        de: "Pendelleuchten über der Theke"
+        hu: "Függőlámpák a pult felett"
+        pl: "Lampy wiszące nad barem"
+        sv: "Pendellampor ovanför baren"
+translations:
+  cs:
+    title: "Central Bistro"
+    summary: "Ještě před založením RASCONu se členové našeho týmu podíleli na přestavbě jídelní zóny Central Bistro. Vzniklo tu posezení u knihovny, barové pulty i dětský koutek."
+  en:
+    title: "Central Bistro"
+    summary: "Before RASCON was founded, members of our team worked on the Central Bistro food court refurbishment. The new space includes seating by the bookshelves, bar counters and a children’s play area."
+  de:
+    title: "Central Bistro"
+    summary: "Schon vor der Gründung von RASCON wirkten Mitglieder unseres Teams am Umbau des Foodcourts Central Bistro mit. Es entstanden Sitzplätze an den Bücherregalen, Bartheken und eine Spielecke."
+  hu:
+    title: "Central Bistro"
+    summary: "Csapatunk tagjai már a RASCON megalapítása előtt részt vettek a Central Bistro ételudvar átalakításában. A könyvespolcok mellett ülőhelyek, az ételudvarban bárpultok és játszósarok készültek."
+  pl:
+    title: "Central Bistro"
+    summary: "Jeszcze przed powstaniem firmy RASCON członkowie naszego zespołu brali udział w przebudowie strefy gastronomicznej Central Bistro. Powstały tam miejsca przy biblioteczce, lady barowe i kącik zabaw dla dzieci."
+  sv:
+    title: "Central Bistro"
+    summary: "Innan RASCON grundades medverkade flera i vårt team i ombyggnaden av restaurangtorget Central Bistro. Här finns nu sittplatser vid bokhyllorna, bardiskar och en lekhörna."
