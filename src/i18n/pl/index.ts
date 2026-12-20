@@ -170,8 +170,7 @@ const pl: Dictionary = {
     "Pliki cookie",
     "Ta strona nie używa plików cookie. Nie mierzymy ruchu ani nie wyświetlamy reklam.",
     "Wybrany język jest częścią adresu strony. Nie zapisujemy go osobno w przeglądarce.",
-    "Nasze profile społecznościowe otwierają się dopiero po kliknięciu w link. Obowiązuje wtedy polityka prywatności danego serwisu.",
-    "Rozumiem"
+    "Nasze profile społecznościowe otwierają się dopiero po kliknięciu w link. Obowiązuje wtedy polityka prywatności danego serwisu."
   ],
   "photoAlts": [
     "Schody ruchome w Pardubicach przed demontażem",

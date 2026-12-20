@@ -170,8 +170,7 @@ const hu: Dictionary = {
     "Sütik",
     "Ez az oldal nem használ sütiket. Nem mérjük a látogatottságot és nem jelenítünk meg hirdetéseket.",
     "A választott nyelv a webcím része. Külön nem mentjük el a böngészőben.",
-    "Közösségi profiljaink csak a hivatkozásra kattintva nyílnak meg. Ekkor az adott oldal adatvédelmi szabályai érvényesek.",
-    "Értem"
+    "Közösségi profiljaink csak a hivatkozásra kattintva nyílnak meg. Ekkor az adott oldal adatvédelmi szabályai érvényesek."
   ],
   "photoAlts": [
     "Mozgólépcsők Pardubicében a bontás előtt",
