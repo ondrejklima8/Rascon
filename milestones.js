@@ -3,7 +3,23 @@
 // Each elevation is a complete static drawing. Animate its parts once, in reading order.
 (() => {
   const strip = document.querySelector('.stats');
-  if (!strip || !motionPreference.autoplay) return;
+  if (!strip) return;
+  for (const entrance of strip.querySelectorAll('.entrance')) {
+    const setOpen = open => entrance.setAttribute('aria-pressed',String(open));
+    const close = () => setOpen(false);
+    entrance.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') setOpen(true);
+    });
+    entrance.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse') close();
+    });
+    entrance.addEventListener('click', e => {
+      if (e.pointerType === 'mouse' && e.detail) return;
+      setOpen(entrance.getAttribute('aria-pressed') !== 'true');
+    });
+    entrance.addEventListener('blur',close);
+  }
+  if (!motionPreference.autoplay) return;
 
   const items = [...strip.children];
   const mobile = matchMedia('(max-width:720px)');
@@ -89,17 +105,10 @@
 
   function storefront(svg, add, replay) {
     const awning = svg.querySelector('.awning');
-    const doorway = svg.querySelector('.doorway');
-    const doors = [...svg.querySelectorAll('.door')];
     const at = replay ? 0 : 550;
     add(at, 465, u => {
       const extension = replay ? 1 - .34 * Math.sin(Math.PI * u) ** 2 : stop(u);
       scale(awning, 138, 44, 1, extension);
-    });
-    if (!replay) add(at + 335, 530, u => {
-      const opening = smooth(u);
-      opacity(doorway, opening * .8);
-      doors.forEach((door, i) => scale(door, i ? 159 : 115, 66, 1 - .48 * opening, 1));
     });
     sheen(svg, add, at + 375, 221);
   }

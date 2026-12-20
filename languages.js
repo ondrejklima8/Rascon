@@ -18,13 +18,14 @@ cs: {
   ["83","Dokončených projektů"],
   ["Celá ČR","Působnost po celé republice"]
  ],
- serviceTitle:'Co děláme',services:["Retail","Stavby","Demolice"],
+ serviceTitle:'Co děláme',services:["Retail","Kanceláře a komerční prostory","Demolice"],
  scope:"Přebíráme kompletní realizace na klíč i samostatné etapy.",
  team:"Zajišťujeme veškeré stavební a technologické profese – stavíme vlastním týmem a na specializované činnosti nasazujeme dlouhodobě ověřené subdodavatele.",
+ entrances:["Dveře prodejny","Dveře budovy RASCON"],
  answers:[
-  "Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Stavíme nové obchodní jednotky na klíč a přestavujeme stávající prodejny i za plného provozu centra. Řešíme kompletní stavbu, všechny technologie i finální interiér podle standardů značky. Se správou centra domlouváme zásobování, hlučné práce i noční směny.",
-  "Realizujeme rekonstrukce a stavební úpravy kanceláří, průmyslových prostor, šaten i sociálních zařízení. Přebíráme dispoziční změny, suchou výstavbu, elektroinstalaci, vzduchotechniku, ZTI i veškeré dokončovací práce včetně podlah, podhledů a osvětlení.",
-  "Máme vlastní pracovníky i mechanizaci na bourací práce, demontáže technologií a vyklízení celých provozů. Jednotky uvádíme do stavu Shell & Core podle technických podmínek pronajímatele – včetně vybourání podlah na požadovanou výšku a šetrné demontáže nájemnických rozvodů i vzduchotechniky."
+  ["Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Od těchto termínů plánujeme celou realizaci.","Zajišťujeme kompletní fit-out nových prodejen i přestavby těch stávajících. Pracujeme i za plného provozu obchodních center."],
+  ["Vybudujeme vám kompletně nové kanceláře, rozšíříme ty stávající nebo je přizpůsobíme menšímu týmu.","Postaráme se o příčky, podlahy, podhledy, technické rozvody, osvětlení, nábytek i vybavení interiéru.",{"text":"Pokud si přejete, připravíme vám kanceláře do posledního detailu.","emphasis":"Od první příčky po poslední květinu."},"Realizujeme také rekonstrukce a stavební úpravy průmyslových prostor, šaten, sociálních zařízení a provozního zázemí."],
+  ["Bouráme příčky, demontujeme zařízení a vyklízíme celé provozy. Jednotky uvádíme do stavu Shell & Core přesně podle technických podmínek pronajímatele – od vybourání podlah na požadovanou výšku až po šetrnou demontáž nájemnických rozvodů a vzduchotechniky."]
  ],
  work:['Naše práce','Galerie','Seznam'],
  contact:{
@@ -66,13 +67,14 @@ en: {
   ["83","Completed projects"],
   ["Czechia","Nationwide coverage"]
  ],
- serviceTitle:'What we do',services:["Retail","Construction","Demolition"],
+ serviceTitle:'What we do',services:["Retail","Offices and commercial spaces","Demolition"],
  scope:"We take on turnkey projects and individual phases of construction.",
  team:"We coordinate all construction trades and building services. Our own crews carry out the work alongside specialist subcontractors we’ve worked with for years.",
+ entrances:["Shop doors","RASCON building doors"],
  answers:[
-  "First we ask when you open and when you need to start bringing in stock. We deliver new stores on a turnkey basis and refit existing ones while the shopping centre stays open. We handle construction, building services and interior fit-out to your brand standards. We agree delivery times, noisy work and night shifts with centre management.",
-  "We refurbish and remodel offices, industrial premises, changing rooms and washrooms. We handle layout changes, drylining, electrical installations, ventilation, plumbing and drainage, as well as all finishing work, including floors, suspended ceilings and lighting.",
-  "We have our own crews and equipment for demolition, dismantling building systems and clearing entire premises. We return units to shell and core condition to the landlord’s specifications. This includes breaking out floors to the required level and carefully removing the tenant’s pipework, cabling and ventilation systems."
+  ["First we ask when you plan to open and when you need to start bringing in stock. We work backwards from those dates.","We fit out new stores and refurbish existing ones, even while the shopping centre stays open."],
+  ["We build new offices, expand existing ones or adapt them for a smaller team.","We take care of partitions, flooring, suspended ceilings, building services, lighting, furniture and fittings.",{"text":"If you’d like, we can get your offices ready down to the last detail.","emphasis":"From the first partition to the last flower."},"We also refurbish and adapt industrial premises, changing rooms, washrooms and staff facilities."],
+  ["We remove partitions, dismantle equipment and clear entire premises. We return units to shell and core condition to the landlord’s specifications, stripping floors back to the required level and carefully removing services and ventilation systems installed by the tenant."]
  ],
  work:['Our work','Gallery','List'],
  contact:{
@@ -114,13 +116,14 @@ de: {
   ["83","Abgeschlossene Projekte"],
   ["Tschechien","Landesweit im Einsatz"]
  ],
- serviceTitle:'Was wir tun',services:["Ladenbau","Umbau","Rückbau"],
+ serviceTitle:'Was wir tun',services:["Ladenbau","Büros und Gewerberäume","Rückbau"],
  scope:"Wir übernehmen schlüsselfertige Projekte und einzelne Bauabschnitte.",
  team:"Wir koordinieren sämtliche Baugewerke und die technische Gebäudeausrüstung. Unser eigenes Team arbeitet bei Spezialaufgaben mit langjährig bewährten Nachunternehmen zusammen.",
+ entrances:["Ladentüren","Türen des RASCON-Gebäudes"],
  answers:[
-  "Als Erstes fragen wir, wann Sie eröffnen und ab wann Sie Ware anliefern müssen. Wir bauen neue Filialen schlüsselfertig aus und modernisieren bestehende Geschäfte bei laufendem Betrieb des Einkaufszentrums. Bau, Haustechnik und Innenausbau richten wir nach Ihren Markenstandards aus. Anlieferungen, lärmintensive Arbeiten und Nachtschichten stimmen wir mit dem Centermanagement ab.",
-  "Wir sanieren und verändern Büros, Industrieflächen, Umkleiden und Sanitärbereiche. Wir übernehmen Grundrissänderungen, Trockenbau, Elektroinstallation, Lüftungs- und Sanitärtechnik sowie den gesamten Ausbau einschließlich Bodenbelägen, abgehängten Decken und Beleuchtung.",
-  "Mit eigenem Personal und eigenen Maschinen führen wir Abbrucharbeiten aus, demontieren technische Anlagen und räumen ganze Betriebsstätten. Wir versetzen Mietflächen nach den technischen Vorgaben des Vermieters in den vereinbarten Rohbauzustand (Shell & Core). Dazu tragen wir Böden bis zur geforderten Höhe ab und entfernen Leitungen und Lüftungsanlagen des Mieters fachgerecht."
+  ["Zuerst fragen wir, wann Sie eröffnen und ab wann Sie Ware anliefern möchten. Von diesen Terminen aus planen wir rückwärts.","Wir übernehmen den kompletten Ausbau neuer Läden und bauen bestehende Filialen um. Das Einkaufszentrum kann dabei geöffnet bleiben."],
+  ["Wir bauen neue Büros aus, erweitern Ihre bestehenden Räume oder passen sie an ein kleineres Team an.","Wir kümmern uns um Trennwände, Böden, abgehängte Decken, Haustechnik, Beleuchtung, Möbel und Ausstattung.",{"text":"Auf Wunsch richten wir Ihre Büros bis ins letzte Detail ein.","emphasis":"Von der ersten Trennwand bis zur letzten Blume."},"Auch Industriebetriebe, Umkleiden, Sanitärräume und Personalräume bauen wir um und renovieren sie."],
+  ["Wir entfernen Trennwände, demontieren Anlagen und räumen ganze Betriebsstätten. Beim Rückbau auf Shell & Core halten wir uns an die technischen Vorgaben des Vermieters. Wir tragen Böden bis zur geforderten Höhe ab und demontieren die vom Mieter eingebauten Leitungen und Lüftungsanlagen fachgerecht."]
  ],
  work:['Unsere Arbeit','Galerie','Liste'],
  contact:{
@@ -162,13 +165,14 @@ hu: {
   ["83","Befejezett projekt"],
   ["Csehország","Országos lefedettség"]
  ],
- serviceTitle:'Amit csinálunk',services:["Üzletépítés","Átalakítás","Bontás"],
+ serviceTitle:'Amit csinálunk',services:["Üzletépítés","Irodák és üzlethelyiségek","Bontás"],
  scope:"Kulcsrakész kivitelezést és önálló építési szakaszokat is vállalunk.",
  team:"Minden építőipari és épületgépészeti szakág munkáját összehangoljuk. Saját csapattal dolgozunk, a speciális feladatokhoz régóta bevált alvállalkozókat vonunk be.",
+ entrances:["Az üzlet ajtaja","A RASCON épület ajtaja"],
  answers:[
-  "Először azt kérdezzük meg, mikor nyit az üzlet, és mikor kell elkezdeni az áru beszállítását. Új üzleteket alakítunk ki kulcsrakészen, a meglévőket pedig a bevásárlóközpont zavartalan működése mellett is átépítjük. Az építési munkákat, a műszaki rendszereket és a belső kialakítást a márka előírásaihoz igazítjuk. Az áruszállítást, a zajos munkákat és az éjszakai műszakokat a központ üzemeltetőjével egyeztetjük.",
-  "Irodákat, ipari helyiségeket, öltözőket és vizesblokkokat újítunk fel és építünk át. Vállaljuk az alaprajz módosítását, a szárazépítést, a villanyszerelést, a szellőzés, valamint a víz- és csatornahálózat kialakítását. A befejező munkákhoz tartozik a padlóburkolás, az álmennyezet és a világítás szerelése is.",
-  "Saját szakemberekkel és gépekkel végezzük a bontást, a műszaki berendezések leszerelését és teljes telephelyek kiürítését. A bérleményeket a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő vezetékeit és szellőzőrendszerét körültekintően szereljük le."
+  ["Először azt kérdezzük meg, mikor nyit az üzlet, és mikor kell megkezdeni az áru beszállítását. Ezekből az időpontokból kiindulva ütemezzük a munkát.","Új üzletek teljes belső kialakítását és meglévő üzletek átépítését vállaljuk, akár a bevásárlóközpont nyitvatartása alatt is."],
+  ["Új irodákat alakítunk ki, a meglévőket kibővítjük vagy kisebb csapat igényeihez igazítjuk.","Elkészítjük a válaszfalakat, a padlókat, az álmennyezeteket és a műszaki hálózatokat. A világításról, a bútorokról és a berendezésről is gondoskodunk.",{"text":"Igény szerint az utolsó részletig berendezzük az irodát.","emphasis":"Az első válaszfaltól az utolsó virágig."},"Ipari helyiségek, öltözők, mosdók és egyéb kiszolgálóhelyiségek felújítását és átalakítását is vállaljuk."],
+  ["Válaszfalakat bontunk, berendezéseket szerelünk le és teljes üzemeket ürítünk ki. A bérleményt a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő által kiépített vezetékeket és légtechnikai rendszereket gondosan leszereljük."]
  ],
  work:['Munkáink','Galéria','Lista'],
  contact:{
@@ -210,13 +214,14 @@ pl: {
   ["83","Ukończone projekty"],
   ["Czechy","Działamy w całym kraju"]
  ],
- serviceTitle:'Co robimy',services:["Sklepy","Przebudowy","Rozbiórki"],
+ serviceTitle:'Co robimy',services:["Sklepy","Biura i lokale użytkowe","Rozbiórki"],
  scope:"Realizujemy inwestycje pod klucz i poszczególne etapy budowy.",
  team:"Koordynujemy wszystkie branże budowlane i instalacyjne. Pracujemy własną ekipą, a do specjalistycznych zadań angażujemy sprawdzonych podwykonawców, z którymi współpracujemy od lat.",
+ entrances:["Drzwi sklepu","Drzwi budynku RASCON"],
  answers:[
-  "Najpierw pytamy, kiedy otwieracie sklep i kiedy musicie zacząć zwozić towar. Budujemy nowe sklepy pod klucz i przebudowujemy istniejące lokale także w czasie normalnej pracy centrum handlowego. Prace budowlane, instalacje i wykończenie wnętrz dostosowujemy do standardów marki. Z zarządcą centrum uzgadniamy dostawy, głośne prace i nocne zmiany.",
-  "Remontujemy i przebudowujemy biura, pomieszczenia przemysłowe, szatnie i sanitariaty. Zmieniamy układ pomieszczeń, wykonujemy suchą zabudowę, instalacje elektryczne, wentylacyjne i wodno-kanalizacyjne oraz wszystkie prace wykończeniowe, w tym posadzki, sufity podwieszane i oświetlenie.",
-  "Mamy własną ekipę i sprzęt do prac rozbiórkowych, demontażu instalacji i opróżniania całych obiektów. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Obejmuje to skucie posadzek do wymaganej wysokości oraz ostrożny demontaż instalacji i systemów wentylacyjnych najemcy."
+  ["Najpierw pytamy, kiedy otwieracie sklep i kiedy musicie zacząć przyjmować dostawy towaru. Na tej podstawie ustalamy harmonogram prac.","Kompleksowo wykańczamy nowe sklepy i przebudowujemy istniejące, również podczas normalnej pracy centrum handlowego."],
+  ["Tworzymy nowe biura, powiększamy dotychczasowe lub dostosowujemy je do potrzeb mniejszego zespołu.","Zajmujemy się ściankami działowymi, podłogami, sufitami podwieszanymi, instalacjami, oświetleniem, meblami i wyposażeniem wnętrz.",{"text":"Na życzenie przygotujemy biuro w najdrobniejszych szczegółach.","emphasis":"Od pierwszej ścianki po ostatni kwiat."},"Remontujemy i przebudowujemy również pomieszczenia przemysłowe, szatnie, sanitariaty i zaplecza pracownicze."],
+  ["Wyburzamy ścianki działowe, demontujemy urządzenia i opróżniamy całe obiekty. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Skuwamy podłogi do wymaganej rzędnej i ostrożnie demontujemy instalacje oraz wentylację najemcy."]
  ],
  work:['Nasze prace','Galeria','Lista'],
  contact:{
@@ -258,13 +263,14 @@ sv: {
   ["83","Slutförda projekt"],
   ["Tjeckien","Uppdrag i hela landet"]
  ],
- serviceTitle:'Vad vi gör',services:["Butiker","Ombyggnad","Rivning"],
+ serviceTitle:'Vad vi gör',services:["Butiker","Kontor och affärslokaler","Rivning"],
  scope:"Vi tar oss an både totalentreprenader och enskilda etapper.",
  team:"Vi samordnar alla bygg- och installationsarbeten. Vi har egen byggpersonal och anlitar underentreprenörer som vi har arbetat med länge för specialistuppdrag.",
+ entrances:["Butiksdörrar","Dörrar till RASCON-byggnaden"],
  answers:[
-  "Först frågar vi när ni öppnar och när ni behöver börja ta emot varor. Vi bygger nyckelfärdiga butiker och bygger om befintliga lokaler medan köpcentret håller öppet. Vi ansvarar för byggarbeten, installationer och inredning enligt era varumärkeskrav. Vi samordnar leveranser, bullrande arbeten och nattpass med centrumledningen.",
-  "Vi renoverar och bygger om kontor, industrilokaler, omklädningsrum och hygienutrymmen. Vi ändrar planlösningar och utför torrbyggnad, elinstallationer, ventilation, vatten och avlopp. Vi tar även hand om allt färdigställande, bland annat golv, undertak och belysning.",
-  "Vi har egen personal och egna maskiner för rivning, demontering av tekniska installationer och tömning av hela verksamhetslokaler. Vi återställer lokaler till Shell & Core enligt hyresvärdens tekniska krav. Vi bilar upp golven till föreskriven nivå och demonterar hyresgästens ledningar och ventilationssystem varsamt."
+  ["Först frågar vi när ni ska öppna och när ni behöver börja ta emot varor. Sedan planerar vi arbetet utifrån de datumen.","Vi färdigställer nya butiker och bygger om befintliga, även när köpcentrumet är öppet som vanligt."],
+  ["Vi bygger nya kontor, utökar era befintliga lokaler eller anpassar dem för en mindre personalstyrka.","Vi tar hand om mellanväggar, golv, undertak, tekniska installationer, belysning, möbler och inredning.",{"text":"Om ni vill gör vi kontoret inflyttningsklart in i minsta detalj.","emphasis":"Från första mellanväggen till sista blomman."},"Vi renoverar och bygger även om industrilokaler, omklädningsrum, toaletter och personalutrymmen."],
+  ["Vi river mellanväggar, demonterar utrustning och tömmer hela lokaler. Vi återställer lokaler till Shell & Core enligt hyresvärdens tekniska krav. Vi bilar bort golv till rätt nivå och demonterar varsamt de ledningar och ventilationssystem som hyresgästen har installerat."]
  ],
  work:['Våra projekt','Galleri','Lista'],
  contact:{

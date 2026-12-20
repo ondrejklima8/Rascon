@@ -142,6 +142,7 @@ const projectFor = i => projects.find(p => Number(p.dataset.project) === i);
 const titleFor = p => $('h3', p.closest('figure')).textContent;
 const wrap = (n, length) => (n + length) % length;
 let slide = 0;
+const slideProject = () => projectFor(Number(slides[slide].dataset.id));
 function moveSlide(step) {
   slide = wrap(slide + step, slides.length);
   slides.forEach((s,i) => {
@@ -149,8 +150,8 @@ function moveSlide(step) {
     s.setAttribute('aria-hidden', String(i !== slide));
   });
   $('#slide-index').textContent = String(slide+1).padStart(2,'0');
-  $('#slide-name').textContent = titleFor(projectFor(slide));
-  $(".task").textContent = $("figcaption span",projectFor(slide).closest("figure")).textContent;
+  $('#slide-name').textContent = titleFor(slideProject());
+  $(".task").textContent = $("figcaption span",slideProject().closest("figure")).textContent;
   $('.progress').style.setProperty('--p', ((slide+1) / slides.length * 100) + '%');
 }
 
@@ -185,7 +186,7 @@ function showProject(project, position = 0) {
 function moveDetail(step) {
   if (fromStage) {
     moveSlide(step);
-    showProject(projectFor(slide));
+    showProject(slideProject());
     return;
   }
   const next = shot + step;
@@ -210,8 +211,8 @@ for (const project of projects) {
 $('.close').addEventListener('click', () => detail.close());
 function expand() {
   fromStage = true;
-  if (!detail.showModal) return projectFor(slide).click();
-  showProject(projectFor(slide));
+  if (!detail.showModal) return slideProject().click();
+  showProject(slideProject());
 }
 $('.expand').addEventListener('click', expand);
 const galleryStage = $('.stage');
@@ -340,16 +341,16 @@ function assembly(svg,kind) {
 }
 
 const animationNames={
- cs:['Animace stavby','Animace služby','Pozastavit','Pokračovat','Přehrát znovu'],
- en:['Building animation','Service animation','Pause','Resume','Replay'],
- de:['Gebäudeanimation','Animation der Leistung','Pausieren','Fortsetzen','Erneut abspielen'],
- hu:['Épületanimáció','A szolgáltatás animációja','Szünet','Folytatás','Újra lejátszás'],
- pl:['Animacja budowy','Animacja usługi','Wstrzymaj','Wznów','Odtwórz ponownie'],
- sv:['Byggnadsanimation','Animation av tjänsten','Pausa','Fortsätt','Spela upp igen']
+ cs:['Animace stavby','Animace služby','Přehrát znovu'],
+ en:['Building animation','Service animation','Replay'],
+ de:['Gebäudeanimation','Animation der Leistung','Erneut abspielen'],
+ hu:['Épületanimáció','A szolgáltatás animációja','Újra lejátszás'],
+ pl:['Animacja budowy','Animacja usługi','Odtwórz ponownie'],
+ sv:['Byggnadsanimation','Animation av tjänsten','Spela upp igen']
 };
 // One pass per selection, starting when the illustration enters the viewport.
 function playDrawing(button,models,hero=false){
-  let current=0,visible=false,paused=false,enabled=true,frame=0,last=null;
+  let current=0,visible=false,enabled=true,frame=0,last=null;
   let delay=hero && document.documentElement.classList.contains('intro')?1.26:hero?0:.35;
   let elapsed=0,manual=false,done=false;
   const reduced=()=>!motionPreference.autoplay&&!manual;
@@ -357,11 +358,9 @@ function playDrawing(button,models,hero=false){
     const code=document.documentElement.lang;
     const names=animationNames[code]||animationNames.cs;
     const text=hero?names[0]:names[1]+' – '+translations[code].services[current];
-    const action=names[done||reduced()?4:paused?3:2];
+    const action=names[2];
     button.setAttribute('aria-label',action+' · '+text);
-    button.classList.toggle('paused',paused&&!done&&!reduced());
-    button.classList.toggle('finished',done||reduced());
-    button.dataset.state=done||reduced()?'complete':paused?'paused':'playing';
+    button.dataset.state=done||reduced()?'complete':'playing';
   }
   const tick=stamp=>{
     if(last!==null)elapsed+=Math.min(.1,(stamp-last)/1000);
@@ -376,27 +375,24 @@ function playDrawing(button,models,hero=false){
     last=null;
     if(reduced() && enabled)models[current].still();
     describe();
-    if(visible && !document.hidden && !paused && !done && !reduced() && enabled)frame=requestAnimationFrame(tick);
+    if(visible && !document.hidden && !done && !reduced() && enabled)frame=requestAnimationFrame(tick);
   }
   function choose(i,active){
     if(i===current && active===enabled){describe();return}
     const restart=current!==i||!enabled;
     current=i;enabled=active;
     if(restart){
-      elapsed=0;delay=.3;paused=false;manual=false;done=false;
+      elapsed=0;delay=.3;manual=false;done=false;
       models[current].paint(0);
     }
     update();
   }
-  function togglePlay(){
-    if(!enabled)return;
-    if(done||reduced()){
-      manual=true;done=false;paused=false;elapsed=0;delay=0;
-      models[current].paint(0);
-    }else paused=!paused;
+  button.addEventListener('click',()=>{
+    if(!enabled)selectTrade(current);
+    manual=true;done=false;elapsed=0;delay=0;
+    models[current].paint(0);
     update();
-  }
-  button.addEventListener('click',togglePlay);
+  });
   if('IntersectionObserver' in window){
     const watch=new IntersectionObserver(entries=>{
       const entry=entries[entries.length-1];
@@ -407,7 +403,7 @@ function playDrawing(button,models,hero=false){
   }else visible=true;
   document.addEventListener('visibilitychange',update);
   motionPreference.addEventListener('change',()=>{
-    manual=false;paused=false;done=false;elapsed=0;delay=hero?0:.18;
+    manual=false;done=false;elapsed=0;delay=hero?0:.18;
     if(motionPreference.autoplay)models[current].paint(0);
     update();
   });
@@ -507,6 +503,14 @@ topLink.addEventListener('click',e=>{
 
 // The href drives the icon as well as native link actions such as opening a new tab.
 const pageTools=$('.page-tools');
+const readingBlocks=$$('.story,.scope,.trade-list');
+function obscuresCopy(){
+ const controls=topLink.getBoundingClientRect();
+ return readingBlocks.some(block=>{
+   const rect=block.getBoundingClientRect();
+   return rect.top<controls.bottom+4 && rect.bottom>controls.top-4;
+ });
+}
 let cornerFrame;
 function syncCorners(){
  const mobile=narrow.matches;
@@ -518,8 +522,10 @@ function syncCorners(){
    topLink.setAttribute('aria-label',label);
    topLink.title=label;
  }
+ const limit=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ pageTools.classList.toggle('at-footer',limit-scrollY<12);
+ pageTools.classList.toggle('over-copy',mobile && obscuresCopy());
  if(!mobile){
-   const limit=Math.max(1,document.documentElement.scrollHeight-innerHeight);
    pageTools.style.setProperty('--progress',Math.max(0,Math.min(1,scrollY/limit)).toFixed(4));
  }
  topLink.classList.toggle('visible',mobile||scrollY>Math.min(innerHeight*.58,460));
@@ -528,7 +534,10 @@ function queueCorners(){if(!cornerFrame)cornerFrame=requestAnimationFrame(()=>{c
 window.addEventListener('scroll',queueCorners,{passive:true});
 window.addEventListener('resize',queueCorners);
 window.addEventListener('pageshow',queueCorners);
-if('ResizeObserver' in window)new ResizeObserver(queueCorners).observe(document.body);
+if('ResizeObserver' in window){
+ const resize=new ResizeObserver(queueCorners);
+ for(const el of [document.body,...readingBlocks])resize.observe(el);
+}
 queueCorners();
 
 // Service index and linked architectural drawings.
@@ -562,7 +571,6 @@ function selectTrade(i) {
     $('button',t).setAttribute('aria-expanded',String(active));
     $('.answer',t).setAttribute('aria-hidden',String(!active));
   });
-  sceneControl.disabled=i===-1;
   updateDrawing(i===-1 ? drawn : i);
 }
 trades.forEach((trade,i) => {
@@ -576,7 +584,7 @@ trades.forEach((trade,i) => {
     if(narrow.matches){
       // Include only the selected answer, even while the previous one is closing.
       const headings=trades.slice(0,i+1).reduce((h,t)=>h+$('h3',t).offsetHeight+1,0);
-      const end=trades[0].getBoundingClientRect().top+headings+$('.answer p',trade).offsetHeight;
+      const end=trades[0].getBoundingClientRect().top+headings+$('.answer>div',trade).scrollHeight;
       const spaceAbove=panelTop-navHeight-10;
       const overflow=end-innerHeight+60;
       if(spaceAbove < -20 || (spaceAbove>0 && overflow>0)){
@@ -586,7 +594,7 @@ trades.forEach((trade,i) => {
     }else if(panelTop<navHeight-10){
       const labelTop=$('.trade-title').getBoundingClientRect().top;
       const room=innerHeight-navHeight;
-      const end=trades[i].getBoundingClientRect().top+button.offsetHeight+$('.answer p',trade).offsetHeight;
+      const end=trades[i].getBoundingClientRect().top+button.offsetHeight+$('.answer>div',trade).scrollHeight;
       const destination=end-labelTop<room-20?labelTop:panelTop;
       window.scrollBy({top:destination-navHeight-10,behavior:motionPreference.matches?'instant':'smooth'});
     }
@@ -682,13 +690,20 @@ function setLocale(code,save=false){
     $('strong',item).textContent=value;
     $('span',item).textContent=label;
   });
+  $$('.entrance').forEach((el,i)=>el.setAttribute('aria-label',t.entrances[i]));
   setText('.scope p',t.scope);
   setText('.scope p+p',t.team);
   aria('.trades',t.nav[1]);
   $('.trade-title').replaceChildren(t.serviceTitle,tag('span','.'));
   trades.forEach((item,i)=>{
     $('button span',item).textContent=t.services[i];
-    $('p',item).textContent=t.answers[i];
+    const paragraphs=t.answers[i].map(line=>{
+      if(typeof line==='string')return tag('p',line);
+      const p=tag('p',line.text+' ');
+      p.append(tag('strong',line.emphasis));
+      return p;
+    });
+    $('.answer>div',item).replaceChildren(...paragraphs);
   });
   updateDrawing(drawn);
   $('.projects-head h2').replaceChildren(t.work[0],tag('span','.'));
@@ -703,8 +718,8 @@ function setLocale(code,save=false){
     if(note) note.textContent = p.dataset.desc;
     const alts = albumText[code][p.dataset.album];
     $$('img',p).forEach((img,j)=>img.alt = alts ? alts[j] : photoAlts[code][i]);
-    if(slides[i]) $('img',slides[i]).alt=photoAlts[code][i];
   });
+  slides.forEach(s => $('img',s).alt=photoAlts[code][s.dataset.id]);
   moveSlide(0);
   aria('.expand',t.ui[5]);aria('.prev',t.ui[6]);aria('.next',t.ui[7]);
   aria('.showcase',t.ui[8]);showcase.setAttribute('aria-roledescription',t.ui[16]);
