@@ -24,6 +24,8 @@ const browser = await chromium.launch({ executablePath, args: ['--hide-scrollbar
 const report = [];
 for (const [device, vp] of Object.entries(viewports)) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch, deviceScaleFactor: vp.deviceScaleFactor || 1, reducedMotion: 'reduce' });
+  // Okno s informací o cookies by zakrylo stránku; ve srovnávacích snímcích ho bereme jako potvrzené.
+  await context.addInitScript(() => { try { localStorage.setItem('rascon-cookies-ok', '1'); } catch {} });
   for (const lang of langs.filter((l) => only.includes(l))) {
     const shots = {};
     for (const [which, url] of [['old', oldUrl(lang)], ['new', newUrl(lang)]]) {
