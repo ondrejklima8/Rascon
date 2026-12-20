@@ -144,7 +144,6 @@ const wrap = (n, length) => (n + length) % length;
 let slide = 0;
 const slideProject = () => projectFor(Number(slides[slide].dataset.id));
 function moveSlide(step) {
-  if(step)finishPhoto();
   slide = wrap(slide + step, slides.length);
   slides.forEach((s,i) => {
     s.classList.toggle('active', i === slide);
@@ -271,38 +270,6 @@ for (const view of views) {
     for (const item of $$('figure',gallery)) item.classList.remove('waiting');
   });
 }
-// Reveal INTERSPORT once. Count only the area visible below the fixed header.
-const drawing = $('.drawing');
-let photoFrame = 0;
-function finishPhoto(){
-  drawing.hidden = true;
-  drawing.classList.remove('reveal-photo');
-  window.removeEventListener('scroll',updatePhoto);
-  window.removeEventListener('resize',updatePhoto);
-  motionPreference.removeEventListener('change',updatePhoto);
-}
-function revealPhoto(){
-  photoFrame = 0;
-  if(drawing.hidden)return;
-  if(motionPreference.matches)return finishPhoto();
-  if(drawing.classList.contains('reveal-photo'))return;
-  const rect=galleryStage.getBoundingClientRect();
-  const top=$('header').offsetHeight;
-  const visible=Math.min(innerHeight,rect.bottom)-Math.max(top,rect.top);
-  const target=Math.min(rect.height,innerHeight-top);
-  if(target>0 && visible>=target*.60)drawing.classList.add('reveal-photo');
-}
-function updatePhoto(){
-  if(!drawing.hidden && !photoFrame)photoFrame=requestAnimationFrame(revealPhoto);
-}
-drawing.addEventListener('animationend',e=>{
-  if(e.target===drawing)finishPhoto();
-});
-window.addEventListener('scroll',updatePhoto,{passive:true});
-window.addEventListener('resize',updatePhoto);
-motionPreference.addEventListener('change',updatePhoto);
-updatePhoto();
-
 // Orthographic architectural pieces. One clock per illustration, in seconds.
 // The same coordinates are used to put a piece in place and to take it away.
 function assembly(svg,kind) {
@@ -660,7 +627,6 @@ function fitHeadings(){
   sizeLine(portfolio,[locale.work[0]+'.'],portfolio.clientWidth);
   if(narrow.matches)sizeLine($('.hero-claim'),[locale.claim.join('')],hero.clientWidth*.99);
   else $('.hero-claim').style.fontSize='';
-  updatePhoto();
 }
 const tag=(name,value)=>{const el=document.createElement(name);if(value)el.textContent=value;return el};
 const aria=(sel,label)=>$$(sel).forEach(el=>el.setAttribute('aria-label',label));
