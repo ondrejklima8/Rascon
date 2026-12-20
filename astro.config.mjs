@@ -7,7 +7,7 @@ import { defineConfig } from 'astro/config';
 // Výchozí hodnoty odpovídají současnému vývojovému webu na GitHub Pages.
 const site = process.env.SITE_URL || 'https://ondrejklima8.github.io';
 const base = process.env.BASE_PATH || '/Rascon/';
-// Složka pro CSS/JS. Náhled ve větvi main (GitHub Pages s Jekyllem) nesmí mít složku začínající podtržítkem.
+// Složka pro CSS/JS (hostingy, které skrývají složky začínající podtržítkem, mohou nastavit jinou).
 const assets = process.env.ASSETS_DIR || '_astro';
 
 export default defineConfig({

@@ -1,7 +1,6 @@
 # Vývojová verze na GitHub Pages (https://ondrejklima8.github.io/Rascon/).
-# AKTIVUJE SE AŽ PO SCHVÁLENÍ MIGRACE (fáze 2): v nastavení repozitáře
-# Settings → Pages → Source přepnout na „GitHub Actions“ a sloučit astro-migration do main.
-# Dokud je zdrojem Pages větev main, tento workflow nic nenasazuje (běží jen ručně).
+# Každá změna ve větvi main se automaticky sestaví a zveřejní.
+# Předpoklad: Settings → Pages → Build and deployment → Source = „GitHub Actions“.
 name: GitHub Pages (vývojová verze)
 on:
   workflow_dispatch:
@@ -16,7 +15,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: vars.PAGES_FROM_ACTIONS == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +23,7 @@ jobs:
       - run: npm ci
       - run: npm run build:pages
       - run: node scripts/test-build.mjs
-        env: { BASE_PATH: /Rascon/ }
+        env: { BASE_PATH: /Rascon/, SITE_URL: 'https://ondrejklima8.github.io' }
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

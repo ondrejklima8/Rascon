@@ -25,7 +25,12 @@ jobs:
       - run: npx astro build
         env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}' }
       - run: node scripts/test-build.mjs
-        env: { BASE_PATH: '${{ matrix.target.base }}' }
+        env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}' }
+      - name: Testovací verze (zákaz indexace)
+        run: npx astro build && node scripts/test-build.mjs
+        env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}', NOINDEX: 'true' }
       - name: Kontrola konceptů podstránek
         run: SHOW_DRAFTS=true npx astro build && node scripts/test-build.mjs
+      - name: Skript nasazení (syntaxe)
+        run: bash -n scripts/deploy.sh
         env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}' }

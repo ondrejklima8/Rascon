@@ -60,9 +60,8 @@ src/
 ├── data/company.ts    firemní údaje (adresa, IČO, telefon, sociální sítě)
 └── assets/fonts/      Geist + licence
 public/assets/         fotografie a loga (kopírují se beze změny)
-legacy/                původní web před migrací (jen pro porovnání, po schválení se smaže)
 deploy/forpsi/         .htaccess pro FORPSI
-scripts/               kontroly: check-i18n.mjs, test-build.mjs, screenshots.mjs
+scripts/               check-i18n.mjs, test-build.mjs, screenshots.mjs, deploy.sh (nasazení na FORPSI)
 ```
 
 ## Jak upravit animaci (příklad: kanceláře)
@@ -99,8 +98,10 @@ npm install            # poprvé
 npm run dev            # vývojový server na http://localhost:4321/Rascon/
 npm run build          # kontrola překladů + sestavení do dist/
 npm test               # překlady, typy, sestavení a kontrola výsledku (odkazy, SEO značky)
-npm run screenshots -- --old <adresa původní verze> --new <adresa nové verze>   # porovnání vzhledu
+npm run screenshots -- --old <adresa předchozí verze> --new <adresa nové verze>   # porovnání vzhledu
 ```
+
+Porovnání vzhledu před a po změně: sestavte předchozí verzi (např. `git worktree add ../rascon-pred main`, tam `npm ci && npm run build`), obě složky `dist/` zpřístupněte lokálním serverem (`npx http-server`) a spusťte `npm run screenshots`. Původní ručně psaný web před převodem na Astro je v gitu pod značkou `puvodni-web-v13`.
 
 Parametry v URL: `?motion=off` vypne animace, `?sluzba=retail|stavby|demolice` otevře danou službu.
 
@@ -108,15 +109,20 @@ Parametry v URL: `?motion=off` vypne animace, `?sluzba=retail|stavby|demolice` o
 
 | Prostředí | Adresa | Sestavení | Jak se nasazuje |
 |---|---|---|---|
-| Vývojová verze | ondrejklima8.github.io/Rascon/ | `npm run build:pages` | `.github/workflows/pages.yml` (po přepnutí Pages na GitHub Actions) |
-| Náhled ke schválení | ondrejklima8.github.io/Rascon/nahled/ | `npm run build:preview` | ručně, složka `nahled/` ve větvi main |
-| Testovací (FORPSI) | např. test.rascon.cz | proměnné prostředí `staging` | `.github/workflows/deploy-forpsi.yml`, ručně |
-| Produkce (FORPSI) | rascon.cz | `npm run build:production` | stejný workflow, **zatím vypnuto** |
+| Vývojová verze | ondrejklima8.github.io/Rascon/ | `npm run build:pages` | automaticky po každé změně v main (`.github/workflows/pages.yml`) |
+| Testovací (FORPSI) | např. test.rascon.cz | proměnné prostředí `staging` | `.github/workflows/deploy-forpsi.yml`, ručně (zatím nenastaveno) |
+| Produkce (FORPSI) | rascon.cz | `npm run build:production` | stejný workflow, **zatím vypnuto** (DNS ani ostrý web se nemění) |
 
 - Doménu a podadresář určují proměnné `SITE_URL` a `BASE_PATH` (žádná úprava kódu). Odkazy v kódu vždy přes `asset()` a `page()` z `src/utils/paths.ts`.
-- `NOINDEX=true` zakáže indexaci (testovací prostředí, náhled).
+- `NOINDEX=true` zakáže indexaci (testovací prostředí): značka `noindex` ve stránkách a `Disallow: /` v robots.txt.
+- `sitemap.xml` a `robots.txt` se generují při sestavení (`src/pages/`). Vyhledávače čtou robots.txt jen z kořene domény, takže na GitHub Pages (podadresář /Rascon/) se neuplatní; plně funguje až na rascon.cz. `npm test` kontroluje, že sitemap obsahuje jen existující stránky a robots.txt na ni správně odkazuje.
 - Přístupy k FTP/SFTP jsou jen v GitHub Secrets prostředí `staging`/`production`, nikdy v kódu.
-- Nasazení na FORPSI: šifrovaně (SFTP nebo FTPS), nejdřív nové soubory, pak HTML, nakonec smazání starých. Před nasazením se stáhne záloha serveru. Návrat k předchozí verzi = spustit workflow s předchozí značkou `deploy-<prostředí>-<datum>`.
+- Nasazení na FORPSI (`scripts/deploy.sh`, workflow „Nasazení na FORPSI“):
+  - přenos jen šifrovaně (SFTP nebo FTPS s ověřením certifikátu), nejdřív nové soubory, pak HTML, nakonec smazání starých,
+  - **před každým nahráním povinná záloha celého serveru**; když se nepovede, je prázdná nebo chybí heslo `BACKUP_PASSPHRASE`, nasazení se zastaví a server zůstane beze změny,
+  - záloha se ukládá **zašifrovaná** (AES-256) jako artefakt GitHub Actions na 30 dní; bez hesla je nečitelná ani u veřejného repozitáře,
+  - návrat: `mode: deploy` + `ref: deploy-<prostředí>-<datum>` (předchozí verze z gitu), nebo `mode: restore` + `backup_run: <číslo běhu>` (přesný původní stav serveru, např. starý web). Obojí ověřeno proti zkušebnímu SFTP i FTPS serveru.
+- Přechod na rascon.cz (DNS, ostrý web) se dělá až na pokyn, ne automaticky.
 
 ## Pravidla
 

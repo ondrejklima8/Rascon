@@ -55,6 +55,25 @@ for (const file of htmlFiles) {
 for (const f of ['sitemap.xml', 'robots.txt']) if (!existsSync(join(dist, f))) fail(`chybí ${f}`);
 const sitemap = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : '';
 for (const code of locales) if (!sitemap.includes(`hreflang="${code}"`)) fail(`sitemap: chybí jazyk ${code}`);
+const site = process.env.SITE_URL;
+if (sitemap && !sitemap.startsWith('<?xml') ) fail('sitemap: není XML');
+for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const u = new URL(loc);
+  if (site && u.origin !== new URL(site).origin) fail(`sitemap: adresa mimo web ${loc}`);
+  const target = toFile(u.pathname);
+  if (!target || !existsSync(target)) fail(`sitemap: odkazuje na neexistující stránku ${loc}`);
+}
+if (!sitemap.includes('<loc>')) fail('sitemap: neobsahuje žádné stránky');
+const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';
+if (process.env.NOINDEX === 'true') {
+  if (!/Disallow: \/\s*$/m.test(robots)) fail('robots.txt: testovací verze má zakázat indexaci');
+} else {
+  const m = robots.match(/^Sitemap: (\S+)$/m);
+  if (!m) fail('robots.txt: chybí odkaz na sitemap');
+  else if (!existsSync(toFile(new URL(m[1]).pathname) ?? '')) fail(`robots.txt: sitemap ${m[1]} neexistuje`);
+  else if (site && new URL(m[1]).origin !== new URL(site).origin) fail(`robots.txt: sitemap na jiné doméně ${m[1]}`);
+  if (/Disallow: \/\s*$/m.test(robots)) fail('robots.txt: produkční verze nesmí zakazovat indexaci');
+}
 
 if (errors.length) { console.error('✗ Chyby:\n  ' + errors.join('\n  ')); process.exit(1); }
 console.log(`✓ Web v dist/ je v pořádku (${htmlFiles.length} stránek, podadresář ${base}).`);

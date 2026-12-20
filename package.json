@@ -8,7 +8,6 @@
     "build": "npm run check:i18n && astro build",
     "build:pages": "BASE_PATH=/Rascon/ SITE_URL=https://ondrejklima8.github.io npm run build",
     "build:production": "BASE_PATH=/ SITE_URL=https://rascon.cz npm run build",
-    "build:preview": "BASE_PATH=/Rascon/nahled/ SITE_URL=https://ondrejklima8.github.io NOINDEX=true ASSETS_DIR=astro-assets npm run build",
     "preview": "astro preview",
     "check": "npm run check:i18n && astro check",
     "check:i18n": "node scripts/check-i18n.mjs",
