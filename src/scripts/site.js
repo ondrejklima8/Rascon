@@ -1,7 +1,6 @@
 // Ovládání společné pro podstránky: mobilní menu, výběr jazyka (přechod na adresu
 // v jiném jazyce) a panel cookies. Hlavní stránka má vlastní, bohatší logiku v main.js.
 import { $, $$ } from './core/dom.js';
-import { setupCookieNotice } from './core/cookie-notice.js';
 import { translations } from '../i18n/client';
 
 const locale = translations[document.documentElement.lang] || translations.cs;
@@ -28,4 +27,3 @@ for (const sheet of [languagePanel, cookiePanel]) {
   $('.dismiss', sheet)?.addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 }
-setupCookieNotice(cookiePanel);

@@ -170,8 +170,7 @@ const sv: Dictionary = {
     "Kakor",
     "Den här webbplatsen använder inga kakor. Vi mäter inte trafiken och visar ingen reklam.",
     "Språkvalet ingår i webbadressen. Vi sparar det inte separat i din webbläsare.",
-    "Våra profiler på sociala medier öppnas först när du klickar på en länk. Då gäller plattformens integritetspolicy.",
-    "Jag förstår"
+    "Våra profiler på sociala medier öppnas först när du klickar på en länk. Då gäller plattformens integritetspolicy."
   ],
   "photoAlts": [
     "Rulltrappor i Pardubice före demontering",

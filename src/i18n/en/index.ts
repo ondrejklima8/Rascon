@@ -170,8 +170,7 @@ const en: Dictionary = {
     "Cookies",
     "This site uses no cookies. We don’t track visits or display ads.",
     "Your language is part of the web address. We don’t store it separately in your browser.",
-    "Our social media profiles open only when you follow a link. The platform’s privacy policy then applies.",
-    "Got it"
+    "Our social media profiles open only when you follow a link. The platform’s privacy policy then applies."
   ],
   "photoAlts": [
     "Escalators in Pardubice before dismantling",

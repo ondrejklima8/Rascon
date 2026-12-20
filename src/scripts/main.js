@@ -3,7 +3,6 @@
 import { translations, privacyCopy, photoAlts, albumText, animationNames, clientTitles } from '../i18n/client';
 import { motionPreference } from './core/motion.js';
 import { $, $$ } from './core/dom.js';
-import { setupCookieNotice } from './core/cookie-notice.js';
 import { assembly } from './animations/assembly.js';
 import { officeDrawing } from './animations/office.js';
 // Preserve v6's two-step transition. Swap text only when the old word is invisible.
@@ -324,7 +323,7 @@ const cookiePanel=$('#cookies');
 const topLink=$('.back');
 const cookieButton=$('.cookie-button');
 function translateControls(code,t){
- const [close,heading,main,pref,social,ok]=privacyCopy[code];
+ const [close,heading,main,pref,social]=privacyCopy[code];
  setText('#language-title',t.ui[15]);
  for(const el of languageChoices){
    if(el.dataset.code===code){
@@ -339,7 +338,6 @@ function translateControls(code,t){
  setText('.cookie-main',main);
  setText('.cookie-lang',pref);
  setText('.cookie-social',social);
- setText('.cookie-ok',ok);
  cookieButton.setAttribute('aria-label',heading);
  cookieButton.title=heading;
  syncStage();
@@ -679,5 +677,3 @@ if(requestedLocale && locales.includes(requestedLocale))syncLocaleUrl(requestedL
 document.fonts.ready.then(fitHeadings);
 let resizeFrame;
 window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(fitHeadings)});
-// Až je stránka připravená (jazyk, posluchače), otevřeme při první návštěvě informaci o cookies.
-setupCookieNotice(cookiePanel);

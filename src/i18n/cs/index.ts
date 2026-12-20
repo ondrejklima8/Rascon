@@ -173,8 +173,7 @@ const cs = {
     "Cookies",
     "Tento web nepoužívá cookies. Návštěvnost neměříme a nezobrazujeme reklamu.",
     "Vybraný jazyk je součástí webové adresy. V prohlížeči si ho samostatně neukládáme.",
-    "Naše profily na sociálních sítích se otevřou až po kliknutí. Pak platí pravidla dané sítě.",
-    "Rozumím"
+    "Naše profily na sociálních sítích se otevřou až po kliknutí. Pak platí pravidla dané sítě."
   ],
   "photoAlts": [
     "Eskalátory v pardubickém obchodním centru před demolicí",
