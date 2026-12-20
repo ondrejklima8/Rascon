@@ -665,7 +665,7 @@ function setLocale(code,save=false){
   setText('.brief p',contact.start);
   setText('.brief p+p',contact.project);
   setText('.position',contact.position);
-  const office=$('.contact-grid address');
+  const office=$('.contact address');
   office.replaceChildren('RASCON Construction s.r.o.',tag('br'),'Hlučkova 813/12',tag('br'),'199 00 Praha 9 – Letňany',tag('br'),contact.companyId+' 14280299',tag('br'),contact.vatId+' CZ14280299');
   $('.foot-top').firstChild.nodeValue=contact.back+' ';
   fitHeadings();
