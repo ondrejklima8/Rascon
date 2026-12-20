@@ -23,12 +23,18 @@ const cs = {
     ", ne výmluvy."
   ],
   "intro": "Generální dodavatel pro retail, kanceláře a průmyslové prostory",
-  "about": [
-    "Stavby známe",
-    "z obou stran",
-    "Roky jsme na straně obchodních řetězců řídili výstavbu, přestavby i provoz prodejen. Dnes jako dodavatel působíme po celé České republice.",
-    "Víme, co všechno musí v rámci projektu projít schválením, a počítáme s tím už při plánování stavby. Když zadání nebo termín nesedí, řekneme vám to na rovinu hned na začátku."
-  ],
+  // Sekce O nás: nadpis na dvou řádcích a odstavce textu (libovolný počet).
+  "about": {
+    "title": [
+      "Stavby známe",
+      "z obou stran"
+    ],
+    "text": [
+      "Dlouhá léta jsme pracovali přímo na straně investora. V obchodních řetězcích jsme měli na starosti výstavbu, rekonstrukce i každodenní provoz prodejen. Víme, co obnáší příprava projektu, schvalování investic, hlídání rozpočtu i odpovědnost za včasné otevření.",
+      "Na dodavatelích jsme vždy oceňovali především otevřené jednání, spolehlivost a schopnost přijít s řešením, když něco nešlo podle plánu. Stejně dnes přistupujeme i k vám.",
+      "Do náročných projektů se pouštíme rádi, ale známe své možnosti. Pokud něco nedokážeme splnit, řekneme vám to na rovinu hned na začátku. Záleží nám na tom, abyste se na nás obrátili i příště."
+    ]
+  },
   "stats": [
     [
       "{yearsOfExperience}",

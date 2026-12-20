@@ -542,7 +542,7 @@ function fitHeadings(){
   const title=$('.trade-title');
   sizeLine(title,[locale.serviceTitle+'.'],$('.trade-list').clientWidth*.99);
   const about=$('.about h2');
-  sizeLine(about,[locale.about[0],locale.about[1]+'.'],about.clientWidth);
+  sizeLine(about,[locale.about.title[0],locale.about.title[1]+'.'],about.clientWidth);
   const heading=$('#client-heading');
   sizeLine(heading,[heading.textContent],heading.clientWidth);
   const portfolio=$('.projects-head h2');
@@ -598,9 +598,8 @@ function setLocale(code,save=false){
   pencil.replaceChildren(t.claim[1],$('svg',pencil));
   $('.hero-claim').replaceChildren(t.claim[0],pencil,t.claim[2]);
   $('.hero-foot .link').firstChild.nodeValue=t.work[0]+' ';
-  $('.story h2').replaceChildren(t.about[0],tag('br'),t.about[1],tag('span','.'));
-  setText('.story p',t.about[2]);
-  setText('.story p+p',t.about[3]);
+  $('.story h2').replaceChildren(t.about.title[0],tag('br'),t.about.title[1],tag('span','.'));
+  $('.story-copy').replaceChildren(...t.about.text.map(text=>tag('p',text)));
   $$('.stats li').forEach((item,i)=>{
     const [value,label]=t.stats[i];
     $('strong',item).textContent=value;

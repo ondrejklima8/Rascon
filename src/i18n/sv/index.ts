@@ -21,12 +21,17 @@ const sv: Dictionary = {
     ", inga ursäkter."
   ],
   "intro": "Generalentreprenör för butiker, kontor och industrilokaler",
-  "about": [
-    "Vi har sett byggprojekt",
-    "från båda sidor",
-    "I många år ansvarade vi för butikskedjornas nybyggnader, ombyggnader och den dagliga driften av butikerna. I dag utför vi byggprojekt i hela Tjeckien.",
-    "Vi vet vilka beslut som behöver godkännas och tar höjd för det i tidplanen från början. Om kraven eller tidsplanen är orealistiska säger vi det direkt."
-  ],
+  "about": {
+    "title": [
+      "Vi har sett byggprojekt",
+      "från båda sidor"
+    ],
+    "text": [
+      "Under många år arbetade vi direkt på beställarsidan. Hos butikskedjor ansvarade vi för nybyggnation, renoveringar och den dagliga driften av butikerna. Vi vet vad det innebär att förbereda ett projekt, få investeringar godkända, hålla budgeten och ansvara för att butiken öppnar i tid.",
+      "Hos entreprenörer har vi alltid uppskattat öppen kommunikation, pålitlighet och förmågan att hitta en lösning när något inte gick som planerat. Det är så vi arbetar med er i dag.",
+      "Vi tar oss gärna an krävande projekt, men vi känner till våra begränsningar. Om det är något vi inte kan leverera säger vi det rakt ut redan från början. Det är viktigt för oss att ni vänder er till oss även nästa gång."
+    ]
+  },
   "stats": [
     [
       "{yearsOfExperience}",

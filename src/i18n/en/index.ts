@@ -21,12 +21,17 @@ const en: Dictionary = {
     ", not excuses."
   ],
   "intro": "General contractor for retail, office and industrial projects",
-  "about": [
-    "We know both sides",
-    "of a building project",
-    "For years we worked for retail chains, managing store construction, refits and day-to-day operations. Today we deliver projects as a contractor across Czechia.",
-    "We know which decisions need approval and allow time for them in the construction schedule. If the brief or the deadline is unrealistic, we tell you up front."
-  ],
+  "about": {
+    "title": [
+      "We know both sides",
+      "of a building project"
+    ],
+    "text": [
+      "For many years, we worked directly on the client side. At retail chains, we were responsible for building new stores, refurbishing existing ones and running them day to day. We know what it takes to prepare a project, get an investment approved, keep to a budget and be accountable for opening on time.",
+      "What we always valued most in our contractors was open communication, reliability and the ability to come up with a solution when something didn’t go to plan. It’s how we work with you today.",
+      "We’re happy to take on demanding projects, but we know our limits. If there’s something we can’t deliver, we’ll tell you plainly at the very start. We want you to come back to us next time, too."
+    ]
+  },
   "stats": [
     [
       "{yearsOfExperience}",

@@ -77,6 +77,7 @@ Novou animaci přidejte jako nový soubor v `src/components/animations/` (+ př�
 ## Texty a jazyky
 
 - Texty hlavní stránky: `src/i18n/<jazyk>/index.ts`. Čeština je vzor; každý jazyk musí mít **stejné klíče a stejný počet položek**. `npm run build` to kontroluje a při chybě skončí.
+- Sekce O nás: `about.title` (nadpis na dvou řádcích) a `about.text` (odstavce). Odstavce se vykreslují ze seznamu při sestavení i při přepnutí jazyka, takže stačí upravit texty. Rozložení je v `src/styles/12-about.css` (notebook 37 % / 4 % / 59 %, tablet a telefon pod sebou).
 - Adresy: čeština v kořeni (`/`), ostatní `/en/`, `/de/`, `/hu/`, `/pl/`, `/sv/`. Názvy sekcí v adrese se překládají v `src/i18n/routes.ts`.
 - Na hlavní stránce přepne jazyk text bez načtení stránky a změní adresu; staré odkazy `?lang=en` fungují dál.
 - Při přepnutí jazyka zůstává návštěvník na stejné podstránce (jazykové menu má pro každý jazyk adresu té samé stránky).

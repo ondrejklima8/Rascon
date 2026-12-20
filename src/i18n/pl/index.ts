@@ -21,12 +21,17 @@ const pl: Dictionary = {
     ", nie wymówek."
   ],
   "intro": "Generalny wykonawca dla handlu, biur i przemysłu",
-  "about": [
-    "Znamy budowę",
-    "z obu stron",
-    "Przez lata pracowaliśmy po stronie sieci handlowych, odpowiadając za budowę, przebudowę i funkcjonowanie sklepów. Dziś jako wykonawca realizujemy projekty w całych Czechach.",
-    "Wiemy, które decyzje wymagają zatwierdzenia, i już w harmonogramie uwzględniamy czas na ich podjęcie. Jeśli założenia lub termin są nierealne, mówimy o tym wprost od samego początku."
-  ],
+  "about": {
+    "title": [
+      "Znamy budowę",
+      "z obu stron"
+    ],
+    "text": [
+      "Przez wiele lat pracowaliśmy bezpośrednio po stronie inwestora. W sieciach handlowych odpowiadaliśmy za budowę, remonty i codzienne funkcjonowanie sklepów. Wiemy, z czym wiąże się przygotowanie projektu, zatwierdzanie inwestycji, pilnowanie budżetu i odpowiedzialność za otwarcie w terminie.",
+      "U wykonawców zawsze najbardziej ceniliśmy otwartą komunikację, rzetelność i umiejętność znalezienia rozwiązania, gdy coś nie szło zgodnie z planem. Tak samo dziś pracujemy z wami.",
+      "Chętnie podejmujemy się wymagających projektów, ale znamy swoje możliwości. Jeśli czegoś nie jesteśmy w stanie zrealizować, powiemy wam o tym otwarcie już na samym początku. Zależy nam na tym, żebyście wrócili do nas także następnym razem."
+    ]
+  },
   "stats": [
     [
       "{yearsOfExperience}",

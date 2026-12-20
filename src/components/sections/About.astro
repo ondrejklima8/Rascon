@@ -12,9 +12,8 @@ const stats = resolveStats(t);
   <section class="section pad about" id="onas">
     <div class="small label"><span>01</span>{' ' + t.nav[0]}</div>
     <div class="story reveal">
-      <h2>{t.about[0]}<br>{t.about[1]}<span>.</span></h2>
-      <p>{t.about[2]}</p>
-      <p>{t.about[3]}</p>
+      <h2>{t.about.title[0]}<br>{t.about.title[1]}<span>.</span></h2>
+      <div class="story-copy">{t.about.text.map((paragraph) => <p>{paragraph}</p>)}</div>
     </div>
     <ul class="stats">
       <li>

@@ -21,12 +21,17 @@ const hu: Dictionary = {
     " keresünk, nem kifogást."
   ],
   "intro": "Üzletek, irodák és ipari létesítmények generálkivitelezése",
-  "about": [
-    "Az építkezés mindkét",
-    "oldalát ismerjük",
-    "Évekig kereskedelmi láncoknál irányítottuk az üzletek építését, átalakítását és üzemeltetését. Ma kivitelezőként Csehország egész területén dolgozunk.",
-    "Tudjuk, mely döntésekhez kell jóváhagyás, és ennek átfutási idejével már az ütemezéskor számolunk. Ha egy műszaki elvárás vagy határidő nem tartható, azt már az elején őszintén megmondjuk."
-  ],
+  "about": {
+    "title": [
+      "Az építkezés mindkét",
+      "oldalát ismerjük"
+    ],
+    "text": [
+      "Hosszú éveken át közvetlenül a beruházói oldalon dolgoztunk. Kiskereskedelmi láncoknál mi feleltünk az üzletek építéséért, felújításáért és napi működéséért. Tudjuk, mit jelent egy projekt előkészítése, a beruházások jóváhagyása, a költségvetés betartása és a felelősség a határidőre történő nyitásért.",
+      "A kivitelezőknél mindig is a nyílt kommunikációt, a megbízhatóságot és azt értékeltük a legjobban, ha meg tudták találni a megoldást, amikor valami nem a terv szerint alakult. Ma mi is így dolgozunk Önnel.",
+      "Szívesen vállalunk nagy kihívást jelentő projekteket, de ismerjük a lehetőségeinket. Ha valamit nem tudunk teljesíteni, azt már az elején őszintén megmondjuk. Fontos számunkra, hogy legközelebb is hozzánk forduljon."
+    ]
+  },
   "stats": [
     [
       "{yearsOfExperience}",

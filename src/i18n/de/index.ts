@@ -21,12 +21,17 @@ const de: Dictionary = {
     ", keine Ausreden."
   ],
   "intro": "Generalunternehmer für Einzelhandel, Büros und Industrie",
-  "about": [
-    "Wir kennen beide Seiten",
-    "eines Bauprojekts",
-    "Jahrelang waren wir bei Handelsketten für den Bau, den Umbau und den Betrieb von Filialen verantwortlich. Heute führen wir Bauprojekte in ganz Tschechien aus.",
-    "Wir wissen, welche Entscheidungen eine Freigabe erfordern, und planen die Zeit dafür von Anfang an ein. Wenn sich eine Vorgabe oder ein Termin nicht einhalten lässt, sagen wir Ihnen das gleich zu Beginn."
-  ],
+  "about": {
+    "title": [
+      "Wir kennen beide Seiten",
+      "eines Bauprojekts"
+    ],
+    "text": [
+      "Viele Jahre lang haben wir direkt auf der Bauherrenseite gearbeitet. Bei Einzelhandelsketten waren wir für den Bau, die Modernisierung und den täglichen Betrieb von Filialen verantwortlich. Wir wissen, was die Vorbereitung eines Projekts, die Freigabe von Investitionen, die Kontrolle des Budgets und die Verantwortung für eine pünktliche Eröffnung bedeuten.",
+      "An Auftragnehmern haben wir immer vor allem offene Kommunikation, Zuverlässigkeit und die Fähigkeit geschätzt, eine Lösung zu finden, wenn etwas nicht nach Plan lief. Genauso arbeiten wir heute mit Ihnen.",
+      "Anspruchsvolle Projekte nehmen wir gern an, aber wir kennen unsere Grenzen. Wenn wir etwas nicht leisten können, sagen wir es Ihnen gleich zu Beginn offen. Uns ist wichtig, dass Sie sich auch beim nächsten Mal wieder an uns wenden."
+    ]
+  },
   "stats": [
     [
       "{yearsOfExperience}",
