@@ -2,7 +2,9 @@
 
 // The service player owns visibility, replay and the animation clock.
 function officeDrawing(canvas, motion) {
-  const end = 18.8;
+  const end = 19.9;
+  const services = canvas.closest('.trades');
+  let lastOffset = 1;
   const c = canvas.getContext('2d');
   const sections = {
     cs: ['Vzduchotechnika', 'Podhled'],
@@ -40,6 +42,12 @@ function officeDrawing(canvas, motion) {
     if (position === t || (t > position && t < end && t - position < 1 / 32)) return t === end;
     position = t;
     redraw();
+    // Keep the pencil stroke in sync even when the canvas is paused or replayed.
+    const offset = Math.min(1, Math.max(0, (end - t) / .55));
+    if (offset !== lastOffset) {
+      services.style.setProperty('--flower-offset', offset);
+      lastOffset = offset;
+    }
     return t === end;
   }
   return {paint, still: () => paint(end)};
@@ -181,16 +189,23 @@ function drawOfficeFrame(c, t, pen, gentle, labels) {
   desk(x,y,3.12,false);
   for(let dx of [.78,-.78])chair(x+dx,y+1.08);
  }
- function plant(x,y,r=1){
+ function plant(x,y,r=1,growth=1){
   const a=.31*r;
   poly([[x-a,y+a,.65*r],[x+a,y+a,.65*r],[x+a*.73,y+a*.73,.09],[x-a*.73,y+a*.73,.09]],side,1.24);
   poly([[x-a,y+a,.65*r],[x-a,y-a,.65*r],[x-a*.73,y-a*.73,.09],[x-a*.73,y+a*.73,.09]],shade,1.24);
   poly(flat(x-a,y-a,.65*r,2*a,2*a),shadow,1.34);
   for(let i=0;i<9;i++){
+   const open=cl(growth*1.2-i*.025);
+   if(!open)continue;
    const k=i*2.39,X=r*.58*cos(k),Y=r*.59*sin(k),Z=r*(1.46+.47*cos(i*4.4));
-   const q=(a,b,z)=>P([x+X*a+Y*b,y+Y*a-X*b,z]);
+   const q=(a,b,z)=>P([x+(X*a+Y*b)*open,y+(Y*a-X*b)*open,.65*r+(z-.65*r)*open]);
    c.beginPath();c.moveTo(...q(0,0,.65*r));c.quadraticCurveTo(...q(.38,.28,Z+.03),...q(1,0,Z));c.quadraticCurveTo(...q(.38,-.24,Z-.38*r),...q(0,0,.65*r));paint(i%2?shade:side,1.12);
   }
+ }
+ // Keep each pot in its own depth layer, including the ones behind glass.
+ function greenery(i,x,y,r){
+   const start=17.62+i*.15;
+   appear(at(start,.22),()=>plant(x,y,r,gentle?1:at(start+.12,.5)),-8);
  }
  function storage(x,y,w){
    box(x,y,.09,w,.75,1.26,side,shade,top,1.5);
@@ -302,7 +317,7 @@ function drawOfficeFrame(c, t, pen, gentle, labels) {
   rise(13.86,couch);
   rise(14.03,table);
   rise(14.27,()=>{const project=P;P=([x,y,z])=>project([15.86-y,4.7-x,z]);coffeeBar();P=project;});
-  rise(14.52,()=>plant(15.28,.9,.83));
+  greenery(3,15.28,.9,.83);
   layer(at(14.85,.54),()=>{
    for(let i=0;i<2;i++){
     const [u,py]=P([15.4,3.29,1.49]);const dy=4*sin(4*t+i*.7),ux=u+i*5;
@@ -338,32 +353,38 @@ function drawOfficeFrame(c, t, pen, gentle, labels) {
      line([[9.66,5,.1],[9.66,3.90,.1]],2);
      for(const sign of [-1,1])line([[6,5+sign*.08,.1],[4.9,5+sign*.08,.1]],2);
    });
-   fit(1,()=>{workstation(8.42,2.38);plant(10.36,2.25,.84)});
+   fit(1,()=>workstation(8.42,2.38));
+   greenery(2,10.36,2.25,.84);
    build(0,()=>partition(10.98,0,0,5));
    build(1,()=>partition(6,5,4.98,0,2));
    fit(2,()=>lamp(8.42,2.38));
    build(2,()=>partition(6,0,0,5,3));
    fit(2,()=>storage(.54,.24,3.8));
-   fit(3,()=>{workstation(2.92,2.52);plant(.79,1.97,.80)});
+   fit(3,()=>workstation(2.92,2.52));
+   greenery(0,.79,1.97,.80);
    build(3,()=>partition(.08,5,5.92,0));
    fit(4,()=>lamp(2.92,2.52));
    build(4,()=>partition(6,5,0,4.98,0));
-   fit(4,()=>{storage(.5,5.21,3.46);plant(.79,6.86,.8)});
+   fit(4,()=>storage(.5,5.21,3.46));
+   greenery(1,.79,6.86,.8);
    fit(5,()=>workstation(2.95,7.53));
    fit(6,()=>lamp(2.95,7.53));
-   fit(5,()=>plant(15.24,9.34,1.07));fit(6,reception);
-   fit(7,()=>plant(8.66,8.76,.97));
+   greenery(4,15.24,9.34,1.07);
+   fit(6,reception);
+   greenery(5,8.66,8.76,.97);
    fit(8,()=>lamp(12.37,8.08,2.85,2.87));
    // Last fitting, a small vase at the guest end of the counter.
-   fit(9,()=>{
+   appear(at(19.08,.24),()=>{
     const x=11.11,y=8.51,z=1.55;
     box(x-.113,y-.11,z,.226,.22,.28,side,shade,top,1);
     for(let i=-1;i<=1;i++){
-      const end=[x+i*.185,y,z+.84-Math.abs(i)*.16];
+      const bloom=at(19.19+(i===0 ? .12 : 0),.34);
+      if(!bloom)continue;
+      const end=[x+i*.185*bloom,y,z+.28+(.56-Math.abs(i)*.16)*bloom];
       line([[x,y,z+.28],end],1.3);
-      c.beginPath();c.arc(...P(end),4.45,0,2*pi);paint('#ffdf84',1.15)
+      c.beginPath();c.arc(...P(end),4.45*bloom,0,2*pi);paint('#ffdf84',1.15)
     }
-   });
+   },-8);
  }
  // Vertical section: suspension and tiles are always below the metal duct.
  const lift=1-at(2.4,.74)+at(9.14,1.42);

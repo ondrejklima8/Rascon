@@ -144,6 +144,7 @@ const wrap = (n, length) => (n + length) % length;
 let slide = 0;
 const slideProject = () => projectFor(Number(slides[slide].dataset.id));
 function moveSlide(step) {
+  if(step)finishPhoto();
   slide = wrap(slide + step, slides.length);
   slides.forEach((s,i) => {
     s.classList.toggle('active', i === slide);
@@ -270,26 +271,37 @@ for (const view of views) {
     for (const item of $$('figure',gallery)) item.classList.remove('waiting');
   });
 }
-// Translate the elevation into the real view as it enters the viewport.
+// Reveal INTERSPORT once. Count only the area visible below the fixed header.
 const drawing = $('.drawing');
-let scheduled = false;
+let photoFrame = 0;
+function finishPhoto(){
+  drawing.hidden = true;
+  drawing.classList.remove('reveal-photo');
+  window.removeEventListener('scroll',updatePhoto);
+  window.removeEventListener('resize',updatePhoto);
+  motionPreference.removeEventListener('change',updatePhoto);
+}
 function revealPhoto(){
-  scheduled = false;
-  const length = Math.max(1,showcase.offsetTop - $('header').offsetHeight);
-  const progress = Math.min(1, Math.max(0,window.scrollY/length));
-  const amount = narrow.matches ? .41 : .50;
-  const visible = motionPreference.matches ? 0 : amount * (1 - Math.min(1,progress * 1.28)) ** 1.4;
-  drawing.style.clipPath = 'inset(0 ' + (100 - visible*100) + '% 0 0)';
+  photoFrame = 0;
+  if(drawing.hidden)return;
+  if(motionPreference.matches)return finishPhoto();
+  if(drawing.classList.contains('reveal-photo'))return;
+  const rect=galleryStage.getBoundingClientRect();
+  const top=$('header').offsetHeight;
+  const visible=Math.min(innerHeight,rect.bottom)-Math.max(top,rect.top);
+  const target=Math.min(rect.height,innerHeight-top);
+  if(target>0 && visible>=target*.60)drawing.classList.add('reveal-photo');
 }
 function updatePhoto(){
-  if(scheduled) return;
-  scheduled = true;
-  requestAnimationFrame(revealPhoto);
+  if(!drawing.hidden && !photoFrame)photoFrame=requestAnimationFrame(revealPhoto);
 }
-revealPhoto();
+drawing.addEventListener('animationend',e=>{
+  if(e.target===drawing)finishPhoto();
+});
 window.addEventListener('scroll',updatePhoto,{passive:true});
 window.addEventListener('resize',updatePhoto);
 motionPreference.addEventListener('change',updatePhoto);
+updatePhoto();
 
 // Orthographic architectural pieces. One clock per illustration, in seconds.
 // The same coordinates are used to put a piece in place and to take it away.
@@ -680,7 +692,7 @@ function setLocale(code,save=false){
   }
   rotatingWord.textContent=words[wordIndex];
   aria('h1',t.title+' '+t.words.join(' '));
-  const pencil=$('.pencil');
+  const pencil=$('.hero-claim .pencil');
   pencil.replaceChildren(t.claim[1],$('svg',pencil));
   $('.hero-claim').replaceChildren(t.claim[0],pencil,t.claim[2]);
   $('.hero-foot .link').firstChild.nodeValue=t.work[0]+' ';
@@ -702,7 +714,14 @@ function setLocale(code,save=false){
     const paragraphs=t.answers[i].map(line=>{
       if(typeof line==='string')return tag('p',line);
       const p=tag('p',line.text+' ');
-      p.append(tag('strong',line.emphasis));
+      // In each locale the last two words name the final flower.
+      const phrase=line.emphasis.split(' ');
+      const flower=tag('span',phrase.splice(-2).join(' '));
+      flower.className='pencil';
+      flower.append($('svg',pencil).cloneNode(true));
+      const emphasis=tag('strong',phrase.join(' ')+' ');
+      emphasis.append(flower);
+      p.append(emphasis);
       return p;
     });
     $('.answer-copy',item).replaceChildren(...paragraphs);
