@@ -3,6 +3,7 @@
 import { translations, privacyCopy, photoAlts, albumText, animationNames, clientTitles } from '../i18n/client';
 import { motionPreference } from './core/motion.js';
 import { $, $$ } from './core/dom.js';
+import { setupCookieNotice } from './core/cookie-notice.js';
 import { assembly } from './animations/assembly.js';
 import { officeDrawing } from './animations/office.js';
 // Preserve v6's two-step transition. Swap text only when the old word is invisible.
@@ -194,22 +195,19 @@ function expand() {
   if (!detail.showModal) return slideProject().click();
   showProject(slideProject());
 }
-$('.expand').addEventListener('click', expand);
 const galleryStage = $('.stage');
 galleryStage.addEventListener('click', expand);
+// Samostatné tlačítko pro zvětšení (čtvereček v rohu) bylo odstraněno: fotka se zvětší
+// kliknutím nebo klávesou Enter na fotce na všech šířkách.
 function syncStage(){
-  if(narrow.matches){
-    galleryStage.setAttribute('role','button');
-    galleryStage.setAttribute('aria-haspopup','dialog');
-    galleryStage.setAttribute('aria-label',locale.ui[5]);
-    galleryStage.tabIndex=0;
-  }else{
-    for(const attr of ['role','aria-haspopup','aria-label','tabindex'])galleryStage.removeAttribute(attr);
-  }
+  galleryStage.setAttribute('role','button');
+  galleryStage.setAttribute('aria-haspopup','dialog');
+  galleryStage.setAttribute('aria-label',locale.ui[5]);
+  galleryStage.tabIndex=0;
 }
 narrow.addEventListener('change',syncStage);
 galleryStage.addEventListener('keydown',e=>{
-  if(!narrow.matches || (e.key!=='Enter' && e.key!==' '))return;
+  if(e.key!=='Enter' && e.key!==' ')return;
   e.preventDefault();
   if(!e.repeat)expand();
 });
@@ -326,7 +324,7 @@ const cookiePanel=$('#cookies');
 const topLink=$('.back');
 const cookieButton=$('.cookie-button');
 function translateControls(code,t){
- const [close,heading,main,pref,social]=privacyCopy[code];
+ const [close,heading,main,pref,social,ok]=privacyCopy[code];
  setText('#language-title',t.ui[15]);
  for(const el of languageChoices){
    if(el.dataset.code===code){
@@ -341,6 +339,7 @@ function translateControls(code,t){
  setText('.cookie-main',main);
  setText('.cookie-lang',pref);
  setText('.cookie-social',social);
+ setText('.cookie-ok',ok);
  cookieButton.setAttribute('aria-label',heading);
  cookieButton.title=heading;
  syncStage();
@@ -649,7 +648,7 @@ function setLocale(code,save=false){
   });
   slides.forEach(s => $('img',s).alt=photoAlts[code][s.dataset.id]);
   moveSlide(0);
-  aria('.expand',t.ui[5]);aria('.prev',t.ui[6]);aria('.next',t.ui[7]);
+  aria('.prev',t.ui[6]);aria('.next',t.ui[7]);
   aria('.showcase',t.ui[8]);showcase.setAttribute('aria-roledescription',t.ui[16]);
   aria('.view-switch',t.ui[9]);aria('#detail',t.ui[11]);aria('.close',t.ui[12]);
   const contact=t.contact;
@@ -680,3 +679,5 @@ if(requestedLocale && locales.includes(requestedLocale))syncLocaleUrl(requestedL
 document.fonts.ready.then(fitHeadings);
 let resizeFrame;
 window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(fitHeadings)});
+// Až je stránka připravená (jazyk, posluchače), otevřeme při první návštěvě informaci o cookies.
+setupCookieNotice(cookiePanel);

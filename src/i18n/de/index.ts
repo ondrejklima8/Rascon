@@ -170,7 +170,8 @@ const de: Dictionary = {
     "Cookies",
     "Diese Website verwendet keine Cookies. Wir messen keine Besucherzahlen und zeigen keine Werbung.",
     "Die gewählte Sprache steht in der Webadresse. Wir speichern sie nicht gesondert im Browser.",
-    "Unsere Profile in sozialen Netzwerken öffnen sich erst nach einem Klick. Dann gelten die Datenschutzbestimmungen des jeweiligen Netzwerks."
+    "Unsere Profile in sozialen Netzwerken öffnen sich erst nach einem Klick. Dann gelten die Datenschutzbestimmungen des jeweiligen Netzwerks.",
+    "Verstanden"
   ],
   "photoAlts": [
     "Rolltreppen in Pardubice vor der Demontage",

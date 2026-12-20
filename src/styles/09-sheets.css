@@ -62,3 +62,8 @@
 @keyframes open-strip{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes choice{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @keyframes rise{from{opacity:.5;transform:translateY(32px)}to{opacity:1;transform:none}}
+/* Potvrzení informace o cookies. Při první návštěvě je okno povinné (bez křížku). */
+.cookie-ok{display:block;width:100%;margin-top:20px;padding:.95em 1.2em;background:var(--ink);color:var(--paper);font-size:15px;font-weight:535;line-height:1.3;text-align:center;transition:background .25s}
+.cookie-ok:hover{background:var(--blue)}
+.cookie-ok:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#cookies.required .dismiss{display:none}
