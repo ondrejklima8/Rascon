@@ -201,6 +201,18 @@ figcaption .arrow {margin-right:.45em;width:2em;height:2em;stroke-width:1.5}
   .album-size svg {width:15px;height:15px}
 }
 
+#realizace {padding-bottom:clamp(34px,4vw,82px)}
+.reference-request {display:flex;justify-content:space-between;align-items:center;gap:3vw;margin-top:clamp(36px,4.5vw,96px);border-top:1px solid var(--line);padding-top:clamp(30px,3.8vw,78px)}
+.reference-request h3 {font-weight:550;font-size:clamp(24px,2.4vw,54px);line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
+.reference-request p {margin-top:.45em;font-size:clamp(16px,1.26vw,26px);line-height:1.4;letter-spacing:-.015em;text-wrap:pretty}
+.reference-request a {display:inline-flex;flex:none;align-items:center;min-height:44px;gap:.45em;font-size:clamp(17px,1.45vw,32px);font-weight:555;letter-spacing:-.025em;color:#386b89}
+.reference-request a span {text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.reference-request a:is(:hover,:focus-visible) {color:var(--ink)}
+.reference-request a:is(:hover,:focus-visible) .arrow {translate:3px -3px}
+@media(max-width:720px){
+  .reference-request {flex-direction:column;align-items:start;gap:12px}
+}
+
 /* Extended project captions and photo albums */
 .case {scroll-margin-top:24px}
 .case-note {margin-top:1em;font-size:clamp(16px,1.22vw,23px);line-height:1.5;letter-spacing:-.012em;max-width:44em;text-wrap:pretty}

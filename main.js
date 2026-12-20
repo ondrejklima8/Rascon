@@ -708,6 +708,12 @@ function setLocale(code,save=false){
   updateDrawing(drawn);
   $('.projects-head h2').replaceChildren(t.work[0],tag('span','.'));
   views.forEach((button,i)=>button.lastChild.nodeValue=t.work[i+1]);
+  const [requestTitle,requestNote,requestLabel,subject]=t.referenceRequest;
+  setText('.reference-request h3',requestTitle);
+  setText('.reference-request p',requestNote);
+  setText('.reference-request a span',requestLabel);
+  const requestLink=$('.reference-request a');
+  requestLink.href=requestLink.href.split('?')[0]+'?subject='+encodeURIComponent(subject);
   projects.forEach((p)=>{
     const i=Number(p.dataset.project);
     p.setAttribute('aria-label',t.ui[10]+' '+titleFor(p));

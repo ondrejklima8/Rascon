@@ -28,6 +28,7 @@ cs: {
   ["Bouráme příčky, demontujeme zařízení a vyklízíme celé provozy. Jednotky uvádíme do stavu Shell & Core přesně podle technických podmínek pronajímatele – od vybourání podlah na požadovanou výšku až po šetrnou demontáž nájemnických rozvodů a vzduchotechniky."]
  ],
  work:['Naše práce','Galerie','Seznam'],
+ referenceRequest:["Tohle je jen část našich realizací.","Rádi vám pošleme reference na podobné zakázky.","Vyžádat si reference","Žádost o reference"],
  contact:{
   title:"Pošlete nám zadání.",
   meeting:"Nebo se pojďme potkat.",
@@ -77,6 +78,7 @@ en: {
   ["We remove partitions, dismantle equipment and clear entire premises. We return units to shell and core condition to the landlord’s specifications, stripping floors back to the required level and carefully removing services and ventilation systems installed by the tenant."]
  ],
  work:['Our work','Gallery','List'],
+ referenceRequest:["These are just a few of our projects.","We’d be happy to send you references for projects similar to yours.","Request references","Request for project references"],
  contact:{
   title:"Send us your brief.",
   meeting:"Or let’s meet in person.",
@@ -126,6 +128,7 @@ de: {
   ["Wir entfernen Trennwände, demontieren Anlagen und räumen ganze Betriebsstätten. Beim Rückbau auf Shell & Core halten wir uns an die technischen Vorgaben des Vermieters. Wir tragen Böden bis zur geforderten Höhe ab und demontieren die vom Mieter eingebauten Leitungen und Lüftungsanlagen fachgerecht."]
  ],
  work:['Unsere Arbeit','Galerie','Liste'],
+ referenceRequest:["Hier sehen Sie eine Auswahl unserer Projekte.","Gerne schicken wir Ihnen Referenzen für vergleichbare Projekte.","Referenzen anfordern","Anfrage zu Projektreferenzen"],
  contact:{
   title:"Beschreiben Sie Ihr Projekt.",
   meeting:"Oder treffen wir uns persönlich.",
@@ -175,6 +178,7 @@ hu: {
   ["Válaszfalakat bontunk, berendezéseket szerelünk le és teljes üzemeket ürítünk ki. A bérleményt a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő által kiépített vezetékeket és légtechnikai rendszereket gondosan leszereljük."]
  ],
  work:['Munkáink','Galéria','Lista'],
+ referenceRequest:["Ez csak néhány a munkáink közül.","Szívesen küldünk referenciákat az Önökéhez hasonló projektekről.","Referenciák kérése","Referenciakérés"],
  contact:{
   title:"Írják meg, mire van szükségük.",
   meeting:"Vagy találkozzunk személyesen.",
@@ -224,6 +228,7 @@ pl: {
   ["Wyburzamy ścianki działowe, demontujemy urządzenia i opróżniamy całe obiekty. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Skuwamy podłogi do wymaganej rzędnej i ostrożnie demontujemy instalacje oraz wentylację najemcy."]
  ],
  work:['Nasze prace','Galeria','Lista'],
+ referenceRequest:["To tylko część naszych realizacji.","Chętnie prześlemy referencje z podobnych projektów.","Poproś o referencje","Prośba o referencje"],
  contact:{
   title:"Wyślijcie nam opis prac.",
   meeting:"Albo spotkajmy się osobiście.",
@@ -273,6 +278,7 @@ sv: {
   ["Vi river mellanväggar, demonterar utrustning och tömmer hela lokaler. Vi återställer lokaler till Shell & Core enligt hyresvärdens tekniska krav. Vi bilar bort golv till rätt nivå och demonterar varsamt de ledningar och ventilationssystem som hyresgästen har installerat."]
  ],
  work:['Våra projekt','Galleri','Lista'],
+ referenceRequest:["Här ser du ett urval av våra projekt.","Vi skickar gärna referenser från liknande uppdrag.","Be om referenser","Förfrågan om referenser"],
  contact:{
   title:"Beskriv ert projekt.",
   meeting:"Eller så träffas vi.",
