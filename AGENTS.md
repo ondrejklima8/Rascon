@@ -101,7 +101,7 @@ npm test               # překlady, typy, sestavení a kontrola výsledku (odkaz
 npm run screenshots -- --old <adresa předchozí verze> --new <adresa nové verze>   # porovnání vzhledu
 ```
 
-Porovnání vzhledu před a po změně: sestavte předchozí verzi (např. `git worktree add ../rascon-pred main`, tam `npm ci && npm run build`), obě složky `dist/` zpřístupněte lokálním serverem (`npx http-server`) a spusťte `npm run screenshots`. Původní ručně psaný web před převodem na Astro je v gitu pod značkou `puvodni-web-v13`.
+Porovnání vzhledu před a po změně: sestavte předchozí verzi (např. `git worktree add ../rascon-pred main`, tam `npm ci && npm run build`), obě složky `dist/` zpřístupněte lokálním serverem (`npx http-server`) a spusťte `npm run screenshots`. Původní ručně psaný web před převodem na Astro je v gitu ve větvi `puvodni-web-v13`.
 
 Parametry v URL: `?motion=off` vypne animace, `?sluzba=retail|stavby|demolice` otevře danou službu.
 

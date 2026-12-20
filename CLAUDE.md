@@ -7,7 +7,7 @@ Společná dokumentace (struktura, spouštění, testy, nasazení, rozdělení p
 - Hlavní stránka v 6 jazycích: `/`, `/en/`, `/de/`, `/hu/`, `/pl/`, `/sv/`. Texty v `src/i18n/<jazyk>/index.ts`.
 - Animace jsou samostatné soubory v `src/components/animations/` a `src/scripts/animations/` (spravuje kreativní tým / ChatGPT).
 - Podstránky služeb a realizací se generují z `src/content/` (zatím koncepty, `status: draft`).
-- Původní ručně psaný web (před Astro) je v gitu pod značkou `puvodni-web-v13`.
+- Původní ručně psaný web (před Astro) je v gitu ve větvi `puvodni-web-v13`.
 - Vývojová verze se po každé změně v `main` sama zveřejní na GitHub Pages. FORPSI se nasazuje jen ručně workflow „Nasazení na FORPSI“ (povinná šifrovaná záloha, návrat k předchozí verzi). Ostrý web rascon.cz a DNS neměnit bez pokynu.
 
 ## Úkoly Claude
