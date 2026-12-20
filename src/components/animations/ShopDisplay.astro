@@ -1,0 +1,48 @@
+---
+/** Vybavení prodejny společné pro Retail a Demolice.
+ * Časy jsou na ose sestavení. Demolice přehrává tutéž osu obráceně. */
+const pieces = [
+  {at:4.20,x:157,fill:'#436f8f'}, {at:4.31,x:150,fill:'#90b3c9'},
+  {at:4.42,x:143,fill:'#5889a8'}, {at:4.53,x:136,fill:'#a2c2d5'},
+  {at:4.64,x:129,fill:'#6a9aba'}, {at:4.75,x:122,fill:'#416e8b'},
+  {at:4.86,x:115,fill:'#8fb6cd'}, {at:4.97,x:108,fill:'#537f9e'}
+];
+---
+<!-- Čelo pokladny. Znak tašky zůstane čitelný i v malém výkresu. -->
+<g data-fit="3.84 0.52 0 -7">
+  <g transform="matrix(1 -.425 0 1 31.5 -49)" stroke-width="1.25">
+    <rect x="-14" y="-10" width="28" height="20" fill="#426e8c"/>
+    <path d="M-5 -3H5L6 6H-6Z M-2.8 -1V-4a2.8 2.8 0 0 1 5.6 0V-1" stroke-width="1.6"/>
+  </g>
+</g>
+<!-- Složené zboží na ostrově. -->
+{[0,1,2].map((n)=>(
+  <g data-fit={`${4.88+n*.15} 0.46 0 -10`}>
+    <g transform={`translate(${55+23*n} ${-127-9.78*n})`} stroke-width=".76">
+      {Array.from({length: n===1?2:3},(_,k)=>(
+        <g transform={`translate(0 ${-3*k})`}>
+          <path d="M-14 -1L-2 6L14 -.8V-3.8L-2 3L-14 -4Z" fill="#537d99"/>
+          <path d="M-14 -4L2 -10.8L14 -3.8L-2 3Z" fill={k%2?'#5e8eac':'#8cb2c9'}/>
+          <path d="M-2 3v3M-5 -7.8Q1 -4 7 -8" />
+        </g>
+      ))}
+    </g>
+  </g>
+))}
+<!-- Ocelový stojan s podnožemi v rovině podlahy. -->
+<g data-fit="3.57 0.72 0 -19" stroke-width="1.55">
+  <path d="M91 -59.15L111 -47.7M155 -86.35L175 -74.9M101 -53.43L165 -80.63" />
+  <path d="M101 -53.43V-101.43L165 -128.63V-80.63" />
+</g>
+{pieces.map(({at,x,fill},i)=>(
+  <g data-fit={`${at} 0.51 -5 -12`}>
+    <g transform={`translate(${x} ${-101.43-(x-101)*.425})`} stroke-width=".92">
+      <path d="M-1.6 .1C-2 -3.4 3 -2.7 1.1 .6L0 2.5V4L-12 3.2M0 4L12 17"/>
+      <g transform="matrix(1 .572 0 1 0 5)">
+        <path d="M-4 0L-11 3L-15 12L-9 15L-7.5 12L-8 32Q0 33 8 32L7.5 12L9 15L15 12L11 3L4 0Q0 5 -4 0Z" fill={fill}/>
+        <path d="M-4 0Q0 9 4 0M-11 3L-7.5 12M11 3L7.5 12M-8 29.8Q0 31 8 29.8" stroke-width=".65"/>
+        {i===pieces.length-1 && <path d="M1 10H5V14L3 15L1 14Z"/>}
+      </g>
+    </g>
+  </g>
+))}
