@@ -1,0 +1,44 @@
+---
+// Úvodní animace loga při načtení stránky. Časování je ve styles/ (třída .intro) a v scripts/main.js (skipIntro).
+---
+<div class="intro-screen" aria-hidden="true">
+  <div class="intro-name">
+    <svg viewBox="0 0 200 100" stroke="currentColor" stroke-width="2.6">
+         <path d="M1.3 0v100" style="--i:0"/>
+         <path d="M8.58 0v100" style="--i:1"/>
+         <path d="M15.860000000000001 0v100" style="--i:2"/>
+         <path d="M23.14 0v100" style="--i:3"/>
+         <path d="M30.42 0v100" style="--i:4"/>
+         <path d="M37.699999999999996 0v100" style="--i:5"/>
+         <path d="M44.98 0v100" style="--i:6"/>
+         <path d="M52.26 0v100" style="--i:7"/>
+         <path d="M59.54 0v100" style="--i:8"/>
+         <path d="M66.82 0v100" style="--i:9"/>
+         <path d="M74.1 0v100" style="--i:10"/>
+         <path d="M81.38 0v100" style="--i:11"/>
+         <path d="M88.66 0v100" style="--i:12"/>
+         <path d="M100 1.3h100" style="--i:13"/>
+         <path d="M100 8.790000000000001h100" style="--i:12"/>
+         <path d="M100 16.28h100" style="--i:11"/>
+         <path d="M100 23.77h100" style="--i:10"/>
+         <path d="M100 31.26h100" style="--i:9"/>
+         <path d="M100 38.75h100" style="--i:8"/>
+         <path d="M100 46.239999999999995h100" style="--i:7"/>
+         <path d="M100 53.73h100" style="--i:6"/>
+         <path d="M100 61.22h100" style="--i:5"/>
+         <path d="M100 68.71h100" style="--i:4"/>
+         <path d="M100 76.2h100" style="--i:3"/>
+         <path d="M100 83.69h100" style="--i:2"/>
+         <path d="M100 91.17999999999999h100" style="--i:1"/>
+         <path d="M100 98.67h100" style="--i:0"/>
+      </svg>
+    <svg aria-hidden="true" class="intro-letters" viewBox="0 -2 394 103"><g fill="currentColor" fill-rule="evenodd">
+ <path d="M0 0H30C45 0 53 7 53 20C53 29 48 36 39 38L56 61H39L24 40H14V61H0ZM14 12V28H29Q39 28 39 20Q39 12 29 12Z"/>
+ <path d="M61 61L86 0H103L128 61H112L107 48H81L76 61ZM85 36H103L94 13Z"/>
+ <path d="M130 42L144 40C146 48 150 51 160 51C167 51 172 49 172 44C172 39 166 38 155 36C141 33 132 29 132 17C132 6 142 -1 158 -1C174 -1 183 6 185 18L171 20C170 14 165 10 157 10C150 10 146 12 146 16C146 20 151 22 163 24C180 28 186 33 186 43C186 55 176 62 159 62C143 62 132 55 130 42Z"/>
+ <path d="M254 19L240 23Q236 11 225 11C214 11 208 19 208 31C208 43 214 50 225 50Q237 50 240 38L254 41C251 55 240 62 225 62C206 62 193 50 193 31C193 12 206 -1 225 -1Q248 -1 254 19Z"/>
+ <path d="M293 -1C312 -1 325 12 325 31C325 50 312 62 293 62C274 62 261 50 261 31C261 12 274 -1 293 -1ZM293 11C282 11 276 19 276 31C276 43 282 50 293 50C304 50 310 43 310 31C310 19 304 11 293 11Z"/>
+ <path d="M335 61V0H350L379 39V0H393V61H378L349 22V61Z"/>
+</g><g fill="currentColor" fill-rule="evenodd"><path d="M254 19L240 23Q236 11 225 11C214 11 208 19 208 31C208 43 214 50 225 50Q237 50 240 38L254 41C251 55 240 62 225 62C206 62 193 50 193 31C193 12 206 -1 225 -1Q248 -1 254 19Z" transform="translate(-61.918 77) scale(0.326)"/><path d="M293 -1C312 -1 325 12 325 31C325 50 312 62 293 62C274 62 261 50 261 31C261 12 274 -1 293 -1ZM293 11C282 11 276 19 276 31C276 43 282 50 293 50C304 50 310 43 310 31C310 19 304 11 293 11Z" transform="translate(-48.126 77) scale(0.326)"/><path d="M335 61V0H350L379 39V0H393V61H378L349 22V61Z" transform="translate(-35.311 77) scale(0.326)"/><path d="M130 42L144 40C146 48 150 51 160 51C167 51 172 49 172 44C172 39 166 38 155 36C141 33 132 29 132 17C132 6 142 -1 158 -1C174 -1 183 6 185 18L171 20C170 14 165 10 157 10C150 10 146 12 146 16C146 20 151 22 163 24C180 28 186 33 186 43C186 55 176 62 159 62C143 62 132 55 130 42Z" transform="translate(66.501 77) scale(0.326)"/><path d="M0 0H54V12H34V61H20V12H0Z" transform="translate(143.211 77) scale(0.326)"/><path d="M0 0H30C45 0 53 7 53 20C53 29 48 36 39 38L56 61H39L24 40H14V61H0ZM14 12V28H29Q39 28 39 20Q39 12 29 12Z" transform="translate(176.890 77) scale(0.326)"/><path d="M0 0H14V35C14 46 20 50 28.5 50S43 46 43 35V0H57V36C57 54 46 62 28.5 62S0 54 0 36Z" transform="translate(211.220 77) scale(0.326)"/><path d="M254 19L240 23Q236 11 225 11C214 11 208 19 208 31C208 43 214 50 225 50Q237 50 240 38L254 41C251 55 240 62 225 62C206 62 193 50 193 31C193 12 206 -1 225 -1Q248 -1 254 19Z" transform="translate(182.959 77) scale(0.326)"/><path d="M0 0H54V12H34V61H20V12H0Z" transform="translate(281.837 77) scale(0.326)"/><path d="M0 0H14V61H0Z" transform="translate(315.515 77) scale(0.326)"/><path d="M293 -1C312 -1 325 12 325 31C325 50 312 62 293 62C274 62 261 50 261 31C261 12 274 -1 293 -1ZM293 11C282 11 276 19 276 31C276 43 282 50 293 50C304 50 310 43 310 31C310 19 304 11 293 11Z" transform="translate(251.068 77) scale(0.326)"/><path d="M335 61V0H350L379 39V0H393V61H378L349 22V61Z" transform="translate(263.882 77) scale(0.326)"/></g></svg>
+  </div>
+</div>

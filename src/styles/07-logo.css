@@ -1,0 +1,25 @@
+/* Logo a jeho velikosti. */
+/* One high-contrast lock-up, with the original rhythm of the two slatted halves. */
+.logo{display:block;color:var(--ink);width:6.16em;flex:none}
+.logo .rascon-mark{width:100%;height:auto;overflow:visible}
+.logo .rascon-letters{color:#527f9f}
+.intro-name>.intro-letters{width:3.64em;height:.96em;color:var(--paper);overflow:visible}
+.intro-name>svg:first-child{stroke-width:4.85}
+@media (prefers-reduced-motion:no-preference){
+ .intro .intro-name>.intro-letters{animation:brand-type .64s .2s var(--ease) both}
+}
+@media(min-width:721px) {
+  .nav {position:static;transform:none;margin-inline:auto;gap:clamp(16px,2.7vw,65px)}
+  .locale{margin-left:0;flex:none}
+  .contact-link{flex:none}
+  .nav a{white-space:nowrap}
+}
+@media(min-width:721px) and (max-width:950px){
+  .nav {gap:clamp(11px,1.8vw,20px)}
+  .logo{font-size:3.05vw}
+  .nav a{font-size:clamp(12.5px,1.56vw,15px)}
+}
+@media(max-width:720px){
+  .logo {font-size:clamp(18px,5.25vw,28px)}
+}
+@media(max-width:360px){.logo{font-size:5.25vw}}

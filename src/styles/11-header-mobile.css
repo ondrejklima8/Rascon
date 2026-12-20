@@ -1,0 +1,66 @@
+/* Rozšíření hlavičky a poslední mobilní úpravy. */
+/* A continuation of the header. Slide the work down with it on large screens. */
+@media(min-width:721px){
+ body:has(#languages[open]) :is(main,.footer){translate:0 var(--menu-depth,0px)}
+}
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+ main,.footer{transition:translate .4s var(--ease)}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html[data-motion="gentle"] #rotating-word{transform:none}
+ html[data-motion="gentle"] #rotating-word:not(.arriving){transition:opacity .28s ease!important}
+ html[data-motion="on"] #rotating-word:not(.arriving){transition:opacity .28s ease,transform .28s cubic-bezier(.3,.7,.3,1)!important}
+}
+html[data-motion="off"]{scroll-behavior:auto}
+html[data-motion="off"] :is(main,header,footer,dialog) *,html[data-motion="off"] :is(main,header,footer,dialog){transition:none!important;animation:none!important}
+html[data-motion="off"] .reveal.waiting{opacity:1;transform:none}
+@media(max-width:720px){
+ :root{--head:66px;--edge:5.5vw}
+ header{gap:clamp(11px,3.8vw,22px)}
+ header .logo{width:clamp(114px,37.5vw,176px)}
+ header .locale{font-size:14px;min-width:40px;margin-right:0}
+ header .contact-link{color:var(--ink);background:transparent;font-size:14px;font-weight:540;min-height:44px;padding:0;gap:5px}
+ header .contact-link .arrow{display:block;color:#487b99;width:15px;height:15px}
+ header .mobile-toggle{width:30px}
+ header .mobile-toggle i{width:25px}
+ .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'kinds' 'title' 'claim' 'drawing';padding:clamp(16px,5.1vw,30px) var(--edge) 8px;justify-items:start;align-items:center}
+ .hero-main,.hero-foot{display:contents}
+ .hero-intro{grid-area:kinds;width:100%;font-size:clamp(14px,3.8vw,18px);line-height:1.28}
+ .hero h1{grid-area:title;font-size:min(17vw,106px);width:100%;min-width:0;margin:clamp(12px,3.65vw,26px) 0 0 -.046em;line-height:1.01}
+ .word-line{height:1.01em}
+ .hero-claim{grid-area:claim;min-width:0;margin-top:clamp(14px,4.3vw,24px);font-size:clamp(17px,4.85vw,27px);line-height:1.31}
+ .hero .model.motion{grid-area:drawing;position:relative;inset:auto;justify-self:center;width:clamp(186px,min(64vw,35svh),330px);margin:clamp(10px,3vw,20px) 0}
+ .hero .hero-foot .link,.showcase .expand{display:none}
+ /* Keep the caption and gallery controls between the two fixed corner buttons. */
+ .showcase .stage{height:clamp(365px,calc(100svh - var(--head)),128vw)}
+ /* Crop the ceiling above the INTERSPORT sign. */
+ .slide[data-id="4"]{top:-10%}
+ .slide[data-id="4"] img{object-position:44% 48%}
+ .showcase .stage::after{background:linear-gradient(transparent 52%,rgba(9,17,22,.72)),rgba(9,17,22,.07)}
+ .showcase .stage-foot{
+   display:grid;grid-template-columns:1fr auto;gap:6px 8px;
+   padding-inline:var(--edge);padding-bottom:max(72px,calc(60px + env(safe-area-inset-bottom,0px)));
+ }
+ .showcase .stage-info,.showcase .job{display:contents}
+ .showcase .index{grid-area:1/1}
+ .showcase .slide-buttons{grid-area:1/2/3/3;gap:6px}
+ .showcase #slide-name{grid-area:2/1;min-width:0;font-size:clamp(22px,6.6vw,32px)}
+ .showcase .task{grid-area:3/1/4/-1;max-width:none}
+ .intro .hero-claim{animation:headline-in .76s 1.28s var(--ease) both}
+}
+@media(max-width:374px){
+ header{gap:10px}
+ header .contact-link{font-size:13px}
+ header .contact-link .arrow{display:none}
+ header .mobile-toggle{width:26px}
+ header .locale{font-size:13px}
+}
+@media(max-width:720px) and (max-height:665px){
+ :root{--head:59px}
+ .hero{padding-block:16px 6px}
+ .hero h1{margin-top:12px}
+ .hero-claim{margin-top:10px}
+ .hero .model.motion{width:clamp(148px,31svh,200px);margin:10px 0}
+}
+

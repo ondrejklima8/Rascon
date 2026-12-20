@@ -1,0 +1,9 @@
+---
+import type { Dictionary } from '../../i18n/types';
+import { asset } from '../../utils/paths';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const A = asset('');
+const year = new Date().getFullYear();
+---
+<footer class="footer pad"><span>RASCON Construction s.r.o. © {year}</span><a class="foot-top" href="#uvod">{t.contact.back + ' '}<svg aria-hidden="true" class="arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></a></footer>

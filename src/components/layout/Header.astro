@@ -1,0 +1,16 @@
+---
+import type { Dictionary } from '../../i18n/types';
+import { asset } from '../../utils/paths';
+import Logo from '../ui/Logo.astro';
+interface Props { t: Dictionary; locale: Locale; home?: string }
+// `home` is '' on the home page (plain #hash links) and the localized home URL on subpages.
+const { t, locale, home = '' } = Astro.props;
+const current = localeInfo[locale];
+const A = asset('');
+import { localeInfo, type Locale } from '../../i18n/locales';
+---
+<header class="pad"><a class="logo" href={`${home}#uvod`} aria-label={`RASCON Construction — ${t.ui[1]}`}><Logo /></a>
+  <button class="mobile-toggle" aria-expanded="false" aria-controls="nav"><span>{t.ui[3]}</span><i></i></button><nav class="nav" aria-label={t.ui[2]} id="nav"><a href={`${home}#onas`}>{t.nav[0]}</a><a href={`${home}#sluzby`}>{t.nav[1]}</a><a href={`${home}#realizace`}>{t.nav[2]}</a><a href={`${home}#reference`}>{t.nav[3]}</a><a class="nav-contact" href={`${home}#kontakt`}>{t.nav[4]}<svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></a></nav>
+  <button class="locale" type="button" aria-label={`${t.ui[15]} · ${current.name}`} aria-expanded="false" aria-haspopup="dialog" aria-controls="languages"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.65" ry="10"/><path d="M2 12H22"/></svg><span>{current.label}</span><i></i></button>
+  <a class="contact-link" href={`${home}#kontakt`}>{t.nav[4] + ' '}<svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></a>
+</header>

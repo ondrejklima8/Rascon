@@ -1,0 +1,24 @@
+/* Reference: loga klientů. */
+/* Client marks are measured optically by width rather than by their file bounds. */
+.references{padding-top:0}
+.references .label{border-top:1px solid var(--line);padding-top:clamp(45px,5.1vw,120px)}
+.references h2{font-size:clamp(51px,7vw,164px);margin:2vw 0 3vw;letter-spacing:-.043em;line-height:1.07}
+.brands{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.brands li{margin:0;min-width:0;height:clamp(112px,10.5vw,220px);border-bottom:1px solid var(--line)}
+.brands li:nth-last-child(-n+6){border-bottom:0}
+.brand{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:100%}
+.brand img{width:var(--width);max-height:53%;height:auto;object-fit:contain;filter:grayscale(1) contrast(1.11) brightness(.66);mix-blend-mode:multiply;transition:filter .33s,opacity .33s}
+.brand:is(:hover,:focus-visible) img{filter:none;mix-blend-mode:normal}
+.brand .arrow{color:#416c86;position:absolute;top:11%;right:5%;width:clamp(13px,1.1vw,23px);height:auto;opacity:.76;transition:translate .3s var(--ease),opacity .3s}
+.brand:is(:hover,:focus-visible) .arrow{opacity:1;translate:2px -2px}
+@media(max-width:900px){
+ .brands{grid-template-columns:repeat(3,1fr)}
+ .brands li{height:clamp(85px,17vw,160px)}
+ .brands li:nth-last-child(n+4){border-bottom:1px solid var(--line)}
+ .references h2{font-size:clamp(38px,10.8vw,76px);margin:18px 0 6vw}
+}
+@media(max-width:480px){
+ .brands li{height:21vw}
+ .brand .arrow{top:7%;right:5%;width:11px}
+}
+

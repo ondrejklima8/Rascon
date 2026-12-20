@@ -1,0 +1,11 @@
+---
+import type { Dictionary } from '../../i18n/types';
+import { asset } from '../../utils/paths';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const A = asset('');
+---
+<div class="page-tools">
+<button class="corner cookie-button" type="button" aria-haspopup="dialog" aria-controls="cookies" aria-label={t.privacy[1]} title={t.privacy[1]}><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ><path d="M12.65 2.26a9.75 9.75 0 1 0 9.07 10.83 4.27 4.27 0 0 1-4.9-4.85 4.65 4.65 0 0 1-4.17-5.98Z" stroke-linejoin="round"/><g stroke="none" fill="currentColor"><circle cx="7.5" cy="10" r="1.13"/><circle cx="8.6" cy="15.7" r="1.13"/><circle cx="12.1" cy="12.5" r="1.12"/><circle cx="15.4" cy="17.1" r="1.13"/><circle cx="17.1" cy="3.5" r="1.17"/><circle cx="21" cy="7.9" r="1.03"/></g></svg><span class="cookie-text">{t.privacy[1]}</span></button>
+<a class="corner back" href="#uvod" aria-label={t.contact.back}><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ><path d="M12 21V3M4 11l8-8 8 8"/></svg><svg viewBox="0 0 46 46" class="scroll-ring" aria-hidden="true" fill="none"><circle pathLength="1" cx="23" cy="23" r="22"/></svg></a>
+</div>

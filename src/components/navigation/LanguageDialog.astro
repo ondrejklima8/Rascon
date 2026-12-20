@@ -1,0 +1,17 @@
+---
+// Výběr jazyka. Na hlavní stránce přepne text bez načtení (scripts/main.js), jinde přejde na data-href.
+import type { Dictionary } from '../../i18n/types';
+import { locales, localeInfo, type Locale } from '../../i18n/locales';
+interface Props { t: Dictionary; locale: Locale; alternates: Record<Locale, string> }
+const { t, locale, alternates } = Astro.props;
+---
+<dialog id="languages" class="sheet" aria-labelledby="language-title">
+ <div class="sheet-inner pad">
+  <div class="sheet-heading"><h2 class="small" id="language-title">{t.ui[15]}</h2><button type="button" class="dismiss" aria-label={t.privacy[0]}><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ><path d="M4 4 20 20M20 4 4 20"/></svg></button></div>
+  <div class="language-list">
+    {locales.map((code) => (
+      <button lang={code} type="button" data-code={code} data-href={alternates[code]} aria-current={code === locale ? 'true' : undefined}><span class="code" aria-hidden="true">{localeInfo[code].label}</span><span class="language-name">{localeInfo[code].name}</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ><path d="m3 12 6 6L21 6" stroke-width="2"/></svg></button>
+    ))}
+  </div>
+ </div>
+</dialog>

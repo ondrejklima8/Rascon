@@ -1,0 +1,66 @@
+/* Kontakt, sociální sítě, patička, rohová tlačítka. */
+/* Plain outgoing links. All artwork is inline and makes no requests to social networks. */
+.networks{display:flex;align-items:center;gap:clamp(24px,3vw,70px);margin-top:clamp(25px,3.6vw,78px)}
+.networks a{display:flex;align-items:center;gap:.54em;min-height:44px;font-size:clamp(15px,1.26vw,25px);font-weight:510;letter-spacing:-.025em;transition:color .25s}
+.networks svg:first-child{width:1.28em}
+.networks svg:last-child{width:.9em;color:var(--blue);transition:translate .3s var(--ease)}
+.networks a:hover,.cookie-text:hover{color:var(--blue)}
+.networks a:hover svg:last-child{translate:2px -2px}
+.footer .foot-top{display:none}
+.footer{justify-content:center;min-height:86px;padding:22px max(var(--edge),80px);color:var(--paper)}
+.cookie-text{position:absolute;left:100%;height:100%;padding-inline:.72em;display:flex;align-items:center;color:var(--paper);font-size:clamp(13px,1.03vw,19px);white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .2s}
+.at-footer .cookie-text{visibility:visible;opacity:1}
+.corner{position:fixed;z-index:10;bottom:max(20px,env(safe-area-inset-bottom));width:46px;height:46px;display:grid;place-items:center;isolation:isolate;border-radius:50%;color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px #0d141935;transition:color .3s,background .3s,visibility .26s,opacity .26s,translate .35s var(--ease)}
+.corner:focus-visible{outline:2px solid #477796;outline-offset:3px}
+.corner svg:first-child{width:53%;transition:transform .38s var(--ease)}
+.cookie-button{left:clamp(10px,calc(var(--edge) / 2 - 23px),40px);color:#467797}
+.cookie-button svg:first-child{width:62%}
+.back{right:clamp(10px,calc(var(--edge) / 2 - 23px),40px);opacity:0;visibility:hidden;translate:0 10px}
+.scroll-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke:var(--blue);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--progress,0))}
+.back.visible{opacity:1;visibility:visible;translate:none}
+@media(hover:hover){
+ .corner:hover{background:var(--ink);color:var(--paper)}
+ .cookie-button:hover svg{transform:rotate(-22deg)}
+ .back:hover svg:first-child{transform:translateY(-2px)}
+}
+@media(max-width:720px){
+ .locale{justify-content:center;min-width:36px}
+ .networks{gap:0;justify-content:space-between;max-width:435px}
+ .networks a{font-size:clamp(13px,3.6vw,16px);gap:.33em}
+ .networks svg:last-child{display:none}
+ .networks svg:first-child{width:1.33em}
+ .footer{min-height:0;padding:20px var(--edge) calc(70px + env(safe-area-inset-bottom));font-size:clamp(11px,3.1vw,13px)}
+ .contact{padding-bottom:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ .corner,.corner svg,.language-list span,.locale i,.dismiss svg,.networks svg{transition:none!important}
+}
+html{overflow-anchor:none}
+html:has(#cookies[open]) .page-tools .cookie-button{opacity:0}
+
+@media(min-width:721px) and (max-width:1360px){
+ main,.footer{--edge:max(54px,4.15vw)}
+ .corner{width:42px;height:42px}
+ .cookie-button{left:6px}
+ .back{right:6px}
+}
+@media(max-width:720px){
+ html{scroll-padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+ .page-tools .corner{
+   width:44px;height:44px;bottom:max(10px,env(safe-area-inset-bottom,0px));
+   color:#3f708e;background:var(--paper);translate:none;
+   box-shadow:inset 0 0 0 1px #0d141935,0 1px 5px #0d141915;
+   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ }
+ .page-tools .cookie-button{left:max(10px,calc(var(--edge) - 10px),env(safe-area-inset-left,0px))}
+ .page-tools .back{right:max(10px,calc(var(--edge) - 10px),env(safe-area-inset-right,0px));opacity:1;visibility:visible}
+ .page-tools .back svg:first-child{width:55%;transition:none;transform:none}
+ .page-tools .back[href="#fotografie"] svg:first-child{transform:rotate(180deg)}
+ .page-tools .scroll-ring{display:none}
+ .page-tools.over-copy:not(:focus-within) .corner{opacity:0;pointer-events:none}
+ .page-tools .corner:active{color:var(--paper);background:#3f708e}
+}
+@media(min-width:721px){
+ #languages .sheet-inner{padding-block:clamp(17px,1.3vw,34px) clamp(20px,1.65vw,42px)}
+ .language-list button{font-size:clamp(20px,2.4vw,60px);padding:0 0 2px}
+}

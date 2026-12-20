@@ -1,0 +1,54 @@
+---
+// Hlavní stránka ve zvoleném jazyce. Pořadí sekcí odpovídá původnímu webu.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IntroScreen from './layout/IntroScreen.astro';
+import Header from './layout/Header.astro';
+import Footer from './layout/Footer.astro';
+import PageTools from './layout/PageTools.astro';
+import LanguageDialog from './navigation/LanguageDialog.astro';
+import CookieDialog from './navigation/CookieDialog.astro';
+import ProjectDetailDialog from './ui/ProjectDetailDialog.astro';
+import Hero from './sections/Hero.astro';
+import Showcase from './sections/Showcase.astro';
+import About from './sections/About.astro';
+import Services from './sections/Services.astro';
+import Projects from './sections/Projects.astro';
+import References from './sections/References.astro';
+import Contact from './sections/Contact.astro';
+import { useTranslations, homeMeta } from '../i18n';
+import { alternatesFor } from '../i18n/routes';
+import type { Locale } from '../i18n/locales';
+import { asset, page, absolute } from '../utils/paths';
+import { organizationLd, websiteLd } from '../utils/seo';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const meta = homeMeta(t);
+const alternates = alternatesFor({ type: 'home' });
+const languageLinks = Object.fromEntries(Object.entries(alternates).map(([code, path]) => [code, page(path)])) as Record<Locale, string>;
+const homeUrl = absolute(page(alternates[locale]), Astro.site);
+const assetUrl = (p: string) => absolute(asset(p), Astro.site);
+const jsonLd = [organizationLd(t, locale, absolute(page(''), Astro.site), assetUrl), websiteLd(homeUrl, locale)];
+---
+<BaseLayout locale={locale} title={meta.title} description={meta.description} alternates={alternates} jsonLd={jsonLd} intro>
+<a href="#obsah" class="skip">{t.ui[0]}</a>
+<IntroScreen />
+<Header t={t} locale={locale} />
+<LanguageDialog t={t} locale={locale} alternates={languageLinks} />
+<main id="uvod"><Hero t={t} />
+
+<Showcase t={t} />
+<About t={t} />
+<Services t={t} />
+<Projects t={t} />
+<References t={t} />
+<Contact t={t} />
+</main>
+<Footer t={t} />
+<PageTools t={t} />
+<CookieDialog t={t} />
+
+<ProjectDetailDialog t={t} />
+<script src="../scripts/home.js"></script>
+</BaseLayout>

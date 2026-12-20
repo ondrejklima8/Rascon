@@ -1,0 +1,49 @@
+---
+import RetailScene from '../animations/RetailScene.astro';
+import OfficeScene from '../animations/OfficeScene.astro';
+import DemolitionScene from '../animations/DemolitionScene.astro';
+import AnswerCopy from '../ui/AnswerCopy.astro';
+import type { Dictionary } from '../../i18n/types';
+import { asset } from '../../utils/paths';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const A = asset('');
+---
+  <section class="section pad blue trades" id="sluzby" aria-label={t.nav[1]}>
+    <div class="trade-side">
+     <div class="small label"><span>02</span>{' ' + t.nav[1]}</div>
+     <h2 class="trade-title reveal">{t.serviceTitle}<span>.</span></h2>
+     <div class="scope">
+       <p>{t.scope}</p>
+       <p>{t.team}</p>
+     </div>
+    </div>
+    <div class="trade-rule reveal" aria-hidden="true"></div>
+    <div class="trade-visual">
+     <button class="machine motion" type="button" aria-label={`${t.animation[2]} · ${t.animation[1]} – ${t.services[0]}`}>
+        <span class="sketches"><RetailScene />
+        <OfficeScene />
+<DemolitionScene /></span>
+     </button>
+    </div>
+    <div class="trade-list" id="trade-list">
+      <div class="trade active">
+        <h3><button type="button" aria-expanded="true" aria-controls="info-0" id="service-0"><span>{t.services[0]}</span><i aria-hidden="true"></i></button></h3>
+        <div class="answer" id="info-0" aria-labelledby="service-0" role="region">
+          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[0]} /></div></div>
+        </div>
+      </div>
+      <div class="trade">
+        <h3><button type="button" aria-expanded="false" aria-controls="info-1" id="service-1"><span>{t.services[1]}</span><i aria-hidden="true"></i></button></h3>
+        <div class="answer" id="info-1" aria-labelledby="service-1" role="region">
+          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[1]} /></div></div>
+        </div>
+      </div>
+      <div class="trade">
+        <h3><button type="button" aria-expanded="false" aria-controls="info-2" id="service-2"><span>{t.services[2]}</span><i aria-hidden="true"></i></button></h3>
+        <div class="answer" id="info-2" aria-labelledby="service-2" role="region">
+          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[2]} /></div></div>
+        </div>
+      </div>
+    </div>
+  </section>

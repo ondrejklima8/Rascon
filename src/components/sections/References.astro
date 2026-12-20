@@ -1,0 +1,31 @@
+---
+import type { Dictionary } from '../../i18n/types';
+import { asset } from '../../utils/paths';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const A = asset('');
+---
+  <section class="section pad references" id="reference" aria-labelledby="client-heading">
+   <div class="small label"><span>04</span>{' ' + t.nav[3]}</div>
+   <h2 class="reveal" id="client-heading">{t.clients[1]}<span>.</span></h2>
+   <ul class="brands reveal">
+    <li><span class="brand"><img src={`${A}assets/client-1.webp`} alt="Swarovski" decoding="async" loading="lazy" style="--width:72%"></span></li>
+    <li><button type="button" class="brand" data-client="1" aria-label={`${t.ui[10]} Hervis Sports`}><img src={`${A}assets/client-9.webp`} alt="Hervis Sports" decoding="async" loading="lazy" style="--width:47%"><svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></button></li>
+    <li><a href="#intersport-teplice" class="brand"><img src={`${A}assets/client-13.webp`} alt="Intersport" decoding="async" loading="lazy" style="--width:75%"><svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></a></li>
+    <li><button type="button" class="brand" data-client="0" aria-label={`${t.ui[10]} C&A`}><img src={`${A}assets/client-ca.svg`} alt="C&amp;A" decoding="async" loading="lazy" style="--width:51%"><svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></button></li>
+    <li><button type="button" class="brand" data-client="3" aria-label={`${t.ui[10]} Hamleys`}><img src={`${A}assets/client-11.webp`} alt="Hamleys" decoding="async" loading="lazy" style="--width:62%"><svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></button></li>
+    <li><button type="button" class="brand" data-client="2" aria-label={`${t.ui[10]} Lagardère`}><img src={`${A}assets/client-14.webp`} alt="Lagardère" decoding="async" loading="lazy" style="--width:73%"><svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></button></li>
+    <li><span class="brand"><img src={`${A}assets/client-4.webp`} alt="CPI Property Group" decoding="async" loading="lazy" style="--width:33%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-12.webp`} alt="Immofinanz" decoding="async" loading="lazy" style="--width:77%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-10.webp`} alt="Forum Liberec" decoding="async" loading="lazy" style="--width:64%"></span></li>
+    <li><a href="#central-most" class="brand"><img src={`${A}assets/client-2.webp`} alt="Central Most" decoding="async" loading="lazy" style="--width:72%"><svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></a></li>
+    <li><span class="brand"><img src={`${A}assets/client-3.webp`} alt="Centrum Pivovar Děčín" decoding="async" loading="lazy" style="--width:58%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-8.webp`} alt="Gemini Oční klinika" decoding="async" loading="lazy" style="--width:69%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-16.webp`} alt="Technopark" decoding="async" loading="lazy" style="--width:73%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-17.webp`} alt="Tipox" decoding="async" loading="lazy" style="--width:59%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-6.webp`} alt="ES·TE Design &amp; Consulting" decoding="async" loading="lazy" style="--width:62%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-5.webp`} alt="Dehotel" decoding="async" loading="lazy" style="--width:72%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-7.webp`} alt="Excipia" decoding="async" loading="lazy" style="--width:63%"></span></li>
+    <li><span class="brand"><img src={`${A}assets/client-18.webp`} alt="Umber &amp; Co." decoding="async" loading="lazy" style="--width:60%"></span></li>
+   </ul>
+  </section>

@@ -1,0 +1,43 @@
+---
+import ShopfrontElevation from '../animations/milestones/ShopfrontElevation.astro';
+import HeadquartersElevation from '../animations/milestones/HeadquartersElevation.astro';
+import ProjectsElevation from '../animations/milestones/ProjectsElevation.astro';
+import CoverageElevation from '../animations/milestones/CoverageElevation.astro';
+import type { Dictionary } from '../../i18n/types';
+import { asset } from '../../utils/paths';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const A = asset('');
+import { resolveStats } from '../../i18n';
+const stats = resolveStats(t);
+---
+  <section class="section pad about" id="onas">
+    <div class="small label"><span>01</span>{' ' + t.nav[0]}</div>
+    <div class="story reveal">
+      <h2>{t.about[0]}<br>{t.about[1]}<span>.</span></h2>
+      <p>{t.about[2]}</p>
+      <p>{t.about[3]}</p>
+    </div>
+    <ul class="stats">
+      <li>
+        <button class="entrance" type="button" aria-label={t.entrances[0]} aria-pressed="false"><ShopfrontElevation /></button>
+        <div class="tally"><strong>{stats[0][0]}</strong></div>
+        <span>{stats[0][1]}</span>
+      </li>
+      <li>
+        <button class="entrance" type="button" aria-label={t.entrances[1]} aria-pressed="false"><HeadquartersElevation /></button>
+        <div class="tally"><strong>{stats[1][0]}</strong></div>
+        <span>{stats[1][1]}</span>
+      </li>
+      <li>
+        <ProjectsElevation />
+        <div class="tally"><strong>{stats[2][0]}</strong><b aria-hidden="true"></b></div>
+        <span>{stats[2][1]}</span>
+      </li>
+      <li>
+        <CoverageElevation />
+        <div class="tally coverage"><strong>{stats[3][0]}</strong></div>
+        <span>{stats[3][1]}</span>
+      </li>
+    </ul>
+  </section>

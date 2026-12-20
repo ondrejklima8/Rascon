@@ -1,0 +1,95 @@
+/* Rytmus sekcí, O nás a milníky (výkresy budov), tisk, základní mobilní úpravy. */
+/* Section rhythm */
+.section {padding-block:clamp(85px,9vw,180px)}
+.label {display:flex;align-items:center;gap:15px;align-self:start;font-variant-numeric:tabular-nums}
+.label span {display:flex;align-items:center;gap:15px}
+.label span::after {content:"";width:clamp(29px,3vw,59px);height:1px;background:currentColor}
+h2,h3 {font-weight:560;letter-spacing:-.04em}
+h2 span {color:var(--blue)}
+.about,.contact {display:grid;grid-template-columns:32% minmax(0,1fr);padding-block:clamp(54px,6.1vw,136px)}
+.about .label,.contact .label {padding-top:.7vw}
+.story h2,.brief h2 {font-size:clamp(42px,6.1vw,135px);line-height:1.04;letter-spacing:-.044em;text-wrap:balance}
+.story p,.brief p {max-width:34em;font-size:clamp(16px,1.58vw,28px);line-height:1.46;letter-spacing:-.02em;text-wrap:pretty}
+.story p,.brief p {margin-top:1.25em}
+.story h2+p {margin-top:clamp(24px,2.45vw,55px)}
+/* Architectural elevations share one ground line and reflow in pairs on phones. */
+.stats {display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:clamp(34px,4.2vw,85px) 0 0;text-align:center}
+.stats li {min-width:0}
+.stats .elevation {pointer-events:none;-webkit-user-select:none;user-select:none}
+.elevation {width:100%;height:auto;color:#477a99}
+.entrance {display:block;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.door {transform-box:fill-box;transform-origin:left center;transition:transform .39s var(--ease)}
+.door+.door {transform-origin:right center}
+.entrance[aria-pressed=true] .door {transform:scaleX(.43)}
+.doorway {opacity:0;transition:opacity .28s}
+.entrance[aria-pressed=true] .doorway {opacity:.8}
+.coverage-scene {overflow:visible}
+.stats .coverage strong {white-space:nowrap}
+.stats .tally {position:relative;margin:.23em 4% 0;font-size:min(4.2vw,96px);line-height:1.04;font-weight:555;letter-spacing:-.05em}
+.stats span {display:block;margin:.56em auto 0;max-width:22em;padding-inline:5%;font-size:clamp(14px,1.28vw,24px);line-height:1.36;letter-spacing:-.018em;font-weight:525;text-wrap:balance;overflow-wrap:anywhere}
+.stats .coverage {display:grid;align-items:center;min-height:1.04em}
+.tally strong,.tally b {display:block;font:inherit;letter-spacing:inherit}
+.tally b {position:absolute;inset:0;pointer-events:none;user-select:none;font-variant-numeric:tabular-nums}
+.tally b:empty {display:none}
+.stats.restored :is(.tally,strong,span) {opacity:1!important;transform:none!important}
+.stats.restored .tally b {display:none}
+.stats.restored .measure path {stroke-dasharray:none!important;clip-path:none!important}
+@media print {
+ .stats :is(g,path,svg,.tally,strong,span) {opacity:1!important;stroke-dasharray:none!important;fill-opacity:1!important;clip-path:none!important}
+ .stats :is(.tally,.pin,.fascia,.slab,.awning,.door,.trolley,.hoist,.rope,.hook,.notch,.sapling) {transform:none!important}
+ .stats :is(.doorway,.glint,.streetlight,.impact,.tally b) {display:none}
+}
+.projects-head {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2vw 4vw;margin:2vw 0 3.2vw}
+.projects-head h2 {font-size:clamp(48px,8.75vw,199px);line-height:1.08;letter-spacing:-.043em}
+.view-switch,.view-switch button {display:flex;align-items:center;font-size:var(--caption);font-weight:525;letter-spacing:-.025em}
+.view-switch {gap:1.8em;padding-bottom:max(0px,1.2vw - 10px)}
+.view-switch button {padding:12px 0;gap:9px;color:#575e63;transition:color .25s}
+.view-switch svg {width:1em;height:1em}
+.view-switch button[aria-pressed=true],.view-switch button:hover {color:var(--ink)}
+.view-switch button[aria-pressed=true] svg {color:#417899}
+.gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2vw;row-gap:clamp(28px,3vw,72px);align-items:start}
+.gallery figure {position:relative;cursor:zoom-in}
+.gallery:not(.list) .lead {margin-bottom:1vw}
+.gallery:not(.list) figure:not(.lead) figcaption {padding:1em 0 0;gap:8px}
+.gallery:not(.list) figure:not(.lead) .arrow {width:1.55em;height:1.55em;margin:0}
+.gallery:not(.list) figure:not(.lead) figcaption span {text-wrap:balance;overflow-wrap:anywhere}
+.gallery:not(.list) figure:not(.lead) .case-note {display:none}
+.project {display:block;cursor:inherit}
+.frame {position:relative;overflow:hidden;background:#d7e2e4;aspect-ratio:3/2}
+.frame img {position:absolute;inset:0;filter:saturate(.77);transition:transform .85s var(--ease),filter .65s}
+figcaption {display:flex;justify-content:space-between;align-items:start;padding:1.25em 0;gap:15px;font-size:var(--caption)}
+figcaption h3 {font-size:clamp(25px,2.25vw,54px);line-height:1.2;font-weight:555}
+figcaption span {display:block;margin-top:.4em;font-size:1em;letter-spacing:-.012em;color:#454d50}
+figcaption .arrow {margin-right:.45em;width:2em;height:2em;stroke-width:1.5}
+.gallery.list {display:block;border-top:1px solid var(--line)}
+.gallery.list figure {border-bottom:1px solid var(--line);display:grid;align-items:center;grid-template-columns:clamp(100px,9vw,180px) 1fr;gap:3vw;padding:1.5vw 0;margin:0}
+.gallery.list .frame {aspect-ratio:1.48}
+.gallery.list figcaption,.gallery.list figcaption div {display:flex;align-items:center;padding:0;flex:1}
+.gallery.list figcaption h3 {font-size:clamp(23px,2.6vw,58px);width:45%}
+
+@media(max-width:900px){
+  .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .gallery:not(.list) figure:not(.lead) .frame {aspect-ratio:5/4}
+  .gallery:not(.list) figure:not(.lead) figcaption {font-size:clamp(12px,3.2vw,14px);line-height:1.35;padding-top:10px;position:relative}
+  .gallery:not(.list) figure:not(.lead) h3 {font-size:clamp(17px,4.55vw,23px);padding-right:18px}
+  .gallery:not(.list) figure:not(.lead) .arrow {width:1.25em;height:1.25em;position:absolute;right:2px;top:12px}
+  .gallery:not(.list) .wc .frame {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery:not(.list) .wc .frame>div:nth-child(n+3) {display:none}
+  .gallery:not(.list) .album-size {bottom:6px;right:6px;gap:4px;padding:4px 6px;font-size:12px}
+  .album-size svg {width:15px;height:15px}
+}
+
+#realizace {padding-bottom:clamp(34px,4vw,82px)}
+.reference-request {display:flex;justify-content:space-between;align-items:center;gap:3vw;margin-top:clamp(36px,4.5vw,96px);border-top:1px solid var(--line);padding-top:clamp(30px,3.8vw,78px)}
+.reference-request h3 {font-weight:550;font-size:clamp(24px,2.4vw,54px);line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
+.reference-request p {margin-top:.45em;font-size:clamp(16px,1.26vw,26px);line-height:1.4;letter-spacing:-.015em;text-wrap:pretty}
+.reference-request a {display:inline-flex;flex:none;align-items:center;min-height:44px;gap:.45em;font-size:clamp(17px,1.45vw,32px);font-weight:555;letter-spacing:-.025em;color:#386b89}
+.reference-request a span {text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.reference-request a:is(:hover,:focus-visible) {color:var(--ink)}
+.reference-request a:is(:hover,:focus-visible) .arrow {translate:3px -3px}
+@media(max-width:720px){
+  .reference-request {flex-direction:column;align-items:start;gap:12px}
+}
+
