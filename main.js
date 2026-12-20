@@ -169,7 +169,7 @@ function showProject(project, position = 0) {
   photo.replaceChildren(image);
   $('.detail-copy h2').textContent = titleFor(project);
   const caption = $('figcaption span', project.closest('figure')).textContent;
-  $('.detail-copy p').textContent = set ? caption + ' · ' + image.alt : project.dataset.desc;
+  $('.detail-copy p').textContent = set ? caption + ' — ' + project.dataset.desc : project.dataset.desc;
   const meta = $('.shot-time');
   if (project.dataset.source) {
     const source = document.createElement('a');
@@ -177,7 +177,7 @@ function showProject(project, position = 0) {
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
     source.textContent = albumText[document.documentElement.lang].credit + ' · ' + project.dataset.credit + ' ↗';
-    meta.replaceChildren(set ? (shot+1) + ' / ' + set.length + '　' : '', source);
+    meta.replaceChildren(set ? (shot+1) + ' / ' + set.length + ' · ' + image.alt + '　' : '', source);
   } else {
     meta.textContent = locale.ui[14] + ' ' + project.dataset.time;
   }
@@ -712,7 +712,7 @@ function setLocale(code,save=false){
     const i=Number(p.dataset.project);
     p.setAttribute('aria-label',t.ui[10]+' '+titleFor(p));
     p.dataset.desc=t.projects[i][1];
-    $('figcaption span',p.closest('figure')).textContent=t.projects[i][0];
+    $('figcaption span',p.closest('figure')).textContent=t.projects[i][0].replaceAll(' · ', '\u00a0· ');
     const caption = $('figcaption',p.closest('figure'));
     const note = $('.case-note', caption);
     if(note) note.textContent = p.dataset.desc;
