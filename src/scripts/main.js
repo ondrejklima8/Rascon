@@ -566,6 +566,8 @@ function syncLocaleUrl(code){
 }
 function setLocale(code,save=false){
   const t=translations[code];
+  // Jazyk vybraný návštěvníkem si pamatujeme v prohlížeči (jen tento údaj), viz BaseLayout.astro.
+  if(save){try{localStorage.setItem('rascon-lang',code)}catch{}}
   locale=t;
   const before=save?readingAnchor():null;
   document.documentElement.lang=code;

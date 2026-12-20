@@ -24,6 +24,8 @@ const site = Astro.site;
 const canonical = absolute(page(alternates[locale] ?? ''), site);
 const links = Object.entries(alternates) as [Locale, string][];
 const xDefault = alternates[defaultLocale];
+// Zapamatovaný jazyk: na české hlavní stránce přesměrujeme na jazyk, který si návštěvník dříve vybral.
+const rememberedHomes = intro && locale === defaultLocale ? Object.fromEntries(links.map(([code, path]) => [code, page(path)])) : null;
 
 // Bez JavaScriptu zůstane obsah čitelný (shodné s původním webem).
 const noscript = `<style>.corner,.cookie-text{display:none!important}.footer .foot-top{display:flex}.locale,.art-slot,.machine{display:none!important}.trade .answer{grid-template-rows:1fr!important;visibility:visible!important}.trade .answer p{opacity:1!important}.mobile-toggle,.expand,.slide-buttons,.view-switch,.index{display:none}.stage{cursor:default}@media(max-width:720px){.nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 var(--edge)}.nav a{font-size:15px}.hero{padding-top:80px}html{scroll-padding-top:124px}}</style>`;
@@ -53,6 +55,7 @@ const noscript = `<style>.corner,.cookie-text{display:none!important}.footer .fo
   {links.filter(([code]) => code !== locale).map(([code]) => <meta property="og:locale:alternate" content={localeInfo[code].og}>)}
   <meta name="twitter:card" content="summary_large_image">
   <noscript set:html={noscript} />
+  {rememberedHomes && <script is:inline define:vars={{ homes: rememberedHomes }}>try{var u=new URL(location.href),l=localStorage.getItem('rascon-lang');if(l&&l!=='cs'&&homes[l]&&!u.searchParams.has('lang'))location.replace(homes[l]+u.search+u.hash)}catch(e){}</script>}
   {intro && <script is:inline>if(!location.hash&&new URL(location.href).searchParams.get('motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>}
   {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 </head>

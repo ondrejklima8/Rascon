@@ -169,7 +169,7 @@ const de: Dictionary = {
     "Schließen",
     "Cookies",
     "Diese Website verwendet keine Cookies. Wir messen keine Besucherzahlen und zeigen keine Werbung.",
-    "Die gewählte Sprache steht in der Webadresse. Wir speichern sie nicht gesondert im Browser.",
+    "Die gewählte Sprache speichern wir in Ihrem Browser, damit sich die Website beim nächsten Mal in derselben Sprache öffnet. Das ist kein Cookie, und wir speichern nichts anderes.",
     "Unsere Profile in sozialen Netzwerken öffnen sich erst nach einem Klick. Dann gelten die Datenschutzbestimmungen des jeweiligen Netzwerks."
   ],
   "photoAlts": [

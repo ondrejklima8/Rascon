@@ -172,7 +172,7 @@ const cs = {
     "Zavřít",
     "Cookies",
     "Tento web nepoužívá cookies. Návštěvnost neměříme a nezobrazujeme reklamu.",
-    "Vybraný jazyk je součástí webové adresy. V prohlížeči si ho samostatně neukládáme.",
+    "Jazyk, který si vyberete, si pamatujeme ve vašem prohlížeči, aby se web příště otevřel ve stejném jazyce. Nejde o cookies a nic jiného neukládáme.",
     "Naše profily na sociálních sítích se otevřou až po kliknutí. Pak platí pravidla dané sítě."
   ],
   "photoAlts": [

@@ -169,7 +169,7 @@ const sv: Dictionary = {
     "Stäng",
     "Kakor",
     "Den här webbplatsen använder inga kakor. Vi mäter inte trafiken och visar ingen reklam.",
-    "Språkvalet ingår i webbadressen. Vi sparar det inte separat i din webbläsare.",
+    "Vi sparar språket du väljer i din webbläsare, så att webbplatsen öppnas på samma språk nästa gång. Det är ingen kaka och vi sparar inget annat.",
     "Våra profiler på sociala medier öppnas först när du klickar på en länk. Då gäller plattformens integritetspolicy."
   ],
   "photoAlts": [

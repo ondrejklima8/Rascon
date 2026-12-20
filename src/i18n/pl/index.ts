@@ -169,7 +169,7 @@ const pl: Dictionary = {
     "Zamknij",
     "Pliki cookie",
     "Ta strona nie używa plików cookie. Nie mierzymy ruchu ani nie wyświetlamy reklam.",
-    "Wybrany język jest częścią adresu strony. Nie zapisujemy go osobno w przeglądarce.",
+    "Wybrany język zapamiętujemy w Twojej przeglądarce, aby strona następnym razem otworzyła się w tym samym języku. Nie jest to plik cookie i nie zapisujemy niczego więcej.",
     "Nasze profile społecznościowe otwierają się dopiero po kliknięciu w link. Obowiązuje wtedy polityka prywatności danego serwisu."
   ],
   "photoAlts": [

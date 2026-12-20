@@ -169,7 +169,7 @@ const en: Dictionary = {
     "Close",
     "Cookies",
     "This site uses no cookies. We don’t track visits or display ads.",
-    "Your language is part of the web address. We don’t store it separately in your browser.",
+    "We remember the language you choose in your browser, so the site opens in the same language next time. This is not a cookie and we store nothing else.",
     "Our social media profiles open only when you follow a link. The platform’s privacy policy then applies."
   ],
   "photoAlts": [
