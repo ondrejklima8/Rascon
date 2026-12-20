@@ -53,7 +53,7 @@ const pl: Dictionary = {
   "serviceTitle": "Co robimy",
   "services": [
     "Sklepy",
-    "Biura i lokale użytkowe",
+    "Biura i przestrzenie przemysłowe",
     "Rozbiórki"
   ],
   "scope": "Realizujemy inwestycje pod klucz i poszczególne etapy budowy.",
@@ -102,36 +102,50 @@ const pl: Dictionary = {
     "vatId": "Nr VAT",
     "back": "Do góry"
   },
-  "projects": [
-    [
-      "Demontaż schodów ruchomych · Pardubice",
-      "Demontaż schodów ruchomych w sklepie C&A w centrum handlowym Pyramida w Pardubicach."
-    ],
-    [
-      "Przygotowanie lokalu",
-      "Przygotowanie lokalu handlowego dla sieci Hervis."
-    ],
-    [
-      "Budowa piekarni · Liberec",
-      "Budowa piekarni dla Lagardère na dworcu kolejowym w Libercu."
-    ],
-    [
-      "Demontaż schodów ruchomych · Praga",
-      "Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze."
-    ],
-    [
-      "Połączenie dwóch lokali · Galerie Teplice",
-      "Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
-    ],
-    [
-      "2023 · Remont toalet · RASCON",
-      "Na drugim piętrze przy strefie gastronomicznej wyremontowaliśmy toalety, umywalnie i kącik do przewijania dzieci. Wymieniliśmy płytki ścienne i podłogowe, kabiny, sufit oraz oświetlenie."
-    ],
-    [
-      "2020 · Central Most · Doświadczenie zespołu",
-      "Jeszcze przed powstaniem firmy RASCON członkowie naszego zespołu brali udział w przebudowie strefy gastronomicznej Central Bistro. Powstały tam miejsca przy biblioteczce, lady barowe i kącik zabaw dla dzieci."
-    ]
-  ],
+  "projects": {
+    "ca": {
+      "type": "Demontaż schodów ruchomych",
+      "location": "Pardubice",
+      "text": "Demontaż schodów ruchomych w sklepie C&A w centrum handlowym Pyramida w Pardubicach."
+    },
+    "hervis": {
+      "type": "Przekazanie lokalu w stanie Shell & Core",
+      "text": "Dla sieci Hervis przygotowaliśmy pusty lokal handlowy do przekazania. Właśnie tak miał wyglądać zgodnie z zamówieniem."
+    },
+    "lagardere": {
+      "type": "Budowa piekarni",
+      "location": "Liberec",
+      "text": "Budowa piekarni dla Lagardère na dworcu kolejowym w Libercu."
+    },
+    "hamleys": {
+      "type": "Demontaż schodów ruchomych",
+      "location": "Praga",
+      "text": "Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze."
+    },
+    "intersport": {
+      "type": "Połączenie dwóch lokali",
+      "location": "Galerie Teplice",
+      "text": "Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
+    },
+    "centralMost": {
+      "type": "Remont toalet",
+      "location": "Most",
+      "text": "Na drugim piętrze przy strefie gastronomicznej wyremontowaliśmy toalety, umywalnie i kącik do przewijania dzieci. Wymieniliśmy płytki ścienne i podłogowe, kabiny, sufit oraz oświetlenie."
+    },
+    "centralBistro": {
+      "location": "Central Most",
+      "text": "Jeszcze przed powstaniem firmy RASCON członkowie naszego zespołu brali udział w przebudowie strefy gastronomicznej Central Bistro. Powstały tam miejsca przy biblioteczce, lady barowe i kącik zabaw dla dzieci."
+    }
+  },
+  "projectKinds": {
+    "rascon": "Realizacja RASCON",
+    "team": "Doświadczenie zespołu"
+  },
+  "projectFacts": {
+    "area": "Powierzchnia",
+    "duration": "Czas realizacji",
+    "scope": "Zakres prac"
+  },
   "ui": [
     "Przejdź do treści",
     "Strona główna",

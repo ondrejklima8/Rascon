@@ -53,7 +53,7 @@ const sv: Dictionary = {
   "serviceTitle": "Vad vi gör",
   "services": [
     "Butiker",
-    "Kontor och affärslokaler",
+    "Kontor och industrilokaler",
     "Rivning"
   ],
   "scope": "Vi tar oss an både totalentreprenader och enskilda etapper.",
@@ -102,36 +102,50 @@ const sv: Dictionary = {
     "vatId": "Momsnummer",
     "back": "Till toppen"
   },
-  "projects": [
-    [
-      "Demontering av rulltrappa · Pardubice",
-      "Demontering av en rulltrappa hos C&A i köpcentrumet Pyramida i Pardubice."
-    ],
-    [
-      "Förberedelse av butikslokal",
-      "Förberedelse av en butikslokal för Hervis."
-    ],
-    [
-      "Bageri · Liberec",
-      "Inredning av ett bageri för Lagardère på järnvägsstationen i Liberec."
-    ],
-    [
-      "Demontering av rulltrappa · Prag",
-      "Demontering av en rulltrappa hos Hamleys på Na Příkopě i Prag."
-    ],
-    [
-      "Två lokaler blev en butik · Galerie Teplice",
-      "Vi återställde två butikslokaler till Shell & Core och rev mellanväggarna för att skapa en större butik. Vi byggde golv och personalutrymmen och installerade vattenledningar, ventilation och elcentral. Vi monterade ner inredningen i den gamla butiken och flyttade den två våningar ner till den nya."
-    ],
-    [
-      "2023 · Renovering av toaletter · RASCON",
-      "På andra våningen vid restaurangtorget renoverade vi toaletterna, tvättutrymmena och skötplatsen. Vi bytte väggkakel, golvklinker, toalettbås, tak och belysning."
-    ],
-    [
-      "2020 · Central Most · Teamets erfarenhet",
-      "Innan RASCON grundades medverkade flera i vårt team i ombyggnaden av restaurangtorget Central Bistro. Här finns nu sittplatser vid bokhyllorna, bardiskar och en lekhörna."
-    ]
-  ],
+  "projects": {
+    "ca": {
+      "type": "Demontering av rulltrappa",
+      "location": "Pardubice",
+      "text": "Demontering av en rulltrappa hos C&A i köpcentrumet Pyramida i Pardubice."
+    },
+    "hervis": {
+      "type": "Lokal överlämnad i Shell & Core-skick",
+      "text": "Åt Hervis förberedde vi en tom butikslokal för överlämning. Precis så skulle lokalen se ut enligt uppdraget."
+    },
+    "lagardere": {
+      "type": "Bageri",
+      "location": "Liberec",
+      "text": "Inredning av ett bageri för Lagardère på järnvägsstationen i Liberec."
+    },
+    "hamleys": {
+      "type": "Demontering av rulltrappa",
+      "location": "Prag",
+      "text": "Demontering av en rulltrappa hos Hamleys på Na Příkopě i Prag."
+    },
+    "intersport": {
+      "type": "Två lokaler blev en butik",
+      "location": "Galerie Teplice",
+      "text": "Vi återställde två butikslokaler till Shell & Core och rev mellanväggarna för att skapa en större butik. Vi byggde golv och personalutrymmen och installerade vattenledningar, ventilation och elcentral. Vi monterade ner inredningen i den gamla butiken och flyttade den två våningar ner till den nya."
+    },
+    "centralMost": {
+      "type": "Renovering av toaletter",
+      "location": "Most",
+      "text": "På andra våningen vid restaurangtorget renoverade vi toaletterna, tvättutrymmena och skötplatsen. Vi bytte väggkakel, golvklinker, toalettbås, tak och belysning."
+    },
+    "centralBistro": {
+      "location": "Central Most",
+      "text": "Innan RASCON grundades medverkade flera i vårt team i ombyggnaden av restaurangtorget Central Bistro. Här finns nu sittplatser vid bokhyllorna, bardiskar och en lekhörna."
+    }
+  },
+  "projectKinds": {
+    "rascon": "RASCON-uppdrag",
+    "team": "Teamets erfarenhet"
+  },
+  "projectFacts": {
+    "area": "Yta",
+    "duration": "Byggtid",
+    "scope": "Omfattning"
+  },
   "ui": [
     "Till innehållet",
     "Startsida",

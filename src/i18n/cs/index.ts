@@ -56,7 +56,7 @@ const cs = {
   "serviceTitle": "Co děláme",
   "services": [
     "Retail",
-    "Kanceláře a komerční prostory",
+    "Kanceláře a průmyslové prostory",
     "Demolice"
   ],
   "scope": "Přebíráme kompletní realizace na klíč i samostatné etapy.",
@@ -105,36 +105,52 @@ const cs = {
     "vatId": "DIČ",
     "back": "Zpět nahoru"
   },
-  "projects": [
-    [
-      "Demolice eskalátoru · Pardubice",
-      "Demolice eskalátoru v prodejně C&A v obchodním centru Pyramida v Pardubicích."
-    ],
-    [
-      "Příprava prodejny",
-      "Příprava obchodní jednotky pro Hervis."
-    ],
-    [
-      "Výstavba pekárny · Liberec",
-      "Výstavba pekárny pro Lagardère na libereckém nádraží."
-    ],
-    [
-      "Demolice eskalátoru · Praha",
-      "Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze."
-    ],
-    [
-      "Propojení dvou jednotek · Galerie Teplice",
-      "Dvě obchodní jednotky jsme uvedli do stavu Shell & Core. Vybourali jsme příčky a oba prostory spojili v jednu větší prodejnu. Zhotovili jsme podlahy i zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč. Nábytek jsme demontovali v původní prodejně a přestěhovali o dvě patra níž do nové."
-    ],
-    [
-      "2023 · Rekonstrukce toalet · RASCON",
-      "Ve druhém patře u food courtu jsme zrekonstruovali toalety, umývárny i přebalovací koutek. Vyměnili jsme obklady, dlažbu, kabinky, strop a osvětlení."
-    ],
-    [
-      "2020 · Central Most · Zkušenost týmu",
-      "Ještě před založením RASCONu se členové našeho týmu podíleli na přestavbě jídelní zóny Central Bistro. Vzniklo tu posezení u knihovny, barové pulty i dětský koutek."
-    ]
-  ],
+  // Texty realizací na hlavní stránce. Neměnné údaje (rok, plocha, počet fotek) jsou v src/data/projects.ts.
+  // Nepovinná pole (location, duration, scope) se při absenci nezobrazí. Musí být ve všech jazycích stejně.
+  "projects": {
+    "ca": {
+      "type": "Demolice eskalátoru",
+      "location": "Pardubice",
+      "text": "Demolice eskalátoru v prodejně C&A v obchodním centru Pyramida v Pardubicích."
+    },
+    "hervis": {
+      "type": "Předání jednotky ve stavu Shell & Core",
+      "text": "Pro Hervis jsme připravili prázdnou obchodní jednotku k předání. Právě tak měl prostor podle zadání vypadat."
+    },
+    "lagardere": {
+      "type": "Výstavba pekárny",
+      "location": "Liberec",
+      "text": "Výstavba pekárny pro Lagardère na libereckém nádraží."
+    },
+    "hamleys": {
+      "type": "Demolice eskalátoru",
+      "location": "Praha",
+      "text": "Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze."
+    },
+    "intersport": {
+      "type": "Propojení dvou jednotek",
+      "location": "Galerie Teplice",
+      "text": "Dvě obchodní jednotky jsme uvedli do stavu Shell & Core. Vybourali jsme příčky a oba prostory spojili v jednu větší prodejnu. Zhotovili jsme podlahy i zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč. Nábytek jsme demontovali v původní prodejně a přestěhovali o dvě patra níž do nové."
+    },
+    "centralMost": {
+      "type": "Rekonstrukce toalet",
+      "location": "Most",
+      "text": "Ve druhém patře u food courtu jsme zrekonstruovali toalety, umývárny i přebalovací koutek. Vyměnili jsme obklady, dlažbu, kabinky, strop a osvětlení."
+    },
+    "centralBistro": {
+      "location": "Central Most",
+      "text": "Ještě před založením RASCONu se členové našeho týmu podíleli na přestavbě jídelní zóny Central Bistro. Vzniklo tu posezení u knihovny, barové pulty i dětský koutek."
+    }
+  },
+  "projectKinds": {
+    "rascon": "Zakázka RASCONu",
+    "team": "Zkušenost týmu"
+  },
+  "projectFacts": {
+    "area": "Plocha",
+    "duration": "Doba realizace",
+    "scope": "Rozsah dodávky"
+  },
   "ui": [
     "Přejít na obsah",
     "Úvod",

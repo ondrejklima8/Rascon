@@ -3,6 +3,8 @@
 import { translations, privacyCopy, photoAlts, albumText, animationNames, clientTitles } from '../i18n/client';
 import { motionPreference } from './core/motion.js';
 import { $, $$ } from './core/dom.js';
+import { projectById } from '../data/projects';
+import { projectCaption, projectText, projectFacts } from '../i18n/projects';
 import { assembly } from './animations/assembly.js';
 import { officeDrawing } from './animations/office.js';
 // Preserve v6's two-step transition. Swap text only when the old word is invisible.
@@ -150,6 +152,12 @@ function showProject(project, position = 0) {
   $('.detail-copy h2').textContent = titleFor(project);
   const caption = $('figcaption span', project.closest('figure')).textContent;
   $('.detail-copy p').textContent = set ? caption + ' — ' + project.dataset.desc : project.dataset.desc;
+  // Plocha, doba realizace a rozsah dodávky – zobrazí se, jen pokud jsou vyplněné (src/data/projects.ts, i18n).
+  const lang = document.documentElement.lang;
+  const facts = projectFacts(projectById[project.dataset.key], translations[lang], lang);
+  const factLine = $('.detail-facts');
+  factLine.textContent = facts.join(' · ');
+  factLine.hidden = !facts.length;
   const meta = $('.shot-time');
   if (project.dataset.source) {
     const source = document.createElement('a');
@@ -638,8 +646,9 @@ function setLocale(code,save=false){
   projects.forEach((p)=>{
     const i=Number(p.dataset.project);
     p.setAttribute('aria-label',t.ui[10]+' '+titleFor(p));
-    p.dataset.desc=t.projects[i][1];
-    $('figcaption span',p.closest('figure')).textContent=t.projects[i][0].replaceAll(' · ', '\u00a0· ');
+    const info=projectById[p.dataset.key];
+    p.dataset.desc=projectText(info,t);
+    $('figcaption span',p.closest('figure')).textContent=projectCaption(info,t);
     const caption = $('figcaption',p.closest('figure'));
     const note = $('.case-note', caption);
     if(note) note.textContent = p.dataset.desc;

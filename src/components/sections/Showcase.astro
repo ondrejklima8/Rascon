@@ -4,7 +4,8 @@ import { asset } from '../../utils/paths';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
 const A = asset('');
-import { caption } from '../../i18n';
+import { projectById } from '../../data/projects';
+import { projectCaption } from '../../i18n/projects';
 ---
   <section class="showcase" id="fotografie" aria-label={t.ui[8]} aria-roledescription={t.ui[16]} tabindex="0">
     <div class="stage">
@@ -17,7 +18,7 @@ import { caption } from '../../i18n';
     <div class="stage-foot pad">
       <div class="stage-info" aria-live="polite" aria-atomic="true">
         <div class="index small"><span id="slide-index">01</span><span class="progress"></span>05</div>
-        <div class="job"><span id="slide-name">INTERSPORT</span><span class="task">{caption(t.projects[4][0])}</span></div>
+        <div class="job"><span id="slide-name">INTERSPORT</span><span class="task">{projectCaption(projectById.intersport, t)}</span></div>
       </div>
       <div class="slide-buttons"><button type="button" class="circle prev" id="prev" aria-label={t.ui[6]}><svg aria-hidden="true" class="arrow left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></button><button type="button" class="circle next" id="next" aria-label={t.ui[7]}><svg aria-hidden="true" class="arrow " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></button></div>
     </div>

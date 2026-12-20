@@ -53,7 +53,7 @@ const en: Dictionary = {
   "serviceTitle": "What we do",
   "services": [
     "Retail",
-    "Offices and commercial spaces",
+    "Offices and industrial premises",
     "Demolition"
   ],
   "scope": "We take on turnkey projects and individual phases of construction.",
@@ -102,36 +102,50 @@ const en: Dictionary = {
     "vatId": "VAT ID",
     "back": "Back to top"
   },
-  "projects": [
-    [
-      "Escalator removal · Pardubice",
-      "Dismantling an escalator at C&A in the Pyramida shopping centre in Pardubice."
-    ],
-    [
-      "Shop preparation",
-      "Preparing a retail unit for Hervis."
-    ],
-    [
-      "Bakery fit-out · Liberec",
-      "Building a bakery for Lagardère at Liberec railway station."
-    ],
-    [
-      "Escalator removal · Prague",
-      "Dismantling an escalator at Hamleys on Na Příkopě in Prague."
-    ],
-    [
-      "Joining two retail units · Galerie Teplice",
-      "We stripped two retail units back to shell and core and removed the partitions to create one larger store. We built the floors and staff facilities and installed the water lines, ventilation and electrical distribution board. We dismantled the furniture in the old store and moved it down two floors to the new one."
-    ],
-    [
-      "2023 · Restroom refurbishment · RASCON",
-      "We refurbished the toilets, washrooms and baby changing area next to the food court on the second floor. We replaced the wall and floor tiles, cubicles, ceiling and lighting."
-    ],
-    [
-      "2020 · Central Most · Team experience",
-      "Before RASCON was founded, members of our team worked on the Central Bistro food court refurbishment. The new space includes seating by the bookshelves, bar counters and a children’s play area."
-    ]
-  ],
+  "projects": {
+    "ca": {
+      "type": "Escalator removal",
+      "location": "Pardubice",
+      "text": "Dismantling an escalator at C&A in the Pyramida shopping centre in Pardubice."
+    },
+    "hervis": {
+      "type": "Unit handed over in Shell & Core condition",
+      "text": "For Hervis, we prepared an empty retail unit for handover. This is exactly how the space was meant to look according to the brief."
+    },
+    "lagardere": {
+      "type": "Bakery fit-out",
+      "location": "Liberec",
+      "text": "Building a bakery for Lagardère at Liberec railway station."
+    },
+    "hamleys": {
+      "type": "Escalator removal",
+      "location": "Prague",
+      "text": "Dismantling an escalator at Hamleys on Na Příkopě in Prague."
+    },
+    "intersport": {
+      "type": "Joining two retail units",
+      "location": "Galerie Teplice",
+      "text": "We stripped two retail units back to shell and core and removed the partitions to create one larger store. We built the floors and staff facilities and installed the water lines, ventilation and electrical distribution board. We dismantled the furniture in the old store and moved it down two floors to the new one."
+    },
+    "centralMost": {
+      "type": "Restroom refurbishment",
+      "location": "Most",
+      "text": "We refurbished the toilets, washrooms and baby changing area next to the food court on the second floor. We replaced the wall and floor tiles, cubicles, ceiling and lighting."
+    },
+    "centralBistro": {
+      "location": "Central Most",
+      "text": "Before RASCON was founded, members of our team worked on the Central Bistro food court refurbishment. The new space includes seating by the bookshelves, bar counters and a children’s play area."
+    }
+  },
+  "projectKinds": {
+    "rascon": "RASCON project",
+    "team": "Team experience"
+  },
+  "projectFacts": {
+    "area": "Area",
+    "duration": "Duration",
+    "scope": "Scope of work"
+  },
   "ui": [
     "Skip to content",
     "Home",

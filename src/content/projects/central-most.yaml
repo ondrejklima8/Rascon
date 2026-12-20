@@ -7,7 +7,7 @@ kind: rascon
 client: "Central Most"
 location: "Most"
 year: 2023
-services: [kancelare-a-komercni-prostory]
+services: [kancelare-a-prumyslove-prostory]
 credit:
   name: "Central Most"
   url: "https://centralmost.cz/rekonstrukce-central/"

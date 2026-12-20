@@ -41,7 +41,7 @@ src/
 │   ├── ServiceLayout.astro   šablona podstránky služby
 │   └── ProjectLayout.astro   šablona případové studie
 ├── content/           ★ kreativní: obsah podstránek (YAML)
-│   ├── services/      retail.yaml, kancelare-a-komercni-prostory.yaml, demolice.yaml
+│   ├── services/      retail.yaml, kancelare-a-prumyslove-prostory.yaml, demolice.yaml
 │   └── projects/      intersport-teplice.yaml, central-most.yaml, …
 ├── content.config.ts  schéma (kontrola) obsahu služeb a realizací
 ├── i18n/

@@ -1,4 +1,4 @@
-// Animace služby Kanceláře a komerční prostory (kreslí se na <canvas>).
+// Animace služby Kanceláře a průmyslové prostory (kreslí se na <canvas>).
 // Přehrávání, opakování a viditelnost řídí scripts/main.js (playDrawing).
 import { officeLabels } from '../../i18n/client';
 

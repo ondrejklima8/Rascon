@@ -53,7 +53,7 @@ const hu: Dictionary = {
   "serviceTitle": "Amit csinálunk",
   "services": [
     "Üzletépítés",
-    "Irodák és üzlethelyiségek",
+    "Irodák és ipari terek",
     "Bontás"
   ],
   "scope": "Kulcsrakész kivitelezést és önálló építési szakaszokat is vállalunk.",
@@ -102,36 +102,50 @@ const hu: Dictionary = {
     "vatId": "Adószám",
     "back": "Vissza az elejére"
   },
-  "projects": [
-    [
-      "Mozgólépcső bontása · Pardubice",
-      "Mozgólépcső bontása a pardubicei Pyramida bevásárlóközpont C&A üzletében."
-    ],
-    [
-      "Üzlethelyiség előkészítése",
-      "Üzlethelyiség előkészítése a Hervis számára."
-    ],
-    [
-      "Pékség kialakítása · Liberec",
-      "Pékség kialakítása a Lagardère számára a libereci vasútállomáson."
-    ],
-    [
-      "Mozgólépcső bontása · Prága",
-      "Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban."
-    ],
-    [
-      "Két üzlethelyiség összenyitása · Galerie Teplice",
-      "Két üzlethelyiséget bontottunk vissza Shell & Core állapotig, majd a válaszfalak elbontásával egy nagyobb üzletet alakítottunk ki. Elkészítettük a padlókat és a kiszolgálóhelyiségeket, kiépítettük a vízvezetékeket és a szellőzést, valamint beszereltük az elektromos elosztószekrényt. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
-    ],
-    [
-      "2023 · Mosdók felújítása · RASCON",
-      "A második emeleten, az ételudvar mellett felújítottuk az illemhelyeket, a kézmosókat és a pelenkázót. Kicseréltük a fal- és padlóburkolatokat, a fülkéket, a mennyezetet és a világítást."
-    ],
-    [
-      "2020 · Central Most · A csapat tapasztalata",
-      "Csapatunk tagjai már a RASCON megalapítása előtt részt vettek a Central Bistro ételudvar átalakításában. A könyvespolcok mellett ülőhelyek, az ételudvarban bárpultok és játszósarok készültek."
-    ]
-  ],
+  "projects": {
+    "ca": {
+      "type": "Mozgólépcső bontása",
+      "location": "Pardubice",
+      "text": "Mozgólépcső bontása a pardubicei Pyramida bevásárlóközpont C&A üzletében."
+    },
+    "hervis": {
+      "type": "Üzlethelyiség átadása Shell & Core állapotban",
+      "text": "A Hervis számára üres üzlethelyiséget készítettünk elő átadásra. A megrendelés szerint pontosan így kellett kinéznie."
+    },
+    "lagardere": {
+      "type": "Pékség kialakítása",
+      "location": "Liberec",
+      "text": "Pékség kialakítása a Lagardère számára a libereci vasútállomáson."
+    },
+    "hamleys": {
+      "type": "Mozgólépcső bontása",
+      "location": "Prága",
+      "text": "Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban."
+    },
+    "intersport": {
+      "type": "Két üzlethelyiség összenyitása",
+      "location": "Galerie Teplice",
+      "text": "Két üzlethelyiséget bontottunk vissza Shell & Core állapotig, majd a válaszfalak elbontásával egy nagyobb üzletet alakítottunk ki. Elkészítettük a padlókat és a kiszolgálóhelyiségeket, kiépítettük a vízvezetékeket és a szellőzést, valamint beszereltük az elektromos elosztószekrényt. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
+    },
+    "centralMost": {
+      "type": "Mosdók felújítása",
+      "location": "Most",
+      "text": "A második emeleten, az ételudvar mellett felújítottuk az illemhelyeket, a kézmosókat és a pelenkázót. Kicseréltük a fal- és padlóburkolatokat, a fülkéket, a mennyezetet és a világítást."
+    },
+    "centralBistro": {
+      "location": "Central Most",
+      "text": "Csapatunk tagjai már a RASCON megalapítása előtt részt vettek a Central Bistro ételudvar átalakításában. A könyvespolcok mellett ülőhelyek, az ételudvarban bárpultok és játszósarok készültek."
+    }
+  },
+  "projectKinds": {
+    "rascon": "RASCON-megbízás",
+    "team": "A csapat tapasztalata"
+  },
+  "projectFacts": {
+    "area": "Terület",
+    "duration": "Kivitelezés időtartama",
+    "scope": "Elvégzett munkák"
+  },
   "ui": [
     "Ugrás a tartalomra",
     "Kezdőlap",

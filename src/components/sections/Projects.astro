@@ -4,7 +4,12 @@ import { asset } from '../../utils/paths';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
 const A = asset('');
-import { caption } from '../../i18n';
+import { homeProjects } from '../../data/projects';
+import { projectCaption, projectText } from '../../i18n/projects';
+const byIndex = (i: number) => homeProjects.find((p) => p.index === i)!;
+const cap = (i: number) => projectCaption(byIndex(i), t);
+const desc = (i: number) => projectText(byIndex(i), t);
+const counter = (i: number) => byIndex(i).photos > 1;
 ---
   <section class="section pad" id="realizace">
     <div class="small label"><span>03</span>{' ' + t.nav[2]}</div>
@@ -17,46 +22,46 @@ import { caption } from '../../i18n';
     </div>
     <div class="gallery">
       <figure class="reveal case lead" id="intersport-teplice">
-        <a class="project" href={`${A}assets/intersport-teplice.webp`} data-project="4" data-desc={t.projects[4][1]} data-source="https://www.galerieteplice.cz/obchod?id=intersport" data-credit="Galerie Teplice" aria-haspopup="dialog" aria-label={`${t.ui[10]} INTERSPORT`}>
+        <a class="project" href={`${A}assets/intersport-teplice.webp`} data-project="4" data-key="intersport" data-desc={desc(4)} data-source="https://www.galerieteplice.cz/obchod?id=intersport" data-credit="Galerie Teplice" aria-haspopup="dialog" aria-label={`${t.ui[10]} INTERSPORT`}>
           <div class="frame"><img src={`${A}assets/intersport-teplice.webp`} width="1200" height="800" alt={t.photoAlts[4]} loading="lazy" decoding="async"></div>
         </a>
-        <figcaption><div><h3>INTERSPORT</h3><span>{caption(t.projects[4][0])}</span><p class="case-note">{t.projects[4][1]}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>INTERSPORT</h3><span>{cap(4)}</span><p class="case-note">{desc(4)}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
       </figure>
       <figure class="reveal">
-        <a class="project" href={`${A}assets/pekarna-2048.webp`} data-project="2" data-desc={t.projects[2][1]} data-time="16:10" aria-haspopup="dialog" aria-label={`${t.ui[10]} Lagardère`}>
+        <a class="project" href={`${A}assets/pekarna-2048.webp`} data-project="2" data-key="lagardere" data-desc={desc(2)} data-time="16:10" aria-haspopup="dialog" aria-label={`${t.ui[10]} Lagardère`}>
           <div class="frame"><img src={`${A}assets/pekarna-1024.webp`} srcset={`${A}assets/pekarna-640.webp 640w, ${A}assets/pekarna-1024.webp 1024w, ${A}assets/pekarna-2048.webp 2048w`} sizes="(max-width: 900px) 45vw, 30vw" width="2048" height="1536" alt={t.photoAlts[2]} loading="lazy" decoding="async"></div>
         </a>
-        <figcaption><div><h3>Lagardère</h3><span>{caption(t.projects[2][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>Lagardère</h3><span>{cap(2)}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
       </figure>
       <figure class="reveal">
-        <a class="project" href={`${A}assets/hamleys-1536.webp`} data-project="3" data-desc={t.projects[3][1]} data-time="22:30" aria-haspopup="dialog" aria-label={`${t.ui[10]} Hamleys`}>
+        <a class="project" href={`${A}assets/hamleys-1536.webp`} data-project="3" data-key="hamleys" data-desc={desc(3)} data-time="22:30" aria-haspopup="dialog" aria-label={`${t.ui[10]} Hamleys`}>
           <div class="frame"><img src={`${A}assets/hamleys-1024.webp`} srcset={`${A}assets/hamleys-640.webp 640w, ${A}assets/hamleys-1024.webp 1024w, ${A}assets/hamleys-1536.webp 1536w`} sizes="(max-width: 900px) 45vw, 30vw" width="1536" height="2048" alt={t.photoAlts[3]} loading="lazy" decoding="async"></div>
         </a>
-        <figcaption><div><h3>Hamleys</h3><span>{caption(t.projects[3][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>Hamleys</h3><span>{cap(3)}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
       </figure>
       <figure class="reveal">
-        <a class="project" href={`${A}assets/hervis-1536.webp`} data-project="1" data-desc={t.projects[1][1]} data-time="17:22" aria-haspopup="dialog" aria-label={`${t.ui[10]} Hervis`}>
+        <a class="project" href={`${A}assets/hervis-1536.webp`} data-project="1" data-key="hervis" data-desc={desc(1)} data-time="17:22" aria-haspopup="dialog" aria-label={`${t.ui[10]} Hervis`}>
           <div class="frame"><img src={`${A}assets/hervis-1024.webp`} srcset={`${A}assets/hervis-640.webp 640w, ${A}assets/hervis-1024.webp 1024w, ${A}assets/hervis-1536.webp 1536w`} sizes="(max-width: 900px) 45vw, 30vw" width="1536" height="2048" alt={t.photoAlts[1]} loading="lazy" decoding="async"></div>
         </a>
-        <figcaption><div><h3>Hervis</h3><span>{caption(t.projects[1][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>Hervis</h3><span>{cap(1)}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
       </figure>
       <figure class="reveal">
-        <a class="project" href={`${A}assets/ca-1536.webp`} data-project="0" data-desc={t.projects[0][1]} data-time="10:25" aria-haspopup="dialog" aria-label={`${t.ui[10]} C&A`}>
+        <a class="project" href={`${A}assets/ca-1536.webp`} data-project="0" data-key="ca" data-desc={desc(0)} data-time="10:25" aria-haspopup="dialog" aria-label={`${t.ui[10]} C&A`}>
           <div class="frame"><img src={`${A}assets/ca-1024.webp`} srcset={`${A}assets/ca-640.webp 640w, ${A}assets/ca-1024.webp 1024w, ${A}assets/ca-1536.webp 1536w`} sizes="(max-width: 900px) 45vw, 30vw" width="1536" height="2048" alt={t.photoAlts[0]} loading="lazy" decoding="async"></div>
         </a>
-        <figcaption><div><h3>C&amp;A</h3><span>{caption(t.projects[0][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>C&amp;A</h3><span>{cap(0)}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
       </figure>
       <figure class="reveal case wc" id="central-most">
-        <a class="project" href={`${A}assets/central-most/wc-1.webp`} data-project="5" data-desc={t.projects[5][1]} data-album="wc" data-source="https://centralmost.cz/rekonstrukce-central/" data-credit="Central Most" aria-haspopup="dialog" aria-label={`${t.ui[10]} Central Most`}>
-          <div class="frame"><div><img src={`${A}assets/central-most/wc-1-200.webp`} srcset={`${A}assets/central-most/wc-1-200.webp 200w, ${A}assets/central-most/wc-1-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[0]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-2-200.webp`} srcset={`${A}assets/central-most/wc-2-200.webp 200w, ${A}assets/central-most/wc-2-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[1]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-3-200.webp`} srcset={`${A}assets/central-most/wc-3-200.webp 200w, ${A}assets/central-most/wc-3-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[2]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-4-200.webp`} srcset={`${A}assets/central-most/wc-4-200.webp 200w, ${A}assets/central-most/wc-4-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[3]} loading="lazy" decoding="async"></div><span class="album-size" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3H21V18H6ZM2 7V22H17"/></svg>4</span></div>
+        <a class="project" href={`${A}assets/central-most/wc-1.webp`} data-project="5" data-key="centralMost" data-desc={desc(5)} data-album="wc" data-source="https://centralmost.cz/rekonstrukce-central/" data-credit="Central Most" aria-haspopup="dialog" aria-label={`${t.ui[10]} Central Most`}>
+          <div class="frame"><div><img src={`${A}assets/central-most/wc-1-200.webp`} srcset={`${A}assets/central-most/wc-1-200.webp 200w, ${A}assets/central-most/wc-1-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[0]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-2-200.webp`} srcset={`${A}assets/central-most/wc-2-200.webp 200w, ${A}assets/central-most/wc-2-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[1]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-3-200.webp`} srcset={`${A}assets/central-most/wc-3-200.webp 200w, ${A}assets/central-most/wc-3-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[2]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-4-200.webp`} srcset={`${A}assets/central-most/wc-4-200.webp 200w, ${A}assets/central-most/wc-4-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[3]} loading="lazy" decoding="async"></div>{counter(5) && <span class="album-size" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3H21V18H6ZM2 7V22H17"/></svg>{byIndex(5).photos}</span>}</div>
         </a>
-        <figcaption><div><h3>Central Most</h3><span>{caption(t.projects[5][0])}</span><p class="case-note">{t.projects[5][1]}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>Central Most</h3><span>{cap(5)}</span><p class="case-note">{desc(5)}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
       </figure>
       <figure class="reveal case bistro" id="central-bistro">
-        <a class="project" href={`${A}assets/central-most/bistro-1.webp`} data-project="6" data-desc={t.projects[6][1]} data-album="bistro" data-source="https://centralmost.cz/rekonstrukce-central/" data-credit="Central Most" aria-haspopup="dialog" aria-label={`${t.ui[10]} Central Bistro`}>
-          <div class="frame"><img src={`${A}assets/central-most/bistro-1-1024.webp`} srcset={`${A}assets/central-most/bistro-1-640.webp 640w, ${A}assets/central-most/bistro-1-1024.webp 1024w, ${A}assets/central-most/bistro-1.webp 1920w`} sizes="(max-width: 900px) 45vw, 30vw" width="1920" height="1080" alt={t.albums.bistro[0]} loading="lazy" decoding="async"><span class="album-size" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3H21V18H6ZM2 7V22H17"/></svg>10</span></div>
+        <a class="project" href={`${A}assets/central-most/bistro-1.webp`} data-project="6" data-key="centralBistro" data-desc={desc(6)} data-album="bistro" data-source="https://centralmost.cz/rekonstrukce-central/" data-credit="Central Most" aria-haspopup="dialog" aria-label={`${t.ui[10]} Central Bistro`}>
+          <div class="frame"><img src={`${A}assets/central-most/bistro-1-1024.webp`} srcset={`${A}assets/central-most/bistro-1-640.webp 640w, ${A}assets/central-most/bistro-1-1024.webp 1024w, ${A}assets/central-most/bistro-1.webp 1920w`} sizes="(max-width: 900px) 45vw, 30vw" width="1920" height="1080" alt={t.albums.bistro[0]} loading="lazy" decoding="async">{counter(6) && <span class="album-size" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3H21V18H6ZM2 7V22H17"/></svg>{byIndex(6).photos}</span>}</div>
         </a>
-        <figcaption><div><h3>Central Bistro</h3><span>{caption(t.projects[6][0])}</span><p class="case-note">{t.projects[6][1]}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>Central Bistro</h3><span>{cap(6)}</span><p class="case-note">{desc(6)}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
       </figure>
     </div>
     <div class="reference-request reveal">
