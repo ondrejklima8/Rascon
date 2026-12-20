@@ -1,0 +1,55 @@
+# Realizace: INTERSPORT
+# Koncept – případová studie se zatím nepublikuje (status: draft).
+# Údaje převzaté z hlavní stránky. Nevyplněné údaje se na stránce nezobrazí.
+status: draft
+order: 1
+kind: rascon
+client: "INTERSPORT"
+location: "Teplice"
+services: [retail, demolice]
+credit:
+  name: "Galerie Teplice"
+  url: "https://www.galerieteplice.cz/obchod?id=intersport"
+photos:
+  after:
+    - src: assets/intersport-teplice.webp
+      width: 1200
+      height: 800
+      alt:
+        cs: "Vstup do nové prodejny INTERSPORT v Galerii Teplice"
+        en: "Entrance to the new INTERSPORT store at Galerie Teplice"
+        de: "Eingang der neuen INTERSPORT-Filiale in der Galerie Teplice"
+        hu: "Az új INTERSPORT üzlet bejárata a Galerie Teplice bevásárlóközpontban"
+        pl: "Wejście do nowego sklepu INTERSPORT w centrum Galerie Teplice"
+        sv: "Entrén till den nya INTERSPORT-butiken i Galerie Teplice"
+translations:
+  cs:
+    title: "INTERSPORT"
+    projectType: "Propojení dvou jednotek"
+    summary: "Dvě obchodní jednotky jsme uvedli do stavu Shell & Core. Vybourali jsme příčky a oba prostory spojili v jednu větší prodejnu. Zhotovili jsme podlahy i zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč. Nábytek jsme demontovali v původní prodejně a přestěhovali o dvě patra níž do nové."
+    scope:
+      - "Dvě původní obchodní jednotky uvedené do stavu Shell & Core"
+      - "Vybourání dělicích příček a spojení do jedné větší prodejny"
+      - "Nové podlahy a zázemí"
+      - "Rozvody vody, vzduchotechnika a elektrický rozvaděč"
+      - "Demontáž nábytku v původní prodejně a přestěhování vybavení o dvě patra níže"
+  en:
+    title: "INTERSPORT"
+    projectType: "Joining two retail units"
+    summary: "We stripped two retail units back to shell and core and removed the partitions to create one larger store. We built the floors and staff facilities and installed the water lines, ventilation and electrical distribution board. We dismantled the furniture in the old store and moved it down two floors to the new one."
+  de:
+    title: "INTERSPORT"
+    projectType: "Zusammenlegung zweier Ladenflächen"
+    summary: "Wir haben zwei Ladenflächen in den Rohbauzustand (Shell & Core) zurückversetzt und durch den Abbruch der Trennwände zu einer größeren Filiale verbunden. Wir bauten die Böden und Nebenräume aus und installierten Wasserleitungen, Lüftung und Stromverteiler. Die Möbel der alten Filiale demontierten wir und brachten sie zwei Etagen tiefer in die neue."
+  hu:
+    title: "INTERSPORT"
+    projectType: "Két üzlethelyiség összenyitása"
+    summary: "Két üzlethelyiséget bontottunk vissza Shell & Core állapotig, majd a válaszfalak elbontásával egy nagyobb üzletet alakítottunk ki. Elkészítettük a padlókat és a kiszolgálóhelyiségeket, kiépítettük a vízvezetékeket és a szellőzést, valamint beszereltük az elektromos elosztószekrényt. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
+  pl:
+    title: "INTERSPORT"
+    projectType: "Połączenie dwóch lokali"
+    summary: "Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
+  sv:
+    title: "INTERSPORT"
+    projectType: "Två lokaler blev en butik"
+    summary: "Vi återställde två butikslokaler till Shell & Core och rev mellanväggarna för att skapa en större butik. Vi byggde golv och personalutrymmen och installerade vattenledningar, ventilation och elcentral. Vi monterade ner inredningen i den gamla butiken och flyttade den två våningar ner till den nya."

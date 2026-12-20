@@ -1,0 +1,120 @@
+/* Písmo Geist, barvy (proměnné), typografie, hlavička, úvod (hero), karusel fotek. */
+
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../assets/fonts/geist-ext.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* geist-latin-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../assets/fonts/geist.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{--ink:#0d1419;--paper:#fbf8f2;--blue:#6b9ab8;--edge:clamp(20px,4.15vw,120px);--line:#0d14192b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Geist Variable',Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit}
+a{text-decoration:none}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{background:none;border:0}
+svg{display:block}
+::selection{background:#234f6c;color:white}
+.trades ::selection,.trades::selection{background:var(--ink);color:var(--paper)}
+.contact ::selection,.contact::selection,.footer ::selection,dialog ::selection{background:#c9e6f7;color:var(--ink)}
+a[href^="tel:"],a[href^="mailto:"]{-webkit-user-drag:none;-webkit-user-select:text;user-select:text}
+.pad{padding-inline:var(--edge)}
+:root {
+  --head:clamp(84px,6.6vw,112px);
+  --ease:cubic-bezier(.22,.74,.18,1);
+  --small:clamp(11px,.88vw,16px);
+  --caption:clamp(15px,1.08vw,20px);
+}
+button {border-radius:0;padding:0}
+.skip {position:fixed;left:1rem;top:1rem;z-index:110;transform:translateY(-200%);color:var(--paper);background:var(--ink);padding:16px}
+.skip:focus {transform:none}
+.small {font-size:var(--small);line-height:1.42;letter-spacing:.045em;font-weight:590;text-transform:uppercase}
+.arrow {width:1.4em;height:1.4em;flex:none;transform:rotate(var(--turn,0deg));transition:translate .4s var(--ease)}
+.ne {--turn:-45deg}
+.down {--turn:90deg}
+.up {--turn:-90deg}
+.left {--turn:180deg}
+.circle {display:grid;place-items:center;flex:none;border-radius:50%;border:1px solid currentColor;width:3em;height:3em;transition:background .3s,color .3s,border-color .3s}
+.link {display:inline-flex;align-items:center;gap:1.25em;font-size:var(--caption);font-weight:550;letter-spacing:-.025em}
+.link:hover .circle {background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.link:hover .arrow {translate:0 2px}
+
+/* The two parts of the original logo share one local, lossless file. */
+.logo,.intro-name {display:flex;align-items:center;gap:.32em;font-size:clamp(33px,2.55vw,45px)}
+.symbol,.name {display:block;position:relative;overflow:hidden}
+.symbol {width:2em;height:1.014em}
+.name {width:3.64em;height:.952em}
+.logo img,.intro-name img {position:absolute;height:auto;max-width:none;object-fit:initial}
+.symbol img {width:130%;left:-15%;top:-21%}
+.name img {width:132%;left:-16%;top:-261%}
+.intro-screen {display:none;pointer-events:none}
+header {display:flex;align-items:center;justify-content:space-between;height:var(--head);position:sticky;top:0;z-index:20;background:var(--paper);transition:transform .44s var(--ease)}
+header::after {content:"";position:absolute;height:1px;left:var(--edge);right:var(--edge);bottom:0;background:var(--line)}
+.nav {position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(32px,3.8vw,72px);align-items:center}
+.nav a,.contact-link,.mobile-toggle {font-size:var(--caption);font-weight:535;letter-spacing:-.02em}
+.nav a {padding:10px 0;position:relative}
+.nav .nav-contact {display:none}
+.nav a::after {content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a[aria-current]::after {transform:scaleX(1)}
+.contact-link {display:flex;gap:1.75em;align-items:center;color:var(--paper);background:var(--ink);padding:.87em 1.28em;line-height:1.3;transition:background .25s,color .25s}
+.contact-link .arrow {width:1.23em;height:1.23em}
+.contact-link:hover {background:var(--blue);color:var(--ink)}
+.contact-link:hover .arrow {translate:2px -2px}
+.mobile-toggle {display:none}
+
+/* The heading keeps the same two baselines for all four values. */
+.hero {padding-top:clamp(32px,3.35vw,76px);padding-bottom:clamp(34px,3vw,74px)}
+.hero-intro {color:#456780;font-size:clamp(16px,1.42vw,30px);line-height:1.32;letter-spacing:-.018em;font-weight:485;text-wrap:balance}
+.hero-main {display:flex;align-items:center;justify-content:space-between;margin-top:1.15vw}
+.hero h1 {font-size:12vw;line-height:.98;font-weight:620;letter-spacing:-.033em;white-space:nowrap;margin-left:-.043em;word-spacing:.008em}
+.hero h1 b {font-weight:inherit;display:block}
+.hero h1>span {display:block}
+.word-line {height:.98em;color:#6795b2;position:relative}
+.hero h1 .word-in {display:flex;align-items:center;height:100%}
+#rotating-word {display:inline-block;opacity:1;transition:opacity .28s ease,transform .28s cubic-bezier(.3,.7,.3,1)}
+#rotating-word.leaving {opacity:0;transform:translateY(-.1em)}
+#rotating-word.arriving {opacity:0;transform:translateY(.12em);transition:none}
+.model {flex:none;width:26.3vw;margin:.65vw 0 0 0}
+.model svg {width:100%;height:auto;overflow:visible}
+.hero-foot {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2.55vw 0 0}
+.hero-claim {font-size:clamp(22px,1.9vw,54px);line-height:1.32;font-weight:510;letter-spacing:-.032em}
+
+/* Full-width photographs, individually framed. */
+.showcase {background:var(--ink);color:var(--paper);position:relative;isolation:isolate}
+.showcase:focus-visible {outline:3px solid var(--blue);outline-offset:-3px}
+.stage {cursor:zoom-in;height:clamp(430px,46vw,1040px);overflow:hidden;position:relative;isolation:isolate;touch-action:pan-y pinch-zoom}
+.slide {position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.slide.active {opacity:1;z-index:1}
+.slide img {object-position:50% var(--crop);filter:saturate(.72);transition:transform 1.2s var(--ease);transform:scale(1.035)}
+.slide.active img {transform:none}
+.stage::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(9,17,22,.58)),rgba(9,17,22,.07);z-index:2;pointer-events:none}
+.stage-foot {position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:2.8vw;pointer-events:none}
+.stage-foot button {pointer-events:auto}
+.slide-buttons,.stage-info,.index {display:flex;align-items:center}
+.slide-buttons {gap:12px;font-size:clamp(17px,1.34vw,23px)}
+.slide-buttons .circle,.close {border-color:#fbf8f2ab}
+.slide-buttons .circle:hover,.close:hover,.expand:hover {background:var(--paper);color:var(--ink)}
+.stage-info {gap:2.5vw}
+#slide-name {font-size:clamp(27px,3.1vw,65px);font-weight:510;letter-spacing:-.04em;line-height:1.15}
+.index {gap:13px;font-variant-numeric:tabular-nums;font-size:clamp(13px,1vw,18px)}
+.progress {position:relative;width:clamp(58px,6.5vw,142px);height:2px;background:#fbf8f269}
+.progress::before {content:"";display:block;width:var(--p,20%);height:100%;background:var(--paper);transition:width .5s var(--ease)}
+.expand {position:absolute;right:var(--edge);top:2.8vw;width:48px;height:48px;border:1px solid #fbf8f29c;background:#0d141933;display:grid;place-items:center;transition:background .3s,color .3s}
+.expand svg {width:51%}
+

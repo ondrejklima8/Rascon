@@ -1,0 +1,14 @@
+/* Pořadí importů je důležité: soubory vznikly rozdělením původního style.css bez úprav pravidel.
+   Pravidla jedné komponenty mohou být ve více souborech (např. mobilní úpravy na konci). */
+@import './01-base.css';
+@import './02-sections.css';
+@import './03-projects.css';
+@import './04-motion.css';
+@import './05-language.css';
+@import './06-services.css';
+@import './07-logo.css';
+@import './08-clients.css';
+@import './09-sheets.css';
+@import './10-contact.css';
+@import './11-header-mobile.css';
+@import './12-about.css';

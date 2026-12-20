@@ -1,0 +1,80 @@
+# Realizace: Central Most
+# Koncept – případová studie se zatím nepublikuje (status: draft).
+# Údaje převzaté z hlavní stránky. Nevyplněné údaje se na stránce nezobrazí.
+status: draft
+order: 2
+kind: rascon
+client: "Central Most"
+location: "Most"
+year: 2023
+services: [kancelare-a-komercni-prostory]
+credit:
+  name: "Central Most"
+  url: "https://centralmost.cz/rekonstrukce-central/"
+photos:
+  after:
+    - src: assets/central-most/wc-1.webp
+      width: 920
+      height: 2040
+      alt:
+        cs: "Pánské toalety"
+        en: "Men’s toilets"
+        de: "Herren-WC"
+        hu: "Férfimosdó"
+        pl: "Toaleta męska"
+        sv: "Herrtoalett"
+    - src: assets/central-most/wc-2.webp
+      width: 920
+      height: 2040
+      alt:
+        cs: "Bezbariérové WC s přebalovacím koutkem"
+        en: "Accessible toilet with baby changing facilities"
+        de: "Barrierefreies WC mit Wickeltisch"
+        hu: "Akadálymentes mosdó pelenkázóval"
+        pl: "Toaleta dostępna z przewijakiem"
+        sv: "Tillgänglig toalett med skötbord"
+    - src: assets/central-most/wc-3.webp
+      width: 920
+      height: 2040
+      alt:
+        cs: "Úklidová místnost"
+        en: "Cleaning cupboard"
+        de: "Putzraum"
+        hu: "Takarítószertár"
+        pl: "Pomieszczenie gospodarcze"
+        sv: "Städrum"
+    - src: assets/central-most/wc-4.webp
+      width: 920
+      height: 2040
+      alt:
+        cs: "Dámské toalety"
+        en: "Women’s toilets"
+        de: "Damen-WC"
+        hu: "Női mosdó"
+        pl: "Toaleta damska"
+        sv: "Damtoalett"
+translations:
+  cs:
+    title: "Central Most"
+    projectType: "Rekonstrukce toalet"
+    summary: "Ve druhém patře u food courtu jsme zrekonstruovali toalety, umývárny i přebalovací koutek. Vyměnili jsme obklady, dlažbu, kabinky, strop a osvětlení."
+  en:
+    title: "Central Most"
+    projectType: "Restroom refurbishment"
+    summary: "We refurbished the toilets, washrooms and baby changing area next to the food court on the second floor. We replaced the wall and floor tiles, cubicles, ceiling and lighting."
+  de:
+    title: "Central Most"
+    projectType: "Sanierung der WC-Anlagen"
+    summary: "Im zweiten Obergeschoss am Foodcourt sanierten wir die Toiletten, Waschbereiche und den Wickelbereich. Wir erneuerten Wand- und Bodenfliesen, Kabinen, Decke und Beleuchtung."
+  hu:
+    title: "Central Most"
+    projectType: "Mosdók felújítása"
+    summary: "A második emeleten, az ételudvar mellett felújítottuk az illemhelyeket, a kézmosókat és a pelenkázót. Kicseréltük a fal- és padlóburkolatokat, a fülkéket, a mennyezetet és a világítást."
+  pl:
+    title: "Central Most"
+    projectType: "Remont toalet"
+    summary: "Na drugim piętrze przy strefie gastronomicznej wyremontowaliśmy toalety, umywalnie i kącik do przewijania dzieci. Wymieniliśmy płytki ścienne i podłogowe, kabiny, sufit oraz oświetlenie."
+  sv:
+    title: "Central Most"
+    projectType: "Renovering av toaletter"
+    summary: "På andra våningen vid restaurangtorget renoverade vi toaletterna, tvättutrymmena och skötplatsen. Vi bytte väggkakel, golvklinker, toalettbås, tak och belysning."

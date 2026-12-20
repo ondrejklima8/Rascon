@@ -1,0 +1,68 @@
+/* Animace úvodu a odhalování obsahu, ručně kreslené podtržení (.pencil). */
+/* Motion is decorative. All content is visible without animation or script. */
+@media (prefers-reduced-motion:no-preference) {
+  .intro .intro-screen {display:grid;place-items:center;position:fixed;inset:0;background:var(--ink);z-index:90;animation:open-site .68s .94s cubic-bezier(.76,0,.2,1) both}
+  .intro .intro-name {flex-direction:column;gap:.22em;font-size:min(12vw,11vh,135px);color:var(--blue);animation:brand-lift .59s .96s cubic-bezier(.65,0,.35,1) both}
+  .intro-name svg {width:3.64em;height:1.82em;overflow:visible}
+  .intro-name>svg:first-child path {transform-box:fill-box;transform-origin:center;animation:stripes .65s calc(var(--i) * .017s) var(--ease) both}
+  .intro-name>svg:first-child path:nth-child(n+14) {animation-name:bars}
+  .intro-name .name {filter:brightness(0) invert(98%) sepia(6%);animation:brand-type .64s .2s var(--ease) both}
+  .intro .hero h1 b,.intro .hero-foot,.intro .hero-intro {animation:headline-in .76s 1.15s var(--ease) both}
+  .intro .hero h1 .word-in {animation-delay:1.24s}
+  .intro .hero-foot {animation-delay:1.29s}
+  .nav.open {animation:headline-in .32s var(--ease)}
+  .reveal {transition:opacity .66s var(--ease),transform .8s var(--ease)}
+  .reveal.waiting:not(:focus-within) {opacity:0;transform:translateY(25px)}
+  dialog[open] {animation:appear .24s both}
+  .photo img {animation:appear .38s both}
+  @supports (interpolate-size:allow-keywords) {
+    details {interpolate-size:allow-keywords}
+    details::details-content {height:0;opacity:0;overflow:clip;transition:height .45s var(--ease),opacity .24s,content-visibility .45s allow-discrete}
+    details[open]::details-content {height:auto;opacity:1}
+  }
+}
+
+@keyframes stripes {from{transform:translateY(18px) scaleY(0)}}
+@keyframes bars {from{transform:translateX(-22px) scaleX(0)}}
+@keyframes brand-type {from{opacity:0;transform:translateY(20%);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes brand-lift {to{transform:translateY(-10vh);opacity:0}}
+@keyframes open-site {to{transform:translateY(-101%);visibility:hidden}}
+@keyframes appear {from{opacity:0}}
+@keyframes headline-in {from{opacity:0;transform:translateY(24px)}}
+@keyframes draft {from{opacity:0;stroke-dasharray:0 270}to{opacity:1;stroke-dasharray:270 0}}
+@keyframes assemble {from{opacity:0;transform:translateY(-24px)}}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important}
+  .slide img,.gallery figure:hover img {transform:none}
+}
+
+/* Marks from the drawing board */
+.pencil {position:relative;display:inline-block}
+.pencil svg {position:absolute;width:109%;height:.38em;bottom:-.21em;left:-4%;stroke:var(--blue);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round;fill:none;overflow:visible}
+@media (prefers-reduced-motion:no-preference) {
+ .intro .hero-claim .pencil path {animation:underline .58s 1.77s var(--ease) both;stroke-dasharray:1}
+}
+@keyframes underline {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.job {display:flex;flex-direction:column;gap:6px}
+.task {font-size:clamp(15px,1.25vw,24px);font-weight:490;letter-spacing:-.01em}
+.shot-time {display:block;margin-top:8px;color:#a6c8da;font-size:clamp(13px,1vw,17px)}
+@media(max-width:720px){
+  .task {font-size:clamp(11px,3vw,15px)}
+  .stage-info {gap:8px}
+  .job {gap:4px}
+  .detail-copy p {min-height:0}
+}
+#obsah:focus {outline:none}
+@media (max-width:370px) {
+  .task {max-width:15.5em}
+}
+@media (max-height:490px) and (orientation:landscape) {
+  .detail-foot {padding-block:8px}
+  .detail-copy h2 {min-height:0;font-size:19px}
+  .detail-copy p {font-size:13px;margin-top:3px;padding-right:98px}
+  .detail-foot .slide-buttons {top:8px}
+  .photo {padding-top:8px}
+  .shot-time {margin-top:2px;font-size:12px}
+}
+

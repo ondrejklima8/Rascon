@@ -1,0 +1,43 @@
+---
+// Společný rámec podstránek (služby, realizace, právní stránky): hlavička, jazykové menu,
+// drobečková navigace, patička a cookies. Vzhled obsahu navrhuje kreativní tým, viz AGENTS.md.
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import LanguageDialog from '../components/navigation/LanguageDialog.astro';
+import CookieDialog from '../components/navigation/CookieDialog.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { useTranslations } from '../i18n';
+import { routePath } from '../i18n/routes';
+import type { Locale } from '../i18n/locales';
+import { page } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternates: Partial<Record<Locale, string>>;
+  breadcrumbs: { name: string; href: string }[];
+  image?: string;
+  jsonLd?: object[];
+}
+const { locale, alternates, breadcrumbs, ...rest } = Astro.props;
+const t = useTranslations(locale);
+const home = page(routePath(locale, { type: 'home' }));
+// Jazyk, do kterého stránka ještě není přeložená, vede na úvodní stránku daného jazyka.
+const languageLinks = Object.fromEntries(
+  (['cs', 'en', 'de', 'hu', 'pl', 'sv'] as Locale[]).map((code) => [code, page(alternates[code] ?? routePath(code, { type: 'home' }))]),
+) as Record<Locale, string>;
+---
+<BaseLayout locale={locale} alternates={alternates} {...rest}>
+<a href="#obsah" class="skip">{t.ui[0]}</a>
+<Header t={t} locale={locale} home={home} />
+<LanguageDialog t={t} locale={locale} alternates={languageLinks} />
+<main id="uvod" class="subpage">
+  <Breadcrumbs items={breadcrumbs} />
+  <slot />
+</main>
+<Footer t={t} />
+<CookieDialog t={t} />
+<script src="../scripts/site.js"></script>
+</BaseLayout>

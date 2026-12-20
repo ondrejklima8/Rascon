@@ -1,0 +1,12 @@
+---
+// Text rozbalené služby. Objekt {text, emphasis} vykreslí zvýrazněnou větu,
+// jejíž poslední dvě slova dostanou ručně kreslené podtržení (synchronizované s poslední květinou v animaci kanceláří).
+import type { Answer } from '../../i18n/types';
+import PencilUnderline from './PencilUnderline.astro';
+interface Props { lines: Answer[] }
+const { lines } = Astro.props;
+const split = (emphasis: string) => { const words = emphasis.split(' '); const flower = words.splice(-2).join(' '); return { lead: words.join(' ') + ' ', flower }; };
+---
+{lines.map((line) => typeof line === 'string'
+  ? <p>{line}</p>
+  : <p>{line.text + ' '}<strong>{split(line.emphasis).lead}<span class="pencil">{split(line.emphasis).flower}<PencilUnderline /></span></strong></p>)}

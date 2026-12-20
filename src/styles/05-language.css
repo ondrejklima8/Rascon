@@ -1,0 +1,40 @@
+/* Tlačítko jazyka v hlavičce. */
+/* Language switch */
+.locale {display:flex;align-items:center;gap:.45em;position:relative;min-height:44px;margin-left:auto;margin-right:2.25vw;font-size:var(--caption);font-weight:550;letter-spacing:-.01em}
+.locale svg {width:1.21em;height:1.21em}
+.locale i {width:.42em;height:.42em;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-.1em) rotate(45deg);margin-left:.1em}
+.locale:hover {color:#35658b}
+.hero h1{flex:1;min-width:0}
+.hero h1>span:first-child b {width:max-content}
+.hero-claim{max-width:100%}
+.hero-foot .link{flex-shrink:0}
+.about h2,.projects-head h2,.detail-copy h2,.task {overflow-wrap:anywhere}
+@media(min-width:721px) and (max-width:1099px) {
+  .nav {gap:2.35vw;left:48%}
+  .logo{font-size:clamp(23px,3.15vw,30px)}
+  .contact-link{padding:.86em 1em;gap:.9em}
+  .locale{margin-right:2vw}
+  .nav a,.contact-link,.locale {font-size:clamp(13px,1.56vw,15px)}
+}
+@media(max-width:720px){
+  header {gap:2.7vw}
+  .contact-link{margin-left:0}
+  .locale{font-size:13px;margin-right:.65vw}
+  .locale svg{display:none}
+  .mobile-toggle{width:34px}
+  .logo{font-size:clamp(19px,5.6vw,27px)}
+  .hero h1{width:100%}
+  .hero-claim{line-height:1.36}
+  .hero-foot .link{max-width:47%;line-height:1.25}
+  .stage-info {min-width:0}
+}
+@media(max-width:380px){
+  .contact-link{font-size:12px;padding:.82em .82em;gap:.45em}
+  .mobile-toggle{width:30px}
+  .mobile-toggle i{width:23px}
+  .logo{font-size:5.7vw}
+  .hero-foot .link{font-size:13px;gap:7px}
+}
+@media(max-width:340px){
+  .contact-link .arrow{display:none}
+}

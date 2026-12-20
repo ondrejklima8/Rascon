@@ -1,0 +1,36 @@
+# Kontrola každé změny: překlady, typy, sestavení pro GitHub Pages i pro rascon.cz a test výsledku.
+name: Kontrola webu
+on:
+  push:
+    branches: [main, astro-migration]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target:
+          - { name: 'GitHub Pages', site: 'https://ondrejklima8.github.io', base: '/Rascon/' }
+          - { name: 'rascon.cz', site: 'https://rascon.cz', base: '/' }
+    name: Sestavení (${{ matrix.target.name }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - run: npx astro build
+        env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}' }
+      - run: node scripts/test-build.mjs
+        env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}' }
+      - name: Testovací verze (zákaz indexace)
+        run: npx astro build && node scripts/test-build.mjs
+        env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}', NOINDEX: 'true' }
+      - name: Kontrola konceptů podstránek
+        run: SHOW_DRAFTS=true npx astro build && node scripts/test-build.mjs
+      - name: Skript nasazení (syntaxe)
+        run: bash -n scripts/deploy.sh
+        env: { SITE_URL: '${{ matrix.target.site }}', BASE_PATH: '${{ matrix.target.base }}' }

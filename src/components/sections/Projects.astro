@@ -1,0 +1,72 @@
+---
+import type { Dictionary } from '../../i18n/types';
+import { asset } from '../../utils/paths';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const A = asset('');
+import { caption } from '../../i18n';
+---
+  <section class="section pad" id="realizace">
+    <div class="small label"><span>03</span>{' ' + t.nav[2]}</div>
+    <div class="projects-head reveal">
+      <h2 class="section-title">{t.work[0]}<span>.</span></h2>
+      <div class="view-switch" role="group" aria-label={t.ui[9]}>
+        <button type="button" aria-pressed="true" data-view="grid"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>{t.work[1]}</button>
+        <button type="button" aria-pressed="false" data-view="list"><svg aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M0 2h16M0 8h16M0 14h16"/></svg>{t.work[2]}</button>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="reveal case lead" id="intersport-teplice">
+        <a class="project" href={`${A}assets/intersport-teplice.webp`} data-project="4" data-desc={t.projects[4][1]} data-source="https://www.galerieteplice.cz/obchod?id=intersport" data-credit="Galerie Teplice" aria-haspopup="dialog" aria-label={`${t.ui[10]} INTERSPORT`}>
+          <div class="frame"><img src={`${A}assets/intersport-teplice.webp`} width="1200" height="800" alt={t.photoAlts[4]} loading="lazy" decoding="async"></div>
+        </a>
+        <figcaption><div><h3>INTERSPORT</h3><span>{caption(t.projects[4][0])}</span><p class="case-note">{t.projects[4][1]}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+      </figure>
+      <figure class="reveal">
+        <a class="project" href={`${A}assets/pekarna-2048.webp`} data-project="2" data-desc={t.projects[2][1]} data-time="16:10" aria-haspopup="dialog" aria-label={`${t.ui[10]} Lagardère`}>
+          <div class="frame"><img src={`${A}assets/pekarna-1024.webp`} srcset={`${A}assets/pekarna-640.webp 640w, ${A}assets/pekarna-1024.webp 1024w, ${A}assets/pekarna-2048.webp 2048w`} sizes="(max-width: 900px) 45vw, 30vw" width="2048" height="1536" alt={t.photoAlts[2]} loading="lazy" decoding="async"></div>
+        </a>
+        <figcaption><div><h3>Lagardère</h3><span>{caption(t.projects[2][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+      </figure>
+      <figure class="reveal">
+        <a class="project" href={`${A}assets/hamleys-1536.webp`} data-project="3" data-desc={t.projects[3][1]} data-time="22:30" aria-haspopup="dialog" aria-label={`${t.ui[10]} Hamleys`}>
+          <div class="frame"><img src={`${A}assets/hamleys-1024.webp`} srcset={`${A}assets/hamleys-640.webp 640w, ${A}assets/hamleys-1024.webp 1024w, ${A}assets/hamleys-1536.webp 1536w`} sizes="(max-width: 900px) 45vw, 30vw" width="1536" height="2048" alt={t.photoAlts[3]} loading="lazy" decoding="async"></div>
+        </a>
+        <figcaption><div><h3>Hamleys</h3><span>{caption(t.projects[3][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+      </figure>
+      <figure class="reveal">
+        <a class="project" href={`${A}assets/hervis-1536.webp`} data-project="1" data-desc={t.projects[1][1]} data-time="17:22" aria-haspopup="dialog" aria-label={`${t.ui[10]} Hervis`}>
+          <div class="frame"><img src={`${A}assets/hervis-1024.webp`} srcset={`${A}assets/hervis-640.webp 640w, ${A}assets/hervis-1024.webp 1024w, ${A}assets/hervis-1536.webp 1536w`} sizes="(max-width: 900px) 45vw, 30vw" width="1536" height="2048" alt={t.photoAlts[1]} loading="lazy" decoding="async"></div>
+        </a>
+        <figcaption><div><h3>Hervis</h3><span>{caption(t.projects[1][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+      </figure>
+      <figure class="reveal">
+        <a class="project" href={`${A}assets/ca-1536.webp`} data-project="0" data-desc={t.projects[0][1]} data-time="10:25" aria-haspopup="dialog" aria-label={`${t.ui[10]} C&A`}>
+          <div class="frame"><img src={`${A}assets/ca-1024.webp`} srcset={`${A}assets/ca-640.webp 640w, ${A}assets/ca-1024.webp 1024w, ${A}assets/ca-1536.webp 1536w`} sizes="(max-width: 900px) 45vw, 30vw" width="1536" height="2048" alt={t.photoAlts[0]} loading="lazy" decoding="async"></div>
+        </a>
+        <figcaption><div><h3>C&amp;A</h3><span>{caption(t.projects[0][0])}</span></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+      </figure>
+      <figure class="reveal case wc" id="central-most">
+        <a class="project" href={`${A}assets/central-most/wc-1.webp`} data-project="5" data-desc={t.projects[5][1]} data-album="wc" data-source="https://centralmost.cz/rekonstrukce-central/" data-credit="Central Most" aria-haspopup="dialog" aria-label={`${t.ui[10]} Central Most`}>
+          <div class="frame"><div><img src={`${A}assets/central-most/wc-1-200.webp`} srcset={`${A}assets/central-most/wc-1-200.webp 200w, ${A}assets/central-most/wc-1-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[0]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-2-200.webp`} srcset={`${A}assets/central-most/wc-2-200.webp 200w, ${A}assets/central-most/wc-2-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[1]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-3-200.webp`} srcset={`${A}assets/central-most/wc-3-200.webp 200w, ${A}assets/central-most/wc-3-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[2]} loading="lazy" decoding="async"></div><div><img src={`${A}assets/central-most/wc-4-200.webp`} srcset={`${A}assets/central-most/wc-4-200.webp 200w, ${A}assets/central-most/wc-4-400.webp 400w`} sizes="(max-width: 600px) 23vw, (max-width: 900px) 12vw, 8vw" width="920" height="2040" alt={t.albums.wc[3]} loading="lazy" decoding="async"></div><span class="album-size" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3H21V18H6ZM2 7V22H17"/></svg>4</span></div>
+        </a>
+        <figcaption><div><h3>Central Most</h3><span>{caption(t.projects[5][0])}</span><p class="case-note">{t.projects[5][1]}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+      </figure>
+      <figure class="reveal case bistro" id="central-bistro">
+        <a class="project" href={`${A}assets/central-most/bistro-1.webp`} data-project="6" data-desc={t.projects[6][1]} data-album="bistro" data-source="https://centralmost.cz/rekonstrukce-central/" data-credit="Central Most" aria-haspopup="dialog" aria-label={`${t.ui[10]} Central Bistro`}>
+          <div class="frame"><img src={`${A}assets/central-most/bistro-1-1024.webp`} srcset={`${A}assets/central-most/bistro-1-640.webp 640w, ${A}assets/central-most/bistro-1-1024.webp 1024w, ${A}assets/central-most/bistro-1.webp 1920w`} sizes="(max-width: 900px) 45vw, 30vw" width="1920" height="1080" alt={t.albums.bistro[0]} loading="lazy" decoding="async"><span class="album-size" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3H21V18H6ZM2 7V22H17"/></svg>10</span></div>
+        </a>
+        <figcaption><div><h3>Central Bistro</h3><span>{caption(t.projects[6][0])}</span><p class="case-note">{t.projects[6][1]}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+      </figure>
+    </div>
+    <div class="reference-request reveal">
+      <div>
+        <h3>{t.referenceRequest[0]}</h3>
+        <p>{t.referenceRequest[1]}</p>
+      </div>
+      <a href={`mailto:vladimir.ras@rascon.cz?subject=${encodeURIComponent(t.referenceRequest[3])}`} draggable="false">
+        <span>{t.referenceRequest[2]}</span>
+        <svg class="arrow ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg>
+      </a>
+    </div>
+  </section>

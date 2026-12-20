@@ -1,0 +1,76 @@
+---
+// Šablona podstránky služby. Struktura podle zadání (úvod, fotografie, výkres, fáze,
+// zkušenosti, související realizace, FAQ, další služby, kontakt). Prázdné části se nevykreslí.
+// Vzhled je zatím technický základ – finální design dodá kreativní tým.
+import SubpageLayout from './SubpageLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/locales';
+import { useTranslations } from '../i18n';
+import { routePath, alternatesFor } from '../i18n/routes';
+import { asset, page, absolute } from '../utils/paths';
+import { breadcrumbLd, serviceLd } from '../utils/seo';
+import { company } from '../data/company';
+
+interface Props {
+  entry: CollectionEntry<'services'>;
+  locale: Locale;
+  available: Locale[];
+  related: CollectionEntry<'projects'>[];
+  others: CollectionEntry<'services'>[];
+}
+const { entry, locale, available, related, others } = Astro.props;
+const t = useTranslations(locale);
+const c = entry.data.translations[locale]!;
+const route = { type: 'service' as const, id: entry.id, slug: entry.data.slug };
+const alternates = alternatesFor(route, available);
+const url = absolute(page(routePath(locale, route)), Astro.site);
+const homePath = page(routePath(locale, { type: 'home' }));
+const crumbs = [
+  { name: 'RASCON', href: homePath },
+  { name: t.nav[1], href: `${homePath}#sluzby` },
+  { name: c.title, href: page(routePath(locale, route)) },
+];
+const title = c.seo?.title ?? `${c.title} — RASCON Construction`;
+const description = c.seo?.description ?? c.intro ?? t.description;
+const jsonLd = [
+  serviceLd(c.title, c.intro, url, absolute(page(''), Astro.site)),
+  breadcrumbLd(crumbs.map((b) => ({ name: b.name, url: absolute(b.href, Astro.site) }))),
+];
+---
+<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={entry.data.hero?.src}>
+<article class="service-page" data-service={entry.id}>
+  <header class="section pad">
+    <h1>{c.title}<span>.</span></h1>
+    {c.intro && <p class="lead">{c.intro}</p>}
+  </header>
+  {entry.data.hero && (
+    <figure class="pad"><img src={asset(entry.data.hero.src)} width={entry.data.hero.width} height={entry.data.hero.height} alt={entry.data.hero.alt?.[locale] ?? ''} decoding="async"></figure>
+  )}
+  {/* Místo pro interaktivní výkres (entry.data.animation) – připravuje kreativní tým. */}
+  {c.phases?.length ? (
+    <section class="section pad phases">
+      <ol>{c.phases.map((phase, i) => <li><span class="small">{String(i + 1).padStart(2, '0')}</span><h2>{phase.title}</h2>{phase.text && <p>{phase.text}</p>}</li>)}</ol>
+    </section>
+  ) : null}
+  {c.experience?.length ? <section class="section pad">{c.experience.map((p) => <p>{p}</p>)}</section> : null}
+  {related.length > 0 && (
+    <section class="section pad related">
+      <h2>{t.work[0]}<span>.</span></h2>
+      <ul>{related.map((p) => <li><a href={page(routePath(locale, { type: 'project', id: p.id, slug: p.data.slug }))}>{p.data.translations[locale]?.title ?? p.data.translations.cs!.title}</a></li>)}</ul>
+    </section>
+  )}
+  {c.faq?.length ? (
+    <section class="section pad faq">{c.faq.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
+  ) : null}
+  {others.length > 0 && (
+    <nav class="section pad other-services" aria-label={t.nav[1]}>
+      <ul>{others.map((s) => <li><a href={page(routePath(locale, { type: 'service', id: s.id, slug: s.data.slug }))}>{s.data.translations[locale]?.title ?? s.data.translations.cs!.title}</a></li>)}</ul>
+    </nav>
+  )}
+  <section class="section pad contact-person">
+    <h2>{t.contact.enquiries}</h2>
+    <p><strong>{company.contactPerson.name}</strong> · {t.contact.position}</p>
+    <p><a href={`tel:${company.contactPerson.phone}`}>+420 739 316 574</a> · <a href={`mailto:${company.contactPerson.email}`}>{company.contactPerson.email}</a></p>
+  </section>
+</article>
+</SubpageLayout>

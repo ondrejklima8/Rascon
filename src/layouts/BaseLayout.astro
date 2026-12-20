@@ -1,0 +1,62 @@
+---
+// Společná kostra všech stránek: <head> se SEO (titulek, popis, canonical, hreflang,
+// Open Graph, JSON-LD) a globální styly. Obsah stránky se vkládá do <slot />.
+import '../styles/global.css';
+import { defaultLocale, localeInfo, type Locale } from '../i18n/locales';
+import { asset, page, absolute } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Cesty této stránky ve všech dostupných jazycích (bez podadresáře), viz i18n/routes.ts. */
+  alternates: Partial<Record<Locale, string>>;
+  /** Obrázek pro sdílení (cesta v public/). */
+  image?: string;
+  jsonLd?: object[];
+  /** Úvodní animace loga (jen hlavní stránka). */
+  intro?: boolean;
+  noindex?: boolean;
+}
+const { locale, title, description, alternates, image = 'assets/intersport-teplice.webp', jsonLd = [], intro = false } = Astro.props;
+const noindex = Astro.props.noindex || import.meta.env.NOINDEX === 'true' || process.env.NOINDEX === 'true';
+const site = Astro.site;
+const canonical = absolute(page(alternates[locale] ?? ''), site);
+const links = Object.entries(alternates) as [Locale, string][];
+const xDefault = alternates[defaultLocale];
+
+// Bez JavaScriptu zůstane obsah čitelný (shodné s původním webem).
+const noscript = `<style>.corner,.cookie-text{display:none!important}.footer .foot-top{display:flex}.locale,.art-slot,.machine{display:none!important}.trade .answer{grid-template-rows:1fr!important;visibility:visible!important}.trade .answer p{opacity:1!important}.mobile-toggle,.expand,.slide-buttons,.view-switch,.index{display:none}.stage{cursor:default}@media(max-width:720px){.nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 var(--edge)}.nav a{font-size:15px}.hero{padding-top:80px}html{scroll-padding-top:124px}}</style>`;
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="theme-color" content="#fbf8f2">
+  <title>{title}</title>
+  {noindex && <meta name="robots" content="noindex, nofollow">}
+  <link rel="canonical" href={canonical}>
+  {links.map(([code, path]) => <link rel="alternate" hreflang={localeInfo[code].hreflang} href={absolute(page(path), site)}>)}
+  {xDefault !== undefined && <link rel="alternate" hreflang="x-default" href={absolute(page(xDefault), site)}>}
+  <link rel="icon" href={asset('assets/mark.svg')} type="image/svg+xml">
+  <link rel="sitemap" href={asset('sitemap.xml')}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RASCON Construction">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={absolute(asset(image), site)}>
+  <meta property="og:locale" content={localeInfo[locale].og}>
+  {links.filter(([code]) => code !== locale).map(([code]) => <meta property="og:locale:alternate" content={localeInfo[code].og}>)}
+  <meta name="twitter:card" content="summary_large_image">
+  <noscript set:html={noscript} />
+  {intro && <script is:inline>if(!location.hash&&new URL(location.href).searchParams.get('motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>}
+  {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+</head>
+<body>
+<slot />
+</body>
+</html>

@@ -1,0 +1,62 @@
+---
+// Šablona případové studie realizace. Zobrazí jen vyplněné údaje.
+// Vzhled je zatím technický základ – finální design dodá kreativní tým.
+import SubpageLayout from './SubpageLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/locales';
+import { useTranslations } from '../i18n';
+import { routePath, alternatesFor } from '../i18n/routes';
+import { asset, page, absolute } from '../utils/paths';
+import { breadcrumbLd } from '../utils/seo';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  locale: Locale;
+  available: Locale[];
+  services: CollectionEntry<'services'>[];
+}
+const { entry, locale, available, services } = Astro.props;
+const t = useTranslations(locale);
+const d = entry.data;
+const c = d.translations[locale]!;
+const route = { type: 'project' as const, id: entry.id, slug: d.slug };
+const alternates = alternatesFor(route, available);
+const homePath = page(routePath(locale, { type: 'home' }));
+const crumbs = [
+  { name: 'RASCON', href: homePath },
+  { name: t.nav[2], href: `${homePath}#realizace` },
+  { name: c.title, href: page(routePath(locale, route)) },
+];
+const title = c.seo?.title ?? `${c.title} — RASCON Construction`;
+const description = c.seo?.description ?? c.summary ?? t.description;
+const facts = [
+  ['client', d.client], ['location', d.location], ['year', d.year], ['area', d.area ? `${d.area} m²` : undefined],
+  ['duration', c.duration], ['type', c.projectType],
+].filter(([, v]) => v !== undefined && v !== '') as [string, string | number][];
+const galleries = (['before', 'during', 'after'] as const).filter((k) => d.photos[k].length);
+const linkedServices = services.filter((s) => d.services.some((ref) => ref.id === s.id));
+const jsonLd = [breadcrumbLd(crumbs.map((b) => ({ name: b.name, url: absolute(b.href, Astro.site) })))];
+const sections = [['initialState', c.initialState], ['brief', c.brief], ['solution', c.solution], ['result', c.result]] as const;
+---
+<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={d.photos.after[0]?.src}>
+<article class="project-page" data-project={entry.id} data-kind={d.kind}>
+  <header class="section pad">
+    <h1>{c.title}<span>.</span></h1>
+    {c.summary && <p class="lead">{c.summary}</p>}
+    {facts.length > 0 && <dl class="facts">{facts.map(([key, value]) => <div data-fact={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>}
+  </header>
+  {sections.map(([key, text]) => text && <section class="section pad" data-part={key}><p>{text}</p></section>)}
+  {c.scope?.length ? <section class="section pad" data-part="scope"><ul>{c.scope.map((s) => <li>{s}</li>)}</ul></section> : null}
+  {galleries.map((k) => (
+    <section class="section pad gallery-part" data-part={k}>
+      {d.photos[k].map((p) => <img src={asset(p.src)} width={p.width} height={p.height} alt={p.alt?.[locale] ?? ''} loading="lazy" decoding="async">)}
+    </section>
+  ))}
+  {d.credit && <p class="pad small"><a href={d.credit.url} target="_blank" rel="noopener noreferrer">{d.credit.name} ↗</a></p>}
+  {linkedServices.length > 0 && (
+    <nav class="section pad" aria-label={t.nav[1]}>
+      <ul>{linkedServices.map((s) => <li><a href={page(routePath(locale, { type: 'service', id: s.id, slug: s.data.slug }))}>{s.data.translations[locale]?.title ?? s.data.translations.cs!.title}</a></li>)}</ul>
+    </nav>
+  )}
+</article>
+</SubpageLayout>

@@ -1,0 +1,14 @@
+---
+import type { Dictionary } from '../../i18n/types';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+---
+<dialog id="cookies" class="sheet" aria-labelledby="cookie-title">
+ <div class="sheet-inner">
+   <div class="sheet-heading"><h2 id="cookie-title">{t.privacy[1]}<span>.</span></h2><button type="button" class="dismiss" aria-label={t.privacy[0]}><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ><path d="M4 4 20 20M20 4 4 20"/></svg></button></div>
+   <p class="cookie-main">{t.privacy[2]}</p>
+   <p class="cookie-lang">{t.privacy[3]}</p>
+   <p class="cookie-social">{t.privacy[4]}</p>
+   <div class="controller">RASCON Construction s.r.o.<a href="mailto:info@rascon.cz" draggable="false">info@rascon.cz <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+ </div>
+</dialog>

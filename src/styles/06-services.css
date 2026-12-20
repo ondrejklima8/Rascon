@@ -1,0 +1,92 @@
+/* Služby: seznam služeb a výkres vedle něj (na mobilu uvnitř rozbalené služby). */
+/* One full-width service index with a drawing for each trade */
+/* One drawing, beside the services on desktop and inside the open answer on mobile. */
+.trades {
+  display:grid;grid-template-columns:49% 46%;column-gap:5%;align-items:start;
+  padding-block:clamp(48px,4.15vw,120px);overflow-anchor:none;
+  background:var(--blue);--rule:#0d141956;
+}
+.trade-side {grid-column:1/-1;display:grid;grid-template-columns:49% 46%;column-gap:5%;align-items:start}
+.trade-side .label {grid-column:1;grid-row:1}
+.trade-title {grid-column:1;grid-row:2;margin:1.55vw 0 .1vw -.043em;font-size:6.25vw;line-height:1.03;font-weight:555;letter-spacing:-.043em;white-space:nowrap}
+.trade-title span {color:var(--paper)}
+.scope {grid-column:2;grid-row:1/3;align-self:end;margin-bottom:.34vw;line-height:1.42;letter-spacing:-.015em;font-size:clamp(16px,1.36vw,26px);text-wrap:pretty}
+.scope p:first-child {font-size:clamp(20px,1.73vw,42px);line-height:1.17;font-weight:550;letter-spacing:-.03em;text-wrap:balance}
+.scope p+p {margin-top:.55em}
+.trade-rule {
+  grid-column:1/-1;position:relative;margin:clamp(26px,3vw,74px) 0 0;height:1px;
+  background:#ffffff8a;transform-origin:left;
+}
+.trade-rule::after {
+  content:"";position:absolute;inset:-5px 0;
+  --tick:linear-gradient(112deg,transparent 46%,#fff 47%,#fff 53%,transparent 54%);
+  background:var(--tick) left/14px 11px no-repeat,var(--tick) 54%/14px 11px no-repeat,var(--tick) right/14px 11px no-repeat;
+}
+@media(prefers-reduced-motion:no-preference){
+ .trade-rule.reveal {transition:clip-path 1s var(--ease)}
+ .trade-rule.reveal.waiting {transform:none;opacity:1;clip-path:inset(0 100% 0 0)}
+ .trade-rule.reveal:not(.waiting) {clip-path:inset(-6px 0)}
+}
+.motion {cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.trade-visual {grid-column:2;grid-row:3;min-width:0;margin-top:1.3vw}
+.art-slot {display:none}
+.machine {display:block;width:100%;height:31vw}
+.sketches {width:100%;height:100%;display:grid;grid-template:100% / 100%;align-items:center}
+.sketch {grid-area:1/1;display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:visible;color:var(--paper);opacity:0;transform:translateY(3%);transition:opacity .22s,transform .52s var(--ease)}
+.sketch.office {object-fit:contain}
+.sketch.current {opacity:1;transform:none;transition-delay:.12s}
+.sketch path {vector-effect:non-scaling-stroke}
+.trade-list {grid-column:1;grid-row:3;min-width:0}
+.trade {border-bottom:1px solid var(--rule)}
+.trade h3 {font-size:clamp(27px,2.99vw,86px);font-weight:540;line-height:1.1;letter-spacing:-.037em}
+.trade h3 button {display:flex;align-items:center;width:100%;padding:1.45vw .4vw 1.45vw 0;gap:1.1vw;min-height:60px;text-align:left;letter-spacing:inherit;line-height:inherit;transition:color .32s ease}
+.trade h3 span {display:block;transition:translate .45s var(--ease);overflow-wrap:anywhere;text-wrap:balance;hyphens:auto}
+.trade h3 i {height:2px;width:.54em;flex:none;margin-left:auto;position:relative;background:currentColor;transition:transform .5s var(--ease)}
+.trade h3 i::after {content:"";position:absolute;inset:0;background:currentColor;transform:rotate(90deg);transition:transform .4s var(--ease)}
+.trade.active h3 button {color:#fff}
+.trade.active h3 i {transform:rotate(180deg)}
+.trade.active h3 i::after {transform:rotate(0)}
+.answer {display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .46s var(--ease),visibility .46s}
+.answer>div {min-height:0;overflow:hidden}
+.answer p {max-width:39em;padding:0 2vw 1.9vw 0;font-size:clamp(16px,1.36vw,32px);line-height:1.44;letter-spacing:-.018em;text-wrap:pretty;opacity:0;transition:opacity .18s,transform .35s;transform:translateY(6px)}
+.trade .answer p:not(:last-child) {padding-bottom:.68em}
+.answer strong {display:block;color:#0b283d;font-weight:690;font-size:1.07em;letter-spacing:-.025em}
+.answer .pencil {white-space:nowrap}
+.answer .pencil svg {stroke:var(--paper);height:.33em;bottom:-.16em;width:103%;left:-1%}
+.answer .pencil path {stroke-dasharray:1;stroke-dashoffset:var(--flower-offset,1)}
+.trade.active .answer {grid-template-rows:1fr;visibility:visible}
+.trade.active .answer p {opacity:1;transform:none;transition:opacity .35s .15s,transform .42s var(--ease) .12s}
+@media(hover:hover){
+  .trade:not(.active) h3 button:hover span {translate:6px 0}
+  .trade:not(.active) h3 button:hover i{transform:rotate(90deg)}
+}
+@media(min-width:721px) and (max-width:1100px){
+  .trade-side .label {align-self:end}
+  .trade-visual {position:sticky;top:calc(var(--head) + 10px)}
+  .answer p {padding-right:0}
+}
+@media(max-width:720px){
+  .trades {display:block;padding-block:34px 42px}
+  .trade-side {display:block}
+  .trade-side .label {margin-bottom:0;font-size:10px;gap:10px}
+  .trade-side .label span {gap:10px}
+  .trade-title {font-size:11.2vw;margin-top:14px;line-height:1.1}
+  .scope {margin:16px 0 0;font-size:15px}
+  .scope p:first-child {font-size:clamp(20px,5.4vw,27px)}
+  .trade-rule {margin-top:24px}
+  .trade-rule::after {background:var(--tick) left/14px 11px no-repeat,var(--tick) right/14px 11px no-repeat}
+  .trade-visual {display:none}
+  .art-slot {display:block;height:min(63vw,42svh,352px);margin:0 0 14px}
+  .machine {height:100%;outline-offset:-2px}
+  .sketch path {vector-effect:none;stroke-width:1.04}
+  .sketch [data-wc] path {stroke-width:1.7}
+  .trade h3 {font-size:clamp(25px,7.6vw,41px)}
+  .trade h3 button {gap:9px;padding:15px 0;min-height:56px}
+  .trade h3 i {width:.64em}
+  .answer p {font-size:clamp(16px,3.95vw,19px);padding:0 0 22px}
+  .model.motion {position:absolute}
+}
+@media(prefers-contrast:more){
+  .trade.active h3 button {color:var(--ink);text-decoration:underline;text-underline-offset:.11em}
+}
+
