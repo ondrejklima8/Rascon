@@ -8,11 +8,14 @@ Live: https://ondrejklima8.github.io/Rascon/ (GitHub Pages z větve `main`)
 - `index.html` — celá stránka
 - `style.css` — veškeré styly
 - `main.js` — logika (úvodní animace, rotující slovo, karusel fotek, menu, přepínání jazyků, šipka nahoru/dolů)
-- `languages.js` — překlady: cs, en, de, hu, pl, sv
-- `assets/` — fotky realizací (webp v několika velikostech), loga klientů, font Geist (licence `OFL.txt`), logo `mark.svg`
+- `milestones.js` — kreslené milníky firmy v sekci O nás, animují se při scrollování
+- `office.js` — animace předělávky tří kanceláří s recepcí a kávovým koutem v sekci Služby
+- `languages.js` — překlady: cs, en, de, hu, pl, sv (všechny jazyky musí mít stejné klíče)
+- `assets/` — fotky realizací (webp v několika velikostech), `central-most/` (galerie bistra a WC), INTERSPORT Teplice, foto Vladimíra Raše, loga klientů, font Geist (licence `OFL.txt`), logo `mark.svg`
+- `index.html` načítá CSS a JS s `?v=…` kvůli cache; po změně souboru hodnotu změň.
 
 ## Sekce
-Úvod (hero) · karusel fotek · O nás · Služby (Retail, Stavby, Demolice, Interiéry) · Realizace (galerie/seznam) · Klienti · Kontakt · patička · cookies
+Úvod (hero) · karusel fotek · O nás (s milníky firmy) · Služby (Retail; Kanceláře a komerční prostory; Demolice) · Realizace (INTERSPORT Teplice nahoře, pod ním šest dalších projektů v mřížce, galerie Central Most a týmu) · Reference (klienti) · Kontakt (poptávky přímo Vladimíru Rašovi) · patička · cookies
 
 ## Mobil (≤ 720 px)
 - Bez spodní lišty a bez tlačítka pro zvětšení fotky; fotka se zvětší klepnutím.
