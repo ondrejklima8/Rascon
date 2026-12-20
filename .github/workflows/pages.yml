@@ -1,6 +1,8 @@
 # Vývojová verze na GitHub Pages (https://ondrejklima8.github.io/Rascon/).
 # Každá změna ve větvi main se automaticky sestaví a zveřejní.
 # Předpoklad: Settings → Pages → Build and deployment → Source = „GitHub Actions“.
+# Náhled ke schválení: když existuje větev PREVIEW_BRANCH, sestaví se navíc
+# do /Rascon/nahled/ (vyhledávače ji neindexují). Po schválení PREVIEW_BRANCH vyprázdnit.
 name: GitHub Pages (vývojová verze)
 on:
   workflow_dispatch:
@@ -10,6 +12,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+env:
+  PREVIEW_BRANCH: claude/brand-1-1
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -24,6 +28,19 @@ jobs:
       - run: npm run build:pages
       - run: node scripts/test-build.mjs
         env: { BASE_PATH: /Rascon/, SITE_URL: 'https://ondrejklima8.github.io' }
+      - name: Náhled rozpracované větve (/nahled/)
+        if: env.PREVIEW_BRANCH != ''
+        run: |
+          if git ls-remote --exit-code --heads origin "$PREVIEW_BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$PREVIEW_BRANCH"
+            git worktree add ../nahled FETCH_HEAD
+            cd ../nahled
+            npm ci
+            BASE_PATH=/Rascon/nahled/ SITE_URL=https://ondrejklima8.github.io NOINDEX=true npm run build
+            cp -r dist "$GITHUB_WORKSPACE/dist/nahled"
+          else
+            echo "Větev $PREVIEW_BRANCH neexistuje, náhled se nesestaví."
+          fi
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
