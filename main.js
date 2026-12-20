@@ -295,7 +295,7 @@ motionPreference.addEventListener('change',updatePhoto);
 function assembly(svg,kind) {
   const members=$$('[data-fit]',svg).map(el=>{
     const [at,duration,x,y]=el.dataset.fit.split(' ').map(Number);
-    return {el,at,duration,x,y,remove:el.hasAttribute('data-remove'),previous:-1};
+    return {el,at,duration,x,y,previous:-1};
   });
   const bulbs=$$('[data-light]',svg).map(el=>({el,at:+el.dataset.light,previous:-1}));
   const clamp=x=>Math.max(0,Math.min(x,1));
@@ -306,9 +306,7 @@ function assembly(svg,kind) {
     previousPosition=position;
     for(const piece of members){
       const {el,at,duration,x,y}=piece;
-      // The office's existing partition comes out before the replacement goes in.
-      const progress=clamp((position-at)/duration);
-      const u=piece.remove ? 1-progress : progress;
+      const u=clamp((position-at)/duration);
       if(piece.previous===u)continue;
       piece.previous=u;
       if(u===0){el.setAttribute('opacity','0');continue}
@@ -330,7 +328,7 @@ function assembly(svg,kind) {
     }
   }
   // Only the demolition scene runs the shop sequence in reverse.
-  const length=[7.12,6.85,9.78][kind]||5.8;
+  const length=kind===2 ? 9.78 : kind===0 ? 7.12 : 5.8;
   function paint(time){
     const t=Math.max(0,Math.min(time,length));
     stage(kind===2?Math.min(7.12,8.17-t):t);
@@ -411,7 +409,10 @@ function playDrawing(button,models,hero=false){
   return {choose,describe};
 }
 const pavilionMotion=playDrawing($('.model'),[assembly($('.model svg'),-1)],true);
-const roomMotion=playDrawing($('.machine'),$$('.sketch').map(assembly));
+const sketches = $$('.sketch');
+const roomMotion=playDrawing($('.machine'),sketches.map((scene,i)=>
+  scene.matches('canvas.office') ? officeDrawing(scene,motionPreference) : assembly(scene,i)
+));
 
 // The same language choices open below the desktop header and within thumb reach on mobile.
 const languageButton=$('.locale');
@@ -546,7 +547,6 @@ for(const [id,t] of Object.entries(translations))t.nav.splice(3,0,clientTitles[i
 const clientLinks=$$('button[data-client]');
 clientLinks.forEach(link=>link.addEventListener('click',()=>projectFor(Number(link.dataset.client)).click()));
 const trades = $$('.trade');
-const sketches = $$('.sketch');
 const planButton = $('.blueprint');
 const locales = Object.keys(translations);
 let locale = translations.cs;
