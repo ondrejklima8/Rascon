@@ -2,6 +2,8 @@
 
 Tento soubor čtou **Claude** i **ChatGPT** (a kdokoli další, kdo na webu pracuje). Popisuje strukturu projektu, rozdělení práce a pravidla, aby na sebe změny navazovaly.
 
+**Pravidla značky:** před každou prací na webu nebo obsahu si přečtěte [RASCON-AI.md](RASCON-AI.md) (RASCON Brand System 1.1: fakta, tón, barvy, typografie, rozhodnutí pro web). Podrobný manuál `01-Manual.pdf` má Ondřej; v repozitáři není kvůli velikosti. Náměty označené v manuálu „jen k vyzkoušení“ se připravují jako náhled a na web se zavádějí až po schválení.
+
 ## Rozdělení práce
 
 | Claude (technika) | ChatGPT (kreativa) |
@@ -83,6 +85,13 @@ Novou animaci přidejte jako nový soubor v `src/components/animations/` (+ př�
 - Na hlavní stránce přepne jazyk text bez načtení stránky a změní adresu; staré odkazy `?lang=en` fungují dál.
 - Při přepnutí jazyka zůstává návštěvník na stejné podstránce (jazykové menu má pro každý jazyk adresu té samé stránky).
 - Neměňte marketingové texty bez schválení (kreativní tým).
+
+## Realizace na hlavní stránce
+
+- Neměnné údaje (klient, rok, plocha v m², počet fotek, čí je zakázka) jsou v `src/data/projects.ts`. Texty v jazycích (druh realizace, lokalita, popis, doba realizace, rozsah dodávky) jsou v `src/i18n/<jazyk>/index.ts` pod `projects`.
+- Popisek karty se skládá v pořadí **druh realizace · lokalita · rok** (`src/i18n/projects.ts`), u Central Most a Central Bistro navíc „Zakázka RASCONu“ / „Zkušenost týmu“. Chybějící údaje se vynechají bez pomlček. Plocha, doba a rozsah se zobrazí v detailu, jakmile se doplní.
+- Počítadlo fotek se zobrazí jen u realizací s více fotkami (`photos` > 1).
+- Central Bistro 2020 je zkušenost týmu před založením RASCONu, Central Most 2023 (toalety) je zakázka RASCONu. Toto rozlišení musí zůstat ve všech jazycích.
 
 ## Podstránky služeb a realizací
 
