@@ -96,7 +96,6 @@ const hu: Dictionary = {
     "meeting": "Vagy találkozzunk személyesen.",
     "start": "Kezdésnek elég a helyszín, a hozzávetőleges alapterület, az elvégzendő munkák leírása és a kívánt átadási időpont.",
     "project": "Ha már megvannak a tervek, csatolják őket az e-mailhez. Szívesen egyeztetünk az építészükkel vagy a tervezőjükkel. A dokumentációt partnereink is elkészíthetik.",
-    "enquiries": "Ajánlatkérés és tervdokumentáció",
     "position": "Ügyvezető és vezető projektmenedzser",
     "companyId": "Cégazonosító",
     "vatId": "Adószám",

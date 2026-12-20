@@ -28,7 +28,7 @@ const xDefault = alternates[defaultLocale];
 const rememberedHomes = intro && locale === defaultLocale ? Object.fromEntries(links.map(([code, path]) => [code, page(path)])) : null;
 
 // Bez JavaScriptu zůstane obsah čitelný (shodné s původním webem).
-const noscript = `<style>.corner,.cookie-text{display:none!important}.footer .foot-top{display:flex}.locale,.art-slot,.machine{display:none!important}.trade .answer{grid-template-rows:1fr!important;visibility:visible!important}.trade .answer p{opacity:1!important}.mobile-toggle,.expand,.slide-buttons,.view-switch,.index{display:none}.stage{cursor:default}@media(max-width:720px){.nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 var(--edge)}.nav a{font-size:15px}.hero{padding-top:80px}html{scroll-padding-top:124px}}</style>`;
+const noscript = `<style>.corner,.foot-cookies{display:none!important}.footer .foot-top{display:flex}.locale,.art-slot,.machine{display:none!important}.trade .answer{grid-template-rows:1fr!important;visibility:visible!important}.trade .answer p{opacity:1!important}.mobile-toggle,.expand,.slide-buttons,.view-switch,.index{display:none}.stage{cursor:default}@media(max-width:720px){.nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 var(--edge)}.nav a{font-size:15px}.hero{padding-top:80px}html{scroll-padding-top:124px}}</style>`;
 ---
 <!doctype html>
 <html lang={locale}>

@@ -96,7 +96,6 @@ const sv: Dictionary = {
     "meeting": "Eller så träffas vi.",
     "start": "Till att börja med räcker det med platsen, den ungefärliga ytan, en beskrivning av arbetet och önskat datum för överlämning.",
     "project": "Har ni redan ritningar får ni gärna bifoga dem i mejlet. Vi tar gärna kontakt med er arkitekt eller projektör. Våra samarbetspartner kan också ta fram handlingarna åt er.",
-    "enquiries": "Förfrågningar och projekthandlingar",
     "position": "Vd och huvudprojektledare",
     "companyId": "Företags-ID",
     "vatId": "Momsnummer",

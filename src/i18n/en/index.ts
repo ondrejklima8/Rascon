@@ -96,7 +96,6 @@ const en: Dictionary = {
     "meeting": "Or let’s meet in person.",
     "start": "To get started, we just need the location, approximate floor area, a description of the work and your preferred handover date.",
     "project": "If you already have plans, attach them to your email. We’re happy to work with your architect or designer. Our partners can also prepare the plans for you.",
-    "enquiries": "Enquiries and project documents",
     "position": "Managing Director and Lead Project Manager",
     "companyId": "Company ID",
     "vatId": "VAT ID",

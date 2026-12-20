@@ -99,7 +99,6 @@ const cs = {
     "meeting": "Nebo se pojďme potkat.",
     "start": "Pro začátek stačí místo, přibližná plocha, popis prací a požadovaný termín předání.",
     "project": "Pokud už máte projekt, přiložte ho k e-mailu. Rádi se spojíme s vaším architektem nebo projektantem. Dokumentaci pro vás mohou připravit také naši partneři.",
-    "enquiries": "Poptávky a projektová dokumentace",
     "position": "Jednatel a hlavní projektový manažer",
     "companyId": "IČO",
     "vatId": "DIČ",

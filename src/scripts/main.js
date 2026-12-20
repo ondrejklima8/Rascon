@@ -329,7 +329,6 @@ const languagePanel=$('#languages');
 const languageChoices=$$('#languages [data-code]');
 const cookiePanel=$('#cookies');
 const topLink=$('.back');
-const cookieButton=$('.cookie-button');
 function translateControls(code,t){
  const [close,heading,main,pref,social]=privacyCopy[code];
  setText('#language-title',t.ui[15]);
@@ -341,13 +340,11 @@ function translateControls(code,t){
    } else el.removeAttribute('aria-current');
  }
  aria('.sheet .dismiss',close);
- $('.cookie-text').textContent=heading;
+ setText('.foot-cookies',heading);
  $('#cookie-title').replaceChildren(heading,tag('span','.'));
  setText('.cookie-main',main);
  setText('.cookie-lang',pref);
  setText('.cookie-social',social);
- cookieButton.setAttribute('aria-label',heading);
- cookieButton.title=heading;
  syncStage();
  syncCorners();
 }
@@ -661,13 +658,12 @@ function setLocale(code,save=false){
   aria('.showcase',t.ui[8]);showcase.setAttribute('aria-roledescription',t.ui[16]);
   aria('.view-switch',t.ui[9]);aria('#detail',t.ui[11]);aria('.close',t.ui[12]);
   const contact=t.contact;
-  const enquiry=$('.brief h2 a');
+  const enquiry=$('.contact h2 a');
   enquiry.replaceChildren(contact.title.slice(0,-1),tag('span','.'));
   const meeting=$('.meeting');
   meeting.firstChild.nodeValue=contact.meeting+' ';
   setText('.brief p',contact.start);
   setText('.brief p+p',contact.project);
-  setText('.enquiries h3',contact.enquiries);
   setText('.position',contact.position);
   const office=$('.contact-grid address');
   office.replaceChildren('RASCON Construction s.r.o.',tag('br'),'Hlučkova 813/12',tag('br'),'199 00 Praha 9 – Letňany',tag('br'),contact.companyId+' 14280299',tag('br'),contact.vatId+' CZ14280299');

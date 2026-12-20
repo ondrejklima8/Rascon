@@ -96,7 +96,6 @@ const de: Dictionary = {
     "meeting": "Oder treffen wir uns persönlich.",
     "start": "Für den Anfang reichen uns der Standort, die ungefähre Fläche, eine Beschreibung der Arbeiten und der gewünschte Übergabetermin.",
     "project": "Wenn es schon Planunterlagen gibt, hängen Sie diese bitte an die E-Mail an. Wir stimmen uns gerne mit Ihrem Architektur- oder Planungsbüro ab. Auch unsere Partner können die Unterlagen für Sie erstellen.",
-    "enquiries": "Anfragen und Projektunterlagen",
     "position": "Geschäftsführer und leitender Projektmanager",
     "companyId": "Firmen-ID",
     "vatId": "USt-IdNr.",

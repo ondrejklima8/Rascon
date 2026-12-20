@@ -96,7 +96,6 @@ const pl: Dictionary = {
     "meeting": "Albo spotkajmy się osobiście.",
     "start": "Na początek wystarczą lokalizacja, przybliżona powierzchnia, opis prac i oczekiwany termin przekazania lokalu.",
     "project": "Jeśli macie już projekt, dołączcie go do wiadomości. Chętnie skontaktujemy się z Waszym architektem lub projektantem. Dokumentację mogą też przygotować nasi partnerzy.",
-    "enquiries": "Zapytania ofertowe i dokumentacja projektowa",
     "position": "Dyrektor zarządzający i główny kierownik projektów",
     "companyId": "Nr identyfikacyjny",
     "vatId": "Nr VAT",
