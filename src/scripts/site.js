@@ -19,7 +19,7 @@ const languagePanel = $('#languages');
 const cookiePanel = $('#cookies');
 $('.locale')?.addEventListener('click', () => { menu(false); languagePanel.showModal(); $('[aria-current]', languagePanel)?.focus(); });
 for (const choice of $$('#languages [data-code]')) {
-  choice.addEventListener('click', () => { location.href = choice.dataset.href; });
+  choice.addEventListener('click', () => { try { localStorage.setItem('rascon-lang', choice.dataset.code); } catch {} location.href = choice.dataset.href; });
 }
 $$('[aria-controls="cookies"]').forEach((opener) => opener.addEventListener('click', () => { menu(false); cookiePanel.showModal(); }));
 for (const sheet of [languagePanel, cookiePanel]) {

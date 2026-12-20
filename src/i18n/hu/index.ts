@@ -169,7 +169,7 @@ const hu: Dictionary = {
     "Bezárás",
     "Sütik",
     "Ez az oldal nem használ sütiket. Nem mérjük a látogatottságot és nem jelenítünk meg hirdetéseket.",
-    "A választott nyelv a webcím része. Külön nem mentjük el a böngészőben.",
+    "A kiválasztott nyelvet a böngészőjében tároljuk, hogy az oldal legközelebb is ezen a nyelven nyíljon meg. Ez nem süti, és mást nem tárolunk.",
     "Közösségi profiljaink csak a hivatkozásra kattintva nyílnak meg. Ekkor az adott oldal adatvédelmi szabályai érvényesek."
   ],
   "photoAlts": [
