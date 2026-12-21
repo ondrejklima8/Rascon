@@ -59,6 +59,8 @@ html:has(#cookies[open]) .page-tools .cookie-button{opacity:0}
  .page-tools .scroll-ring{display:none}
  .page-tools.over-copy:not(:focus-within) .corner{opacity:0;pointer-events:none}
  .page-tools .corner:active{color:var(--paper);background:#3f708e}
+ /* Na mobilu plovoucí kruhová šipka není (domluva s Ondřejem 2026-12-21). */
+ .page-tools .back{display:none}
 }
 @media(min-width:721px){
  #languages .sheet-inner{padding-block:clamp(17px,1.3vw,34px) clamp(20px,1.65vw,42px)}
