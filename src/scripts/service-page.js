@@ -23,7 +23,7 @@ function setup() {
     ? officeDrawing($('canvas', drawing), motionPreference)
     : shopSequence($('svg', drawing), kind === 'retail');
   const durations = {
-    retail: [2050, 2180, 1500, 2650, 1840, 1720],
+    retail: [2050, 2180, 2900, 2650, 1840, 1720], // 03 zpomaleno na přání Ondřeje (původně 1500 ms)
     demolition: [1840, 1580, 1750, 1050, 1560, 1860],
   };
   let t = times[0];
