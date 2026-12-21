@@ -68,7 +68,7 @@ const pl: Dictionary = {
     ],
     [
       "Tworzymy nowe biura, powiększamy dotychczasowe lub dostosowujemy je do potrzeb mniejszego zespołu.",
-      "Zajmujemy się ściankami działowymi, podłogami, sufitami podwieszanymi, instalacjami, oświetleniem, meblami i wyposażeniem wnętrz.",
+      "Zajmujemy się ściankami działowymi, podłogami, sufitami podwieszanymi, instalacjami i oświetleniem – łącznie z akustyką i wyciszeniem sal konferencyjnych.",
       {
         "text": "Na życzenie przygotujemy biuro w najdrobniejszych szczegółach.",
         "emphasis": "Od pierwszej ścianki po ostatni kwiat."

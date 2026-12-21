@@ -68,7 +68,7 @@ const sv: Dictionary = {
     ],
     [
       "Vi bygger nya kontor, utökar era befintliga lokaler eller anpassar dem för en mindre personalstyrka.",
-      "Vi tar hand om mellanväggar, golv, undertak, tekniska installationer, belysning, möbler och inredning.",
+      "Vi tar hand om mellanväggar, golv, undertak, tekniska installationer och belysning – inklusive akustik och ljudisolering av mötesrum.",
       {
         "text": "Om ni vill gör vi kontoret inflyttningsklart in i minsta detalj.",
         "emphasis": "Från första mellanväggen till sista blomman."

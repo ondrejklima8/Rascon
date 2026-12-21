@@ -68,7 +68,7 @@ const en: Dictionary = {
     ],
     [
       "We build new offices, expand existing ones or adapt them for a smaller team.",
-      "We take care of partitions, flooring, suspended ceilings, building services, lighting, furniture and fittings.",
+      "We take care of partitions, flooring, suspended ceilings, building services and lighting – including acoustics and soundproofing for meeting rooms.",
       {
         "text": "If you’d like, we can get your offices ready down to the last detail.",
         "emphasis": "From the first partition to the last flower."
