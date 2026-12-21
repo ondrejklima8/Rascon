@@ -27,9 +27,8 @@ const pl: Dictionary = {
       "z obu stron"
     ],
     "text": [
-      "Przez wiele lat pracowaliśmy bezpośrednio po stronie inwestora. W sieciach handlowych odpowiadaliśmy za budowę, remonty i codzienne funkcjonowanie sklepów. Wiemy, z czym wiąże się przygotowanie projektu, zatwierdzanie inwestycji, pilnowanie budżetu i odpowiedzialność za otwarcie w terminie.",
-      "U wykonawców zawsze najbardziej ceniliśmy otwartą komunikację, rzetelność i umiejętność znalezienia rozwiązania, gdy coś nie szło zgodnie z planem. Tak samo dziś pracujemy z wami.",
-      "Chętnie podejmujemy się wymagających projektów, ale znamy swoje możliwości. Jeśli czegoś nie jesteśmy w stanie zrealizować, powiemy wam o tym otwarcie już na samym początku. Zależy nam na tym, żebyście wrócili do nas także następnym razem."
+      "Przez długi czas byliśmy po stronie inwestora i kierowaliśmy budową oraz prowadzeniem sklepów. Dziś mamy takie samo doświadczenie po stronie wykonawcy – dzięki dziesiątkom zrealizowanych projektów w całych Czechach wiemy, jak bezpiecznie i na czas doprowadzić budowę do końca.",
+      "Właśnie dlatego potrafimy myśleć tak jak Państwo i szybko złapać wspólny język. Przewidujemy problemy, zanim się pojawią, i wychodzimy im naprzeciw – od pierwszej oceny zakresu i ryzyk aż po przekazanie. Jeśli coś przekracza nasze zwykłe możliwości, nie owijamy w bawełnę: mówimy o tym od razu na początku i w razie potrzeby angażujemy sprawdzonych podwykonawców i partnerów z branży."
     ]
   },
   "stats": [

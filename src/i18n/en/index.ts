@@ -27,9 +27,8 @@ const en: Dictionary = {
       "of a building project"
     ],
     "text": [
-      "For many years, we worked directly on the client side. At retail chains, we were responsible for building new stores, refurbishing existing ones and running them day to day. We know what it takes to prepare a project, get an investment approved, keep to a budget and be accountable for opening on time.",
-      "What we always valued most in our contractors was open communication, reliability and the ability to come up with a solution when something didn’t go to plan. It’s how we work with you today.",
-      "We’re happy to take on demanding projects, but we know our limits. If there’s something we can’t deliver, we’ll tell you plainly at the very start. We want you to come back to us next time, too."
+      "For many years we sat on the client's side, managing the construction and operation of stores. Today we have the same experience from the contractor's side – with dozens of completed projects across the country, we know how to bring a build to completion safely and on time.",
+      "That is exactly why we can think the way you do and get on the same wavelength. We anticipate problems before they arise and tackle them head-on – from the first assessment of scope and risks right through to handover. If something is beyond our usual capacity, we don't beat around the bush: we tell you right at the start and, if needed, bring in proven subcontractors and industry partners."
     ]
   },
   "stats": [
