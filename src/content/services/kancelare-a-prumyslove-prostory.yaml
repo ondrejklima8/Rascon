@@ -14,19 +14,6 @@ animation: office
 # Čas animace kanceláře (src/scripts/animations/office.js) v sekundách pro fáze 01–06.
 times: [0, 4.52, 8.75, 10.22, 15.48, 19.9]
 heroIllustration: office-section
-story:
-  layout: grid
-  # Central Most je příklad rekonstrukce veřejných toalet (2023), ne průmyslová šatna.
-  # Až budou vlastní fotky z provozu, nahradit je.
-  source:
-    name: "Central Most"
-    url: "https://centralmost.cz/rekonstrukce-central/"
-    year: 2023
-  photos:
-    - { src: assets/central-most/wc-1-400.webp }
-    - { src: assets/central-most/wc-2-400.webp }
-    - { src: assets/central-most/wc-3-400.webp }
-    - { src: assets/central-most/wc-4-400.webp }
 next: retail
 translations:
   cs:
@@ -55,13 +42,6 @@ translations:
         text: "Osadíme recepční pult, pracovní stoly a úložné skříně. V zadní části kanceláře připravíme kuchyňku s posezením."
       - title: "Poslední detaily"
         text: "Vyzkoušíme osvětlení nad stoly a nastavíme žaluzie. Pokud si přejete, připravíme vám kanceláře do posledního detailu. Od první příčky po poslední květinu."
-    story:
-      label: "Zázemí zaměstnanců"
-      title: "Kde se lidé převléknou během rekonstrukce?"
-      text:
-        - "Při úpravě šaten se nejdřív ptáme, kolik lidí se střídá na směnách a které sprchy a toalety musí zůstat přístupné. Podle toho s vámi rozdělíme práci na etapy."
-        - "Když se mění dispozice, často se musí posunout i přívody vody, odpady a odvětrání. Postaráme se o ně společně s obklady, dlažbou a osazením vybavení."
-      captions: ["Rekonstrukce veřejných toalet"]
     faq:
       - question: "Můžeme si nechat část nábytku?"
         answer: "Ano. Při prohlídce se domluvíme, co chcete zachovat. Vybavení můžeme rozebrat a přestěhovat do nových prostor."
@@ -102,13 +82,6 @@ translations:
         text: "We install the reception desk, workstations and storage cabinets. At the back of the office we fit out a kitchenette with seating."
       - title: "Final details"
         text: "We test the lighting above the desks and adjust the blinds. If you wish, we will get the offices ready down to the last detail. From the first partition to the last plant."
-    story:
-      label: "Staff facilities"
-      title: "Where do people change during the refurbishment?"
-      text:
-        - "When we refurbish changing rooms, we first ask how many people work each shift and which showers and toilets must stay available. Based on that, we split the work into stages with you."
-        - "When the layout changes, water supply, drainage and extract ventilation often have to move too. We take care of them along with the wall and floor tiling and installing the fittings."
-      captions: ["Refurbishment of public toilets"]
     faq:
       - question: "Can we keep some of the furniture?"
         answer: "Yes. During the site visit we agree on what you want to keep. We can dismantle the furniture and move it to the new space."
@@ -149,13 +122,6 @@ translations:
         text: "Wir montieren Empfangstheke, Arbeitstische und Schränke. Im hinteren Teil des Büros richten wir eine Teeküche mit Sitzecke ein."
       - title: "Letzte Details"
         text: "Wir testen die Beleuchtung über den Tischen und stellen die Jalousien ein. Auf Wunsch bereiten wir die Büros bis ins letzte Detail vor. Von der ersten Trennwand bis zur letzten Pflanze."
-    story:
-      label: "Sozialräume"
-      title: "Wo ziehen sich die Leute während der Sanierung um?"
-      text:
-        - "Bei der Sanierung von Umkleiden fragen wir zuerst, wie viele Menschen pro Schicht arbeiten und welche Duschen und Toiletten zugänglich bleiben müssen. Danach teilen wir die Arbeiten mit Ihnen in Abschnitte auf."
-        - "Ändert sich der Grundriss, müssen oft auch Wasserzuleitungen, Abwasser und Entlüftung verlegt werden. Darum kümmern wir uns zusammen mit Fliesen, Bodenbelag und der Montage der Ausstattung."
-      captions: ["Sanierung öffentlicher Toiletten"]
     faq:
       - question: "Können wir einen Teil der Möbel behalten?"
         answer: "Ja. Bei der Begehung besprechen wir, was Sie behalten möchten. Die Möbel können wir abbauen und in die neuen Räume bringen."
@@ -196,13 +162,6 @@ translations:
         text: "Beépítjük a recepciós pultot, a munkaasztalokat és a tárolószekrényeket. Az iroda hátsó részében teakonyhát alakítunk ki ülőhelyekkel."
       - title: "Utolsó részletek"
         text: "Kipróbáljuk az asztalok feletti világítást és beállítjuk a redőnyöket. Ha szeretné, az irodát az utolsó részletig előkészítjük. Az első válaszfaltól az utolsó virágig."
-    story:
-      label: "Dolgozói kiszolgáló helyiségek"
-      title: "Hol öltöznek át az emberek a felújítás alatt?"
-      text:
-        - "Az öltözők felújításánál először azt kérdezzük meg, hányan dolgoznak egy műszakban, és mely zuhanyzóknak és mosdóknak kell használhatónak maradniuk. Ennek alapján Önnel együtt szakaszokra bontjuk a munkát."
-        - "Ha változik az alaprajz, gyakran a vízvezetéket, a lefolyót és a szellőzést is át kell helyezni. Ezekről a burkolással és a berendezések beépítésével együtt gondoskodunk."
-      captions: ["Nyilvános mosdók felújítása"]
     faq:
       - question: "Megtarthatjuk a bútorok egy részét?"
         answer: "Igen. A bejáráskor megbeszéljük, mit szeretne megtartani. A berendezést szétszedhetjük és átköltöztethetjük az új helyre."
@@ -243,13 +202,6 @@ translations:
         text: "Zamontujemy ladę recepcji, biurka i szafy. W tylnej części biura przygotujemy aneks kuchenny z miejscem do siedzenia."
       - title: "Ostatnie szczegóły"
         text: "Sprawdzimy oświetlenie nad biurkami i wyregulujemy żaluzje. Jeśli chcecie, przygotujemy biuro do ostatniego szczegółu. Od pierwszej ścianki po ostatni kwiat."
-    story:
-      label: "Zaplecze dla pracowników"
-      title: "Gdzie ludzie się przebiorą w czasie remontu?"
-      text:
-        - "Przy remoncie szatni najpierw pytamy, ile osób pracuje na jednej zmianie i które prysznice oraz toalety muszą pozostać dostępne. Na tej podstawie dzielimy z Wami prace na etapy."
-        - "Gdy zmienia się układ pomieszczeń, często trzeba przenieść także doprowadzenie wody, kanalizację i wentylację wyciągową. Zajmiemy się nimi razem z płytkami, posadzką i montażem wyposażenia."
-      captions: ["Remont toalet publicznych"]
     faq:
       - question: "Czy możemy zachować część mebli?"
         answer: "Tak. Podczas wizji lokalnej ustalimy, co chcecie zachować. Meble możemy zdemontować i przewieźć do nowych pomieszczeń."
@@ -290,13 +242,6 @@ translations:
         text: "Vi monterar receptionsdisk, skrivbord och förvaringsskåp. Längst bak på kontoret inreder vi ett pentry med sittplatser."
       - title: "Sista detaljerna"
         text: "Vi provar belysningen över skrivborden och ställer in persiennerna. Om ni vill gör vi kontoret klart in i minsta detalj. Från första väggen till sista blomman."
-    story:
-      label: "Personalutrymmen"
-      title: "Var byter personalen om under renoveringen?"
-      text:
-        - "När vi renoverar omklädningsrum frågar vi först hur många som arbetar per skift och vilka duschar och toaletter som måste vara tillgängliga. Utifrån det delar vi upp arbetet i etapper tillsammans med er."
-        - "När planlösningen ändras måste ofta även vattenledningar, avlopp och frånluft flyttas. Det tar vi hand om tillsammans med kakel, klinker och montering av inredningen."
-      captions: ["Renovering av offentliga toaletter"]
     faq:
       - question: "Kan vi behålla en del av möblerna?"
         answer: "Ja. Vid besiktningen kommer vi överens om vad ni vill behålla. Vi kan demontera inredningen och flytta den till de nya lokalerna."
