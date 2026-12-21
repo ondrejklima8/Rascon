@@ -5,7 +5,7 @@
 // Rozvržení stránky se během úvodu nemění: galerie má od začátku konečnou výšku,
 // krémový kryt s výkresem ji jen dočasně překrývá (src/styles/14-mobile-intro.css).
 // Úvod spouští třída html.hero-build z BaseLayout.astro. Při prvním posunu, ovládání
-// galerie, změně šířky nebo omezení pohybu skončí a zůstane konečný stav.
+// galerie (plynule), změně šířky nebo omezení pohybu skončí. Při posunu stránky doběhne sám.
 import { motionPreference } from '../core/motion.js';
 import { SCENE_LENGTH } from './assembly.js';
 
@@ -46,13 +46,42 @@ export function heroIntro({ model, svg, narrow, onEnd }) {
   let frame = 0, ended = false, t0 = performance.now(), coverHeight = 0;
 
   const events = [
-    [window, 'scroll', () => { if (Math.abs(scrollY - startY) > 2) end(); }],
-    [window, 'wheel', end], [window, 'touchmove', end], [window, 'keydown', end],
+    // Posun stránky úvod nepřeruší: doběhne sám, rozvržení se nemění, takže nic neposkočí.
     [window, 'pagehide', end],
     [document, 'visibilitychange', () => { if (document.hidden) end(); }],
-    [document.querySelector('.showcase'), 'pointerdown', end],
-    [cover, 'pointerdown', end],
+    [document.querySelector('.showcase'), 'pointerdown', settle],
+    [cover, 'pointerdown', settle],
   ];
+  // Návštěvník začal ovládat galerii: výkres zmizí a fotka plynule
+  // doklouže pod slogan (0,55 s). Stránka se přitom neposouvá, dotyky nic neblokuje.
+  let settling = false;
+  function settle() {
+    if (ended || settling) return;
+    settling = true;
+    cancelAnimationFrame(frame);
+    for (const [target, type, fn] of events) target && target.removeEventListener(type, fn);
+    const from = cover.getBoundingClientRect().height;
+    const lineFrom = line.getBoundingClientRect();
+    const shell = hero.getBoundingClientRect();
+    const left0 = lineFrom.left - shell.left, right0 = left0 + lineFrom.width;
+    const begin = performance.now();
+    const out = x => 1 - (1 - clamp(x)) ** 3;
+    function glide() {
+      if (ended) return;
+      const k = (performance.now() - begin) / 550;
+      if (k >= 1) { end(); return; }
+      button.style.opacity = String(1 - smooth(k / .35));
+      const grow = out(k / .4), width = hero.getBoundingClientRect().width;
+      line.style.left = (left0 * (1 - grow)).toFixed(1) + 'px';
+      line.style.width = (right0 + (width - right0) * grow - left0 * (1 - grow)).toFixed(1) + 'px';
+      line.style.opacity = '1';
+      const rest = from * (1 - out(k));
+      cover.style.height = rest.toFixed(1) + 'px';
+      stage.style.setProperty('--drop', rest.toFixed(1) + 'px');
+      frame = requestAnimationFrame(glide);
+    }
+    frame = requestAnimationFrame(glide);
+  }
   function end() {
     if (ended) return;
     ended = true;
@@ -66,6 +95,7 @@ export function heroIntro({ model, svg, narrow, onEnd }) {
     if (stage) stage.style.removeProperty('--drop');
     if (line) line.removeAttribute('style');
     button.style.clipPath = '';
+    button.style.opacity = '';
     model.still();
     if (onEnd) onEnd();
   }
