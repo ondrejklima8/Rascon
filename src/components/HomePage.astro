@@ -32,7 +32,7 @@ const assetUrl = (p: string) => absolute(asset(p), Astro.site);
 const rootUrl = absolute(page(''), Astro.site);
 const jsonLd = [organizationLd(t, locale, rootUrl, assetUrl), websiteLd(rootUrl, homeUrl, locale)];
 ---
-<BaseLayout locale={locale} title={meta.title} description={meta.description} alternates={alternates} jsonLd={jsonLd} intro>
+<BaseLayout locale={locale} title={meta.title} description={meta.description} image={`assets/og-rascon-${locale}.jpg`} imageAlt={`RASCON Construction · ${t.title} ${t.words[0]}`} alternates={alternates} jsonLd={jsonLd} intro>
 <a href="#obsah" class="skip">{t.ui[0]}</a>
 <IntroScreen />
 <Header t={t} locale={locale} />
