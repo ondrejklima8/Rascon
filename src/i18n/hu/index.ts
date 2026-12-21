@@ -27,9 +27,8 @@ const hu: Dictionary = {
       "oldalát ismerjük"
     ],
     "text": [
-      "Hosszú éveken át közvetlenül a beruházói oldalon dolgoztunk. Kiskereskedelmi láncoknál mi feleltünk az üzletek építéséért, felújításáért és napi működéséért. Tudjuk, mit jelent egy projekt előkészítése, a beruházások jóváhagyása, a költségvetés betartása és a felelősség a határidőre történő nyitásért.",
-      "A kivitelezőknél mindig is a nyílt kommunikációt, a megbízhatóságot és azt értékeltük a legjobban, ha meg tudták találni a megoldást, amikor valami nem a terv szerint alakult. Ma mi is így dolgozunk Önnel.",
-      "Szívesen vállalunk nagy kihívást jelentő projekteket, de ismerjük a lehetőségeinket. Ha valamit nem tudunk teljesíteni, azt már az elején őszintén megmondjuk. Fontos számunkra, hogy legközelebb is hozzánk forduljon."
+      "Sokáig a beruházói oldalon dolgoztunk, és üzletek építését és üzemeltetését irányítottuk. Ma ugyanilyen tapasztalatunk van a kivitelezői oldalról is – országszerte több tucat befejezett projekttel a hátunk mögött tudjuk, hogyan lehet egy építkezést biztonságosan és határidőre célba juttatni.",
+      "Éppen ezért tudunk úgy gondolkodni, mint Ön, és egy hullámhosszra kerülni. A problémákat előre látjuk, mielőtt bekövetkeznének, és elébük megyünk – a terjedelem és a kockázatok első felmérésétől egészen az átadásig. Ha valami meghaladja a szokásos kapacitásunkat, nem kertelünk: már az elején megmondjuk, és szükség esetén bevonjuk bevált alvállalkozóinkat és szakmai partnereinket."
     ]
   },
   "stats": [

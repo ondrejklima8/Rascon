@@ -30,9 +30,8 @@ const cs = {
       "z obou stran"
     ],
     "text": [
-      "Dlouhá léta jsme pracovali přímo na straně investora. V obchodních řetězcích jsme měli na starosti výstavbu, rekonstrukce i každodenní provoz prodejen. Víme, co obnáší příprava projektu, schvalování investic, hlídání rozpočtu i odpovědnost za včasné otevření.",
-      "Na dodavatelích jsme vždy oceňovali především otevřené jednání, spolehlivost a schopnost přijít s řešením, když něco nešlo podle plánu. Stejně dnes přistupujeme i k vám.",
-      "Do náročných projektů se pouštíme rádi, ale známe své možnosti. Pokud něco nedokážeme splnit, řekneme vám to na rovinu hned na začátku. Záleží nám na tom, abyste se na nás obrátili i příště."
+      "Dlouho jsme seděli na straně investora a řídili výstavbu i provoz prodejen. Dnes máme stejné zkušenosti i z realizační strany – s desítkami dokončených zakázek po celé republice víme, jak stavbu bezpečně a včas dovést do cíle.",
+      "Právě proto dokážeme přemýšlet jako vy a naladit se na vaši notu. Předvídáme problémy dřív, než nastanou, a jdeme jim naproti – od prvního posouzení rozsahu a rizik až po předání. Pokud je něco nad naše běžné kapacity, nemlžíme: řekneme vám to hned na začátku a v případě potřeby zapojíme osvědčené subdodavatele a partnery z oboru."
     ]
   },
   "stats": [

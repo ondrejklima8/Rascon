@@ -27,9 +27,8 @@ const sv: Dictionary = {
       "från båda sidor"
     ],
     "text": [
-      "Under många år arbetade vi direkt på beställarsidan. Hos butikskedjor ansvarade vi för nybyggnation, renoveringar och den dagliga driften av butikerna. Vi vet vad det innebär att förbereda ett projekt, få investeringar godkända, hålla budgeten och ansvara för att butiken öppnar i tid.",
-      "Hos entreprenörer har vi alltid uppskattat öppen kommunikation, pålitlighet och förmågan att hitta en lösning när något inte gick som planerat. Det är så vi arbetar med er i dag.",
-      "Vi tar oss gärna an krävande projekt, men vi känner till våra begränsningar. Om det är något vi inte kan leverera säger vi det rakt ut redan från början. Det är viktigt för oss att ni vänder er till oss även nästa gång."
+      "Länge satt vi på beställarsidan och ledde byggnation och drift av butiker. I dag har vi samma erfarenhet från entreprenörssidan – med dussintals genomförda projekt i hela Tjeckien vet vi hur man tar ett bygge säkert och i tid hela vägen i mål.",
+      "Just därför kan vi tänka som ni och hamna på samma våglängd. Vi förutser problem innan de uppstår och möter dem direkt – från den första bedömningen av omfattning och risker ända fram till överlämningen. Om något går utöver vår vanliga kapacitet säger vi det rakt ut redan från början och tar vid behov in beprövade underentreprenörer och branschpartner."
     ]
   },
   "stats": [

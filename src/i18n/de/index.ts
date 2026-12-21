@@ -27,9 +27,8 @@ const de: Dictionary = {
       "eines Bauprojekts"
     ],
     "text": [
-      "Viele Jahre lang haben wir direkt auf der Bauherrenseite gearbeitet. Bei Einzelhandelsketten waren wir für den Bau, die Modernisierung und den täglichen Betrieb von Filialen verantwortlich. Wir wissen, was die Vorbereitung eines Projekts, die Freigabe von Investitionen, die Kontrolle des Budgets und die Verantwortung für eine pünktliche Eröffnung bedeuten.",
-      "An Auftragnehmern haben wir immer vor allem offene Kommunikation, Zuverlässigkeit und die Fähigkeit geschätzt, eine Lösung zu finden, wenn etwas nicht nach Plan lief. Genauso arbeiten wir heute mit Ihnen.",
-      "Anspruchsvolle Projekte nehmen wir gern an, aber wir kennen unsere Grenzen. Wenn wir etwas nicht leisten können, sagen wir es Ihnen gleich zu Beginn offen. Uns ist wichtig, dass Sie sich auch beim nächsten Mal wieder an uns wenden."
+      "Lange Zeit standen wir auf der Seite des Bauherrn und verantworteten Bau und Betrieb von Filialen. Heute haben wir dieselbe Erfahrung auch auf der ausführenden Seite – mit Dutzenden abgeschlossenen Projekten in ganz Tschechien wissen wir, wie man ein Bauvorhaben sicher und termingerecht ans Ziel bringt.",
+      "Genau deshalb können wir denken wie Sie und sind schnell auf einer Wellenlänge. Wir erkennen Probleme, bevor sie entstehen, und gehen sie aktiv an – von der ersten Einschätzung von Umfang und Risiken bis zur Übergabe. Wenn etwas über unsere üblichen Kapazitäten hinausgeht, reden wir nicht drum herum: Wir sagen es Ihnen gleich zu Beginn und ziehen bei Bedarf bewährte Nachunternehmer und Partner aus der Branche hinzu."
     ]
   },
   "stats": [
