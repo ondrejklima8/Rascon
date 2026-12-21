@@ -121,7 +121,7 @@ const sv: Dictionary = {
     "intersport": {
       "type": "Två lokaler blev en butik",
       "location": "Galerie Teplice",
-      "text": "Vi återställde två butikslokaler till Shell & Core och rev mellanväggarna för att skapa en större butik. Vi byggde golv och personalutrymmen och installerade vattenledningar, ventilation och elcentral. Vi monterade ner inredningen i den gamla butiken och flyttade den två våningar ner till den nya."
+      "text": "Vi återställde två intilliggande butikslokaler till Shell & Core och slog ihop dem till en butik. Vi rev mellanväggen, göt ett nytt golv och installerade de tekniska systemen. Vi monterade ner inredningen i den gamla butiken och flyttade den två våningar ner till den nya."
     },
     "centralMost": {
       "type": "Renovering av toaletter",
@@ -234,7 +234,7 @@ const sv: Dictionary = {
       "Mer om tjänsten"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Totalentreprenör för butiker och kontor", "description": "Vi bygger och bygger om butiker, kontor och industrilokaler i hela Tjeckien. Vi tar hand om hela projektet eller enskilda etapper."}
+  "homeSeo": {"title": "RASCON Construction | Totalentreprenör för nybyggnad och ombyggnad av butiker och kontor", "description": "Vi bygger och bygger om butiker, kontor och industrilokaler i hela Tjeckien. Vi tar hand om hela projektet eller enskilda etapper."}
 };
 
 export default sv;

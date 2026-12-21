@@ -121,7 +121,7 @@ const en: Dictionary = {
     "intersport": {
       "type": "Joining two retail units",
       "location": "Galerie Teplice",
-      "text": "We stripped two retail units back to shell and core and removed the partitions to create one larger store. We built the floors and staff facilities and installed the water lines, ventilation and electrical distribution board. We dismantled the furniture in the old store and moved it down two floors to the new one."
+      "text": "We stripped two neighbouring retail units back to shell and core and joined them into one store. We knocked down the partition, poured a new floor and installed the building services. We dismantled the furniture in the old store and moved it down two floors to the new one."
     },
     "centralMost": {
       "type": "Restroom refurbishment",
@@ -234,7 +234,7 @@ const en: Dictionary = {
       "More about this service"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | General contractor for retail stores and offices", "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages."}
+  "homeSeo": {"title": "RASCON Construction | General contractor for building and refitting retail stores and offices", "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages."}
 };
 
 export default en;

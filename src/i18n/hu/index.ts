@@ -121,7 +121,7 @@ const hu: Dictionary = {
     "intersport": {
       "type": "Két üzlethelyiség összenyitása",
       "location": "Galerie Teplice",
-      "text": "Két üzlethelyiséget bontottunk vissza Shell & Core állapotig, majd a válaszfalak elbontásával egy nagyobb üzletet alakítottunk ki. Elkészítettük a padlókat és a kiszolgálóhelyiségeket, kiépítettük a vízvezetékeket és a szellőzést, valamint beszereltük az elektromos elosztószekrényt. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
+      "text": "Két szomszédos üzlethelyiséget Shell & Core állapotba állítottunk vissza, és egy üzletté nyitottuk össze. Elbontottuk a válaszfalat, új padlót öntöttünk, és kiépítettük a műszaki rendszereket. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
     },
     "centralMost": {
       "type": "Mosdók felújítása",
@@ -234,7 +234,7 @@ const hu: Dictionary = {
       "Bővebben a szolgáltatásról"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generálkivitelező üzletekhez és irodákhoz", "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk."}
+  "homeSeo": {"title": "RASCON Construction | Generálkivitelező üzletek és irodák építéséhez és felújításához", "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk."}
 };
 
 export default hu;

@@ -126,7 +126,7 @@ const cs = {
     "intersport": {
       "type": "Propojení dvou jednotek",
       "location": "Galerie Teplice",
-      "text": "Dvě obchodní jednotky jsme uvedli do stavu Shell & Core. Vybourali jsme příčky a oba prostory spojili v jednu větší prodejnu. Zhotovili jsme podlahy i zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč. Nábytek jsme demontovali v původní prodejně a přestěhovali o dvě patra níž do nové."
+      "text": "Dvě sousední obchodní jednotky jsme uvedli do stavu Shell & Core a propojili je v jednu prodejnu. Vybourali jsme příčku, vylili novou podlahu a instalovali technické rozvody. Nábytek jsme rozebrali v původní prodejně a přestěhovali o dvě patra níž do nové."
     },
     "centralMost": {
       "type": "Rekonstrukce toalet",
@@ -239,7 +239,7 @@ const cs = {
       "Více o službě"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generální dodavatel prodejen a kanceláří", "description": "Stavíme a přestavujeme prodejny, kanceláře a průmyslové prostory po celé ČR. Zajistíme celou realizaci i jednotlivé etapy."}
+  "homeSeo": {"title": "RASCON Construction | Generální dodavatel pro výstavbu a rekonstrukce prodejen a kanceláří", "description": "Stavíme a přestavujeme prodejny, kanceláře a průmyslové prostory po celé ČR. Zajistíme celou realizaci i jednotlivé etapy."}
 };
 
 export default cs;

@@ -24,7 +24,8 @@ export interface HomeProject {
 }
 
 export const homeProjects: HomeProject[] = [
-  { id: 'intersport', index: 4, client: 'INTERSPORT', kind: 'rascon', photos: 1 },
+  // 596 m² = celková plocha nové prodejny (zaokrouhleno), ne prodejní plocha (Ondřej 2026-12-21).
+  { id: 'intersport', index: 4, client: 'INTERSPORT', kind: 'rascon', area: 596, photos: 1 },
   { id: 'lagardere', index: 2, client: 'Lagardère', kind: 'rascon', photos: 1 },
   { id: 'hamleys', index: 3, client: 'Hamleys', kind: 'rascon', photos: 1 },
   { id: 'hervis', index: 1, client: 'Hervis', kind: 'rascon', photos: 1 },

@@ -72,8 +72,8 @@ translations:
       label: "INTERSPORT · Galerie Teplice"
       title: "Dvě jednotky. Jedna prodejna."
       text:
-        - "Vpravo na první fotce ještě stojí příčka mezi dvěma obchodními jednotkami. Odstranili jsme původní dlažbu, vybourali příčku a vylili novou podlahu. Pro větší prodejnu jsme vybudovali zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč."
-        - "Nábytek jsme rozebrali v původní prodejně INTERSPORTU a přestěhovali o dvě patra níž."
+        - "Vpravo na první fotce ještě stojí příčka mezi dvěma sousedními jednotkami. Odstranili jsme původní dlažbu, vybourali příčku a vylili novou podlahu. Vznikl tak prostor pro novou prodejnu INTERSPORT o celkové ploše 596 m²."
+        - "Nábytek jsme rozebrali v původní prodejně a přestěhovali ho do nové."
       captions: ["Odstraňování původní dlažby", "Po vybourání příčky a vylití podlahy"]
       link: "Příběh přestavby"
     faq:
@@ -113,8 +113,8 @@ translations:
       label: "INTERSPORT · Galerie Teplice"
       title: "Two units. One store."
       text:
-        - "In the first photo, the partition between two retail units is still standing on the right. We removed the old floor tiles, knocked down the partition and poured a new floor. For the larger store we built staff facilities and installed water lines, ventilation and an electrical distribution board."
-        - "We dismantled the furniture in INTERSPORT's original store and moved it down two floors."
+        - "In the first photo, the partition between two neighbouring units is still standing on the right. We removed the old floor tiles, knocked down the partition and poured a new floor. This made room for a new INTERSPORT store with a total floor area of 596 m²."
+        - "We dismantled the furniture in the original store and moved it to the new one."
       captions: ["Removing the original floor tiles", "After the partition came down and the new floor was poured"]
       link: "The full story"
     faq:
@@ -154,8 +154,8 @@ translations:
       label: "INTERSPORT · Galerie Teplice"
       title: "Zwei Einheiten. Ein Geschäft."
       text:
-        - "Auf dem ersten Foto steht rechts noch die Trennwand zwischen zwei Ladeneinheiten. Wir haben die alten Fliesen entfernt, die Wand abgebrochen und einen neuen Boden gegossen. Für das größere Geschäft haben wir Nebenräume gebaut sowie Wasserleitungen, Lüftung und eine elektrische Verteilung installiert."
-        - "Die Möbel haben wir in der bisherigen INTERSPORT-Filiale abgebaut und zwei Etagen tiefer gebracht."
+        - "Auf dem ersten Foto steht rechts noch die Trennwand zwischen zwei benachbarten Einheiten. Wir haben die alten Fliesen entfernt, die Wand abgebrochen und einen neuen Boden gegossen. So entstand Platz für eine neue INTERSPORT-Filiale mit einer Gesamtfläche von 596 m²."
+        - "Die Möbel haben wir in der bisherigen Filiale abgebaut und in die neue gebracht."
       captions: ["Entfernen der alten Fliesen", "Nach dem Abbruch der Trennwand und dem Gießen des Bodens"]
       link: "Die ganze Geschichte"
     faq:
@@ -195,8 +195,8 @@ translations:
       label: "INTERSPORT · Galerie Teplice"
       title: "Két egység. Egy üzlet."
       text:
-        - "Az első fotón jobbra még áll a két üzlethelyiséget elválasztó fal. Felszedtük a régi burkolatot, elbontottuk a falat és új padlót öntöttünk. A nagyobb üzlethez kiszolgáló helyiségeket építettünk, valamint víz- és szellőzőhálózatot és elosztószekrényt szereltünk fel."
-        - "A bútorokat az INTERSPORT korábbi üzletében szereltük szét, és két emelettel lejjebb költöztettük."
+        - "Az első fotón jobbra még áll a két szomszédos egységet elválasztó fal. Felszedtük a régi burkolatot, elbontottuk a falat, és új padlót öntöttünk. Így jött létre a hely egy új, 596 m² összterületű INTERSPORT üzlet számára."
+        - "A bútorokat a korábbi üzletben szereltük szét, és átköltöztettük az újba."
       captions: ["A régi burkolat felszedése", "A válaszfal elbontása és a padló kiöntése után"]
       link: "Az átépítés története"
     faq:
@@ -236,8 +236,8 @@ translations:
       label: "INTERSPORT · Galerie Teplice"
       title: "Dwa lokale. Jeden sklep."
       text:
-        - "Na pierwszym zdjęciu po prawej stronie stoi jeszcze ścianka między dwoma lokalami handlowymi. Usunęliśmy starą posadzkę, wyburzyliśmy ściankę i wylaliśmy nową podłogę. Dla większego sklepu zbudowaliśmy zaplecze oraz wykonaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną."
-        - "Meble rozebraliśmy w dotychczasowym sklepie INTERSPORT i przenieśliśmy dwa piętra niżej."
+        - "Na pierwszym zdjęciu po prawej stronie stoi jeszcze ścianka między dwoma sąsiednimi lokalami. Usunęliśmy starą posadzkę, wyburzyliśmy ściankę i wylaliśmy nową podłogę. Tak powstało miejsce na nowy sklep INTERSPORT o łącznej powierzchni 596 m²."
+        - "Meble rozebraliśmy w dotychczasowym sklepie i przenieśliśmy je do nowego."
       captions: ["Usuwanie starej posadzki", "Po wyburzeniu ścianki i wylaniu posadzki"]
       link: "Historia przebudowy"
     faq:
@@ -277,8 +277,8 @@ translations:
       label: "INTERSPORT · Galerie Teplice"
       title: "Två lokaler. En butik."
       text:
-        - "På det första fotot står mellanväggen mellan två butikslokaler fortfarande kvar till höger. Vi tog bort de gamla golvplattorna, rev väggen och göt ett nytt golv. För den större butiken byggde vi personalutrymmen och installerade vattenledningar, ventilation och en elcentral."
-        - "Inredningen monterade vi ner i INTERSPORTs gamla butik och flyttade två våningar ner."
+        - "På det första fotot står mellanväggen mellan två intilliggande lokaler fortfarande kvar till höger. Vi tog bort de gamla golvplattorna, rev väggen och göt ett nytt golv. Så blev det plats för en ny INTERSPORT-butik med en total yta på 596 m²."
+        - "Inredningen monterade vi ner i den gamla butiken och flyttade till den nya."
       captions: ["De gamla golvplattorna tas bort", "Efter att väggen rivits och golvet gjutits"]
       link: "Hela berättelsen"
     faq:

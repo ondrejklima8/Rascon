@@ -121,7 +121,7 @@ const pl: Dictionary = {
     "intersport": {
       "type": "Połączenie dwóch lokali",
       "location": "Galerie Teplice",
-      "text": "Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
+      "text": "Dwa sąsiednie lokale handlowe doprowadziliśmy do stanu Shell & Core i połączyliśmy w jeden sklep. Wyburzyliśmy ściankę działową, wylaliśmy nową posadzkę i wykonaliśmy instalacje techniczne. Meble ze starego sklepu rozebraliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
     },
     "centralMost": {
       "type": "Remont toalet",
@@ -234,7 +234,7 @@ const pl: Dictionary = {
       "Więcej o usłudze"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generalny wykonawca sklepów i biur", "description": "Budujemy i przebudowujemy sklepy, biura i przestrzenie przemysłowe w całych Czechach. Realizujemy całe inwestycje lub poszczególne etapy."}
+  "homeSeo": {"title": "RASCON Construction | Generalny wykonawca budowy i przebudowy sklepów oraz biur", "description": "Budujemy i przebudowujemy sklepy, biura i przestrzenie przemysłowe w całych Czechach. Realizujemy całe inwestycje lub poszczególne etapy."}
 };
 
 export default pl;

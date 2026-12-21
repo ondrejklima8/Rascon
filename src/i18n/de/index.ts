@@ -121,7 +121,7 @@ const de: Dictionary = {
     "intersport": {
       "type": "Zusammenlegung zweier Ladenflächen",
       "location": "Galerie Teplice",
-      "text": "Wir haben zwei Ladenflächen in den Rohbauzustand (Shell & Core) zurückversetzt und durch den Abbruch der Trennwände zu einer größeren Filiale verbunden. Wir bauten die Böden und Nebenräume aus und installierten Wasserleitungen, Lüftung und Stromverteiler. Die Möbel der alten Filiale demontierten wir und brachten sie zwei Etagen tiefer in die neue."
+      "text": "Zwei benachbarte Ladeneinheiten haben wir in den Zustand Shell & Core gebracht und zu einem Geschäft verbunden. Wir haben die Trennwand abgebrochen, einen neuen Boden gegossen und die Haustechnik installiert. Die Möbel der alten Filiale haben wir abgebaut und zwei Etagen tiefer in die neue gebracht."
     },
     "centralMost": {
       "type": "Sanierung der WC-Anlagen",
@@ -234,7 +234,7 @@ const de: Dictionary = {
       "Mehr zur Leistung"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generalunternehmer für Ladenbau und Büros", "description": "Wir bauen und modernisieren Geschäfte, Büros und Industrieräume in ganz Tschechien. Wir übernehmen das gesamte Projekt oder einzelne Bauabschnitte."}
+  "homeSeo": {"title": "RASCON Construction | Generalunternehmer für Neubau und Umbau von Geschäften und Büros", "description": "Wir bauen und modernisieren Geschäfte, Büros und Industrieräume in ganz Tschechien. Wir übernehmen das gesamte Projekt oder einzelne Bauabschnitte."}
 };
 
 export default de;
