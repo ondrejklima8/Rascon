@@ -68,7 +68,7 @@ const de: Dictionary = {
     ],
     [
       "Wir bauen neue Büros aus, erweitern Ihre bestehenden Räume oder passen sie an ein kleineres Team an.",
-      "Wir kümmern uns um Trennwände, Böden, abgehängte Decken, Haustechnik, Beleuchtung, Möbel und Ausstattung.",
+      "Wir kümmern uns um Trennwände, Böden, abgehängte Decken, Haustechnik und Beleuchtung – einschließlich Akustik und Schallschutz für Besprechungsräume.",
       {
         "text": "Auf Wunsch richten wir Ihre Büros bis ins letzte Detail ein.",
         "emphasis": "Von der ersten Trennwand bis zur letzten Blume."

@@ -71,7 +71,7 @@ const cs = {
     ],
     [
       "Vybudujeme vám kompletně nové kanceláře, rozšíříme ty stávající nebo je přizpůsobíme menšímu týmu.",
-      "Postaráme se o příčky, podlahy, podhledy, technické rozvody, osvětlení, nábytek i vybavení interiéru.",
+      "Postaráme se o příčky, podlahy, podhledy, technické rozvody i osvětlení – včetně akustiky a odhlučnění zasedaček.",
       {
         "text": "Pokud si přejete, připravíme vám kanceláře do posledního detailu.",
         "emphasis": "Od první příčky po poslední květinu."

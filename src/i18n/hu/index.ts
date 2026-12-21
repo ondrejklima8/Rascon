@@ -68,7 +68,7 @@ const hu: Dictionary = {
     ],
     [
       "Új irodákat alakítunk ki, a meglévőket kibővítjük vagy kisebb csapat igényeihez igazítjuk.",
-      "Elkészítjük a válaszfalakat, a padlókat, az álmennyezeteket és a műszaki hálózatokat. A világításról, a bútorokról és a berendezésről is gondoskodunk.",
+      "Elkészítjük a válaszfalakat, a padlókat, az álmennyezeteket, a műszaki hálózatokat és a világítást – a tárgyalók akusztikájával és hangszigetelésével együtt.",
       {
         "text": "Igény szerint az utolsó részletig berendezzük az irodát.",
         "emphasis": "Az első válaszfaltól az utolsó virágig."
