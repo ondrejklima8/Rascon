@@ -76,6 +76,9 @@ scripts/               check-i18n.mjs, test-build.mjs, screenshots.mjs, deploy.s
 
 Novou animaci přidejte jako nový soubor v `src/components/animations/` (+ případně skript v `src/scripts/animations/`) a vložte ji do sekce nebo šablony.
 
+## Mobilní úvod (jen ≤ 720 px)
+Budova se postaví (0–4,2 s), stojí (do 5,7 s), rozebere se (nápis, fasáda, střecha, konstrukce, základy; do 7,5 s) a kóta pod základnou se protáhne přes displej a vyjede s fotkou INTERSPORTU pod slogan (do 7,8 s). Logika `src/scripts/animations/hero-intro.js`, vzhled `src/styles/14-mobile-intro.css`, spouští třída `html.hero-build` z `BaseLayout.astro`. Galerie má od začátku konečnou výšku, krémový kryt ji jen překrývá, takže stránka nikdy neposkočí. Úvod skončí při prvním posunu, ovládání galerie, změně šířky, skryté kartě nebo omezení pohybu a neopakuje se. Bez JavaScriptu a s omezeným pohybem je pod sloganem rovnou fotka. Desktop se nemění.
+
 ## Texty a jazyky
 
 - Texty hlavní stránky: `src/i18n/<jazyk>/index.ts`. Čeština je vzor; každý jazyk musí mít **stejné klíče a stejný počet položek**. `npm run build` to kontroluje a při chybě skončí.

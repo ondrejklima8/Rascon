@@ -6,6 +6,7 @@ import { $, $$ } from './core/dom.js';
 import { projectById } from '../data/projects';
 import { projectCaption, projectText, projectFacts } from '../i18n/projects';
 import { assembly } from './animations/assembly.js';
+import { heroIntro } from './animations/hero-intro.js';
 import { officeDrawing } from './animations/office.js';
 // Preserve v6's two-step transition. Swap text only when the old word is invisible.
 const rotatingWord = document.getElementById('rotating-word');
@@ -280,6 +281,8 @@ function playDrawing(button,models,hero=false){
   function update(){
     cancelAnimationFrame(frame);
     last=null;
+    // Mobilní úvod si výkres budovy přehrává sám (animations/hero-intro.js).
+    if(hero && document.documentElement.classList.contains('hero-build')){describe();return}
     if(reduced() && enabled)models[current].still();
     describe();
     if(visible && !document.hidden && !done && !reduced() && enabled)frame=requestAnimationFrame(tick);
@@ -314,10 +317,14 @@ function playDrawing(button,models,hero=false){
     if(motionPreference.autoplay)models[current].paint(0);
     update();
   });
+  // Po mobilním úvodu zůstane budova hotová (na desktopu i po otočení telefonu).
+  function finish(){cancelAnimationFrame(frame);done=true;models[current].still();describe()}
   models[0].paint(0);update();
-  return {choose,describe};
+  return {choose,describe,finish};
 }
-const pavilionMotion=playDrawing($('.model'),[assembly($('.model svg'),-1)],true);
+const heroModel=assembly($('.model svg'),-1);
+const pavilionMotion=playDrawing($('.model'),[heroModel],true);
+heroIntro({model:heroModel,svg:$('.model svg'),narrow,onEnd:pavilionMotion.finish});
 const sketches = $$('.sketch');
 const roomMotion=playDrawing($('.machine'),sketches.map((scene,i)=>
   scene.matches('canvas.office') ? officeDrawing(scene,motionPreference) : assembly(scene,i)

@@ -17,7 +17,7 @@ export const motionPreference=(()=>{
    state.gentle=gentle;
    state.autoplay=!disabled;
    root.dataset.motion=next;
-   if(disabled||system.matches)root.classList.remove('intro');
+   if(disabled||system.matches)root.classList.remove('intro','hero-build');
    if(previous && previous!==next)state.dispatchEvent(new Event('change'));
  }
  sync();
