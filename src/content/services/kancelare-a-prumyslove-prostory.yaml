@@ -19,8 +19,8 @@ translations:
   cs:
     title: "Kanceláře a průmyslové prostory"
     heading: ["Od první příčky", "po poslední květinu."]
-    lead: "Vybudujeme vám nové kanceláře, rozšíříme ty stávající nebo je přizpůsobíme menšímu týmu."
-    intro: "V průmyslových provozech rekonstruujeme také šatny, sociální zařízení a zázemí zaměstnanců."
+    lead: "Vybudujeme vám nové kanceláře, upravíme ty stávající i zázemí v průmyslových provozech."
+    intro: "Ať jde o kanceláře na klíč, šatny nebo sociální zařízení, zajistíme všechny profese pod jednou střechou."
     heroAlt: "Řez pracovištěm s kanceláří, kuchyňkou a šatnou ve výrobní hale"
     heroCaption: "Kanceláře a zázemí v hale · ilustrační řez"
     agreement:
@@ -59,8 +59,8 @@ translations:
   en:
     title: "Offices and industrial premises"
     heading: ["From the first partition", "to the last plant."]
-    lead: "We build new offices, expand existing ones or adapt them for a smaller team."
-    intro: "On industrial sites we also refurbish changing rooms, washrooms and staff facilities."
+    lead: "We build new offices for you and upgrade existing ones, as well as staff facilities on industrial sites."
+    intro: "Whether it is turnkey offices, changing rooms or washrooms, we handle all trades under one roof."
     heroAlt: "Section through a workplace with an office, kitchenette and changing room inside a production hall"
     heroCaption: "Offices and staff facilities in a hall · illustrative section"
     agreement:
@@ -99,8 +99,8 @@ translations:
   de:
     title: "Büros und Industrieräume"
     heading: ["Von der ersten Trennwand", "bis zur letzten Pflanze."]
-    lead: "Wir bauen neue Büros, erweitern bestehende oder passen sie an ein kleineres Team an."
-    intro: "In Industriebetrieben sanieren wir auch Umkleiden, Sanitärräume und Sozialbereiche."
+    lead: "Wir bauen neue Büros für Sie und modernisieren bestehende Büros sowie Sozialräume in Industriebetrieben."
+    intro: "Ob schlüsselfertige Büros, Umkleiden oder Sanitärräume – wir übernehmen alle Gewerke aus einer Hand."
     heroAlt: "Schnitt durch einen Arbeitsbereich mit Büro, Teeküche und Umkleide in einer Produktionshalle"
     heroCaption: "Büros und Sozialräume in der Halle · Schnitt zur Veranschaulichung"
     agreement:
@@ -139,8 +139,8 @@ translations:
   hu:
     title: "Irodák és ipari terek"
     heading: ["Az első válaszfaltól", "az utolsó virágig."]
-    lead: "Új irodát építünk, bővítjük a meglévőt, vagy átalakítjuk egy kisebb csapat számára."
-    intro: "Ipari üzemekben öltözőket, vizesblokkokat és dolgozói kiszolgáló helyiségeket is felújítunk."
+    lead: "Új irodát építünk Önnek, felújítjuk a meglévőt, valamint az ipari üzemek kiszolgáló helyiségeit is."
+    intro: "Legyen szó kulcsrakész irodáról, öltözőről vagy vizesblokkról, minden szakágat egy kézben tartunk."
     heroAlt: "Metszet egy gyártócsarnokban kialakított irodáról, teakonyháról és öltözőről"
     heroCaption: "Irodák és kiszolgáló helyiségek a csarnokban · szemléltető metszet"
     agreement:
@@ -179,8 +179,8 @@ translations:
   pl:
     title: "Biura i przestrzenie przemysłowe"
     heading: ["Od pierwszej ścianki", "po ostatni kwiat."]
-    lead: "Zbudujemy nowe biuro, rozbudujemy istniejące albo dopasujemy je do mniejszego zespołu."
-    intro: "W zakładach przemysłowych remontujemy także szatnie, węzły sanitarne i zaplecze dla pracowników."
+    lead: "Zbudujemy dla Państwa nowe biura, odnowimy istniejące, a także zaplecze w zakładach przemysłowych."
+    intro: "Niezależnie od tego, czy chodzi o biura pod klucz, szatnie czy węzły sanitarne, zapewniamy wszystkie branże w jednym miejscu."
     heroAlt: "Przekrój stanowiska pracy z biurem, aneksem kuchennym i szatnią w hali produkcyjnej"
     heroCaption: "Biura i zaplecze w hali · przekrój poglądowy"
     agreement:
@@ -219,8 +219,8 @@ translations:
   sv:
     title: "Kontor och industrilokaler"
     heading: ["Från första väggen", "till sista blomman."]
-    lead: "Vi bygger nya kontor, bygger ut befintliga eller anpassar dem till ett mindre team."
-    intro: "I industrilokaler renoverar vi även omklädningsrum, sanitetsutrymmen och personalutrymmen."
+    lead: "Vi bygger nya kontor åt er, bygger om befintliga och rustar upp personalutrymmen i industrilokaler."
+    intro: "Oavsett om det gäller nyckelfärdiga kontor, omklädningsrum eller sanitetsutrymmen samordnar vi alla yrkesgrupper under ett tak."
     heroAlt: "Sektion genom en arbetsplats med kontor, pentry och omklädningsrum i en produktionshall"
     heroCaption: "Kontor och personalutrymmen i en hall · illustrativ sektion"
     agreement:
