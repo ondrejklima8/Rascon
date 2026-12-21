@@ -13,6 +13,8 @@ function menu(open) {
   $('span', toggle).textContent = open ? locale.ui[4] : locale.ui[3];
 }
 toggle?.addEventListener('click', () => menu(!nav.classList.contains('open')));
+// Odkaz v menu (např. místní #kontakt): menu se zavře, stránka sjede na sekci.
+nav?.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
 
 const languagePanel = $('#languages');

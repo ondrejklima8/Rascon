@@ -27,8 +27,8 @@ const pl: Dictionary = {
       "z obu stron"
     ],
     "text": [
-      "Przez długi czas byliśmy po stronie inwestora i kierowaliśmy budową oraz prowadzeniem sklepów. Dziś mamy takie samo doświadczenie po stronie wykonawcy – dzięki dziesiątkom zrealizowanych projektów w całych Czechach wiemy, jak bezpiecznie i na czas doprowadzić budowę do końca.",
-      "Właśnie dlatego potrafimy myśleć tak jak Państwo i szybko złapać wspólny język. Przewidujemy problemy, zanim się pojawią, i wychodzimy im naprzeciw – od pierwszej oceny zakresu i ryzyk aż po przekazanie. Jeśli coś przekracza nasze zwykłe możliwości, nie owijamy w bawełnę: mówimy o tym od razu na początku i w razie potrzeby angażujemy sprawdzonych podwykonawców i partnerów z branży."
+      "Przez wiele lat po stronie inwestora kierowaliśmy budową, przebudowami i prowadzeniem sklepów. Dziś jako generalny wykonawca odpowiadamy za przebieg budowy od przygotowania aż po przekazanie. Mamy za sobą dziesiątki zrealizowanych projektów w całych Czechach.",
+      "Z własnego doświadczenia wiemy, co oznacza dla Państwa przesunięcie terminu albo zmiana budżetu. Gdy tylko widzimy, że coś może opóźnić lub podrożyć budowę, informujemy o tym i proponujemy rozwiązanie. Zależy nam na tym, aby zwrócili się Państwo do nas także następnym razem."
     ]
   },
   "stats": [
@@ -63,7 +63,7 @@ const pl: Dictionary = {
   ],
   "answers": [
     [
-      "Najpierw pytamy, kiedy otwieracie sklep i kiedy musicie zacząć przyjmować dostawy towaru. Na tej podstawie ustalamy harmonogram prac.",
+      "Najpierw pytamy, kiedy otwierają Państwo sklep i kiedy trzeba zacząć dowozić towar. Przekazanie sklepu planujemy tak, aby był gotowy przed pierwszą dostawą.",
       "Kompleksowo wykańczamy nowe sklepy i przebudowujemy istniejące, również podczas normalnej pracy centrum handlowego."
     ],
     [
@@ -227,6 +227,7 @@ const pl: Dictionary = {
     "detail": "Szczegół zdjęcia",
     "office": "BIURO",
     "locker": "SZATNIA",
+    "story": "Historia przebudowy",
     "more": [
       "Więcej o usłudze",
       "Więcej o usłudze",

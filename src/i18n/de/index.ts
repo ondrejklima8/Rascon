@@ -27,8 +27,8 @@ const de: Dictionary = {
       "eines Bauprojekts"
     ],
     "text": [
-      "Lange Zeit standen wir auf der Seite des Bauherrn und verantworteten Bau und Betrieb von Filialen. Heute haben wir dieselbe Erfahrung auch auf der ausführenden Seite – mit Dutzenden abgeschlossenen Projekten in ganz Tschechien wissen wir, wie man ein Bauvorhaben sicher und termingerecht ans Ziel bringt.",
-      "Genau deshalb können wir denken wie Sie und sind schnell auf einer Wellenlänge. Wir erkennen Probleme, bevor sie entstehen, und gehen sie aktiv an – von der ersten Einschätzung von Umfang und Risiken bis zur Übergabe. Wenn etwas über unsere üblichen Kapazitäten hinausgeht, reden wir nicht drum herum: Wir sagen es Ihnen gleich zu Beginn und ziehen bei Bedarf bewährte Nachunternehmer und Partner aus der Branche hinzu."
+      "Viele Jahre lang haben wir direkt auf der Seite des Bauherrn Bau, Umbauten und Betrieb von Filialen verantwortet. Heute tragen wir als Generalunternehmer die Verantwortung für den Bauablauf von der Vorbereitung bis zur Übergabe. Dutzende abgeschlossene Projekte in ganz Tschechien liegen hinter uns.",
+      "Aus eigener Erfahrung wissen wir, was eine Terminverschiebung oder eine Budgetänderung für Sie bedeutet. Sobald wir sehen, dass etwas den Bau verzögern oder verteuern könnte, weisen wir Sie darauf hin und schlagen eine Lösung vor. Uns liegt daran, dass Sie sich auch beim nächsten Mal an uns wenden."
     ]
   },
   "stats": [
@@ -63,7 +63,7 @@ const de: Dictionary = {
   ],
   "answers": [
     [
-      "Zuerst fragen wir, wann Sie eröffnen und ab wann Sie Ware anliefern möchten. Von diesen Terminen aus planen wir rückwärts.",
+      "Zuerst fragen wir, wann Sie eröffnen und wann die Warenanlieferung beginnen soll. Die Übergabe planen wir so, dass die Filiale bis zur ersten Anlieferung bereit ist.",
       "Wir übernehmen den kompletten Ausbau neuer Läden und bauen bestehende Filialen um. Das Einkaufszentrum kann dabei geöffnet bleiben."
     ],
     [
@@ -100,7 +100,7 @@ const de: Dictionary = {
   },
   "projects": {
     "ca": {
-      "type": "Rolltreppenrückbau",
+      "type": "Rolltreppendemontage",
       "location": "Pardubice",
       "text": "Demontage einer Rolltreppe bei C&A im Einkaufszentrum Pyramida in Pardubice."
     },
@@ -114,7 +114,7 @@ const de: Dictionary = {
       "text": "Ausbau einer Bäckerei für Lagardère am Bahnhof Liberec."
     },
     "hamleys": {
-      "type": "Rolltreppenrückbau",
+      "type": "Rolltreppendemontage",
       "location": "Prag",
       "text": "Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag."
     },
@@ -227,6 +227,7 @@ const de: Dictionary = {
     "detail": "Fotodetail",
     "office": "BÜRO",
     "locker": "UMKLEIDE",
+    "story": "Die Geschichte des Umbaus",
     "more": [
       "Mehr zur Leistung",
       "Mehr zur Leistung",

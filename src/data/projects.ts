@@ -29,7 +29,8 @@ export const homeProjects: HomeProject[] = [
   { id: 'hamleys', index: 3, client: 'Hamleys', kind: 'rascon', photos: 1 },
   { id: 'hervis', index: 1, client: 'Hervis', kind: 'rascon', photos: 1 },
   { id: 'ca', index: 0, client: 'C&A', kind: 'rascon', photos: 1 },
-  { id: 'centralMost', index: 5, client: 'Central Most', kind: 'rascon', showKind: true, year: 2023, photos: 4 },
+  // Central Most: autorství (rascon) zůstává v datech, dovětek „Zakázka RASCONu“ se na kartě nezobrazuje (Ondřej 2026-12-21).
+  { id: 'centralMost', index: 5, client: 'Central Most', kind: 'rascon', year: 2023, photos: 4 },
   { id: 'centralBistro', index: 6, client: 'Central Bistro', kind: 'team', showKind: true, year: 2020, photos: 10 },
 ];
 

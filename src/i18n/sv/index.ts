@@ -27,8 +27,8 @@ const sv: Dictionary = {
       "från båda sidor"
     ],
     "text": [
-      "Länge satt vi på beställarsidan och ledde byggnation och drift av butiker. I dag har vi samma erfarenhet från entreprenörssidan – med dussintals genomförda projekt i hela Tjeckien vet vi hur man tar ett bygge säkert och i tid hela vägen i mål.",
-      "Just därför kan vi tänka som ni och hamna på samma våglängd. Vi förutser problem innan de uppstår och möter dem direkt – från den första bedömningen av omfattning och risker ända fram till överlämningen. Om något går utöver vår vanliga kapacitet säger vi det rakt ut redan från början och tar vid behov in beprövade underentreprenörer och branschpartner."
+      "Under många år ledde vi, direkt på beställarsidan, byggnation, ombyggnader och drift av butiker. I dag ansvarar vi som generalentreprenör för hela byggprocessen, från förberedelse till överlämning. Vi har dussintals genomförda projekt i hela Tjeckien bakom oss.",
+      "Av egen erfarenhet vet vi vad en försenad tidsplan eller en ändrad budget innebär för er. Så snart vi ser att något kan försena eller fördyra bygget säger vi till och föreslår en lösning. Vi vill att ni vänder er till oss även nästa gång."
     ]
   },
   "stats": [
@@ -63,7 +63,7 @@ const sv: Dictionary = {
   ],
   "answers": [
     [
-      "Först frågar vi när ni ska öppna och när ni behöver börja ta emot varor. Sedan planerar vi arbetet utifrån de datumen.",
+      "Först frågar vi när ni öppnar och när ni behöver börja leverera varor. Vi planerar överlämningen så att butiken är klar till den första leveransen.",
       "Vi färdigställer nya butiker och bygger om befintliga, även när köpcentrumet är öppet som vanligt."
     ],
     [
@@ -227,6 +227,7 @@ const sv: Dictionary = {
     "detail": "Bilddetalj",
     "office": "KONTOR",
     "locker": "OMKLÄDNING",
+    "story": "Berättelsen om ombyggnaden",
     "more": [
       "Mer om tjänsten",
       "Mer om tjänsten",

@@ -30,8 +30,8 @@ const cs = {
       "z obou stran"
     ],
     "text": [
-      "Dlouho jsme seděli na straně investora a řídili výstavbu i provoz prodejen. Dnes máme stejné zkušenosti i z realizační strany – s desítkami dokončených zakázek po celé republice víme, jak stavbu bezpečně a včas dovést do cíle.",
-      "Právě proto dokážeme přemýšlet jako vy a naladit se na vaši notu. Předvídáme problémy dřív, než nastanou, a jdeme jim naproti – od prvního posouzení rozsahu a rizik až po předání. Pokud je něco nad naše běžné kapacity, nemlžíme: řekneme vám to hned na začátku a v případě potřeby zapojíme osvědčené subdodavatele a partnery z oboru."
+      "Dlouhá léta jsme přímo na straně investora řídili výstavbu, přestavby i provoz prodejen. Dnes jako generální dodavatel odpovídáme za průběh stavby od přípravy až po předání. Máme za sebou desítky dokončených zakázek po celé České republice.",
+      "Z vlastní zkušenosti víme, co pro vás znamená posun termínu nebo změna rozpočtu. Jakmile vidíme, že něco může stavbu zdržet nebo prodražit, upozorníme vás na to a navrhneme řešení. Záleží nám na tom, abyste se na nás obrátili i příště."
     ]
   },
   "stats": [
@@ -66,7 +66,7 @@ const cs = {
   ],
   "answers": [
     [
-      "Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Od těchto termínů plánujeme celou realizaci.",
+      "Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Předání prodejny naplánujeme tak, abyste ji do prvního závozu měli připravenou.",
       "Zajišťujeme kompletní fit-out nových prodejen i přestavby těch stávajících. Pracujeme i za plného provozu obchodních center."
     ],
     [
@@ -105,9 +105,9 @@ const cs = {
   // Nepovinná pole (location, duration, scope) se při absenci nezobrazí. Musí být ve všech jazycích stejně.
   "projects": {
     "ca": {
-      "type": "Demolice eskalátoru",
+      "type": "Demontáž eskalátoru",
       "location": "Pardubice",
-      "text": "Demolice eskalátoru v prodejně C&A v obchodním centru Pyramida v Pardubicích."
+      "text": "Demontáž eskalátoru v prodejně C&A v obchodním centru Pyramida v Pardubicích."
     },
     "hervis": {
       "type": "Předání jednotky ve stavu Shell & Core",
@@ -119,9 +119,9 @@ const cs = {
       "text": "Výstavba pekárny pro Lagardère na libereckém nádraží."
     },
     "hamleys": {
-      "type": "Demolice eskalátoru",
+      "type": "Demontáž eskalátoru",
       "location": "Praha",
-      "text": "Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze."
+      "text": "Demontáž eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze."
     },
     "intersport": {
       "type": "Propojení dvou jednotek",
@@ -188,7 +188,7 @@ const cs = {
     "Naše profily na sociálních sítích se otevřou až po kliknutí. Pak platí pravidla dané sítě."
   ],
   "photoAlts": [
-    "Eskalátory v pardubickém obchodním centru před demolicí",
+    "Eskalátory v pardubickém obchodním centru před demontáží",
     "Prodejní plocha s odkrytým potrubím vzduchotechniky",
     "Prodejní pult a vitrína v nové pekárně na libereckém nádraží",
     "Pracovníci nad odkrytým eskalátorem v pražském Hamleys",
@@ -232,6 +232,7 @@ const cs = {
     "detail": "Detail fotografie",
     "office": "KANCELÁŘ",
     "locker": "ŠATNA",
+    "story": "Příběh přestavby",
     "more": [
       "Více o službě",
       "Více o službě",

@@ -13,29 +13,29 @@ photos:
       width: 1536
       height: 2048
       alt:
-        cs: "Eskalátory v pardubickém obchodním centru před demolicí"
+        cs: "Eskalátory v pardubickém obchodním centru před demontáží"
         en: "Escalators in Pardubice before dismantling"
         de: "Rolltreppen in Pardubice vor der Demontage"
-        hu: "Mozgólépcsők Pardubicében a bontás előtt"
+        hu: "Mozgólépcsők Pardubicében a leszerelés előtt"
         pl: "Schody ruchome w Pardubicach przed demontażem"
         sv: "Rulltrappor i Pardubice före demontering"
 translations:
   cs:
     title: "C&A"
-    projectType: "Demolice eskalátoru"
-    summary: "Demolice eskalátoru v prodejně C&A v obchodním centru Pyramida v Pardubicích."
+    projectType: "Demontáž eskalátoru"
+    summary: "Demontáž eskalátoru v prodejně C&A v obchodním centru Pyramida v Pardubicích."
   en:
     title: "C&A"
-    projectType: "Escalator removal"
+    projectType: "Escalator dismantling"
     summary: "Dismantling an escalator at C&A in the Pyramida shopping centre in Pardubice."
   de:
     title: "C&A"
-    projectType: "Rolltreppenrückbau"
+    projectType: "Rolltreppendemontage"
     summary: "Demontage einer Rolltreppe bei C&A im Einkaufszentrum Pyramida in Pardubice."
   hu:
     title: "C&A"
-    projectType: "Mozgólépcső bontása"
-    summary: "Mozgólépcső bontása a pardubicei Pyramida bevásárlóközpont C&A üzletében."
+    projectType: "Mozgólépcső leszerelése"
+    summary: "Mozgólépcső leszerelése a pardubicei Pyramida bevásárlóközpont C&A üzletében."
   pl:
     title: "C&A"
     projectType: "Demontaż schodów ruchomych"

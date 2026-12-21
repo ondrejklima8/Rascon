@@ -21,8 +21,10 @@ interface Props {
   image?: string;
   imageAlt?: string;
   jsonLd?: object[];
+  /** Kontakt v hlavičce vede na kontaktní sekci této stránky. */
+  localContact?: boolean;
 }
-const { locale, alternates, breadcrumbs, ...rest } = Astro.props;
+const { locale, alternates, breadcrumbs, localContact = false, ...rest } = Astro.props;
 const t = useTranslations(locale);
 const home = page(routePath(locale, { type: 'home' }));
 // Jazyk, do kterého stránka ještě není přeložená, vede na úvodní stránku daného jazyka.
@@ -32,7 +34,7 @@ const languageLinks = Object.fromEntries(
 ---
 <BaseLayout locale={locale} alternates={alternates} {...rest}>
 <a href="#obsah" class="skip">{t.ui[0]}</a>
-<Header t={t} locale={locale} home={home} />
+<Header t={t} locale={locale} home={home} localContact={localContact} />
 <LanguageDialog t={t} locale={locale} alternates={languageLinks} />
 <main id="uvod" class="subpage">
   <Breadcrumbs items={breadcrumbs} />
