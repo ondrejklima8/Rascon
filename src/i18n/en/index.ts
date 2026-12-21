@@ -27,8 +27,8 @@ const en: Dictionary = {
       "of a building project"
     ],
     "text": [
-      "For many years we sat on the client's side, managing the construction and operation of stores. Today we have the same experience from the contractor's side – with dozens of completed projects across the country, we know how to bring a build to completion safely and on time.",
-      "That is exactly why we can think the way you do and get on the same wavelength. We anticipate problems before they arise and tackle them head-on – from the first assessment of scope and risks right through to handover. If something is beyond our usual capacity, we don't beat around the bush: we tell you right at the start and, if needed, bring in proven subcontractors and industry partners."
+      "For many years we worked directly on the client’s side, managing the construction, refits and day-to-day operation of stores. Today, as a general contractor, we are responsible for the whole build, from preparation through to handover. We have dozens of completed projects across the Czech Republic behind us.",
+      "We know from our own experience what a delayed deadline or a change in budget means for you. As soon as we see that something could delay the build or make it more expensive, we let you know and propose a solution. We want you to come back to us next time too."
     ]
   },
   "stats": [
@@ -63,7 +63,7 @@ const en: Dictionary = {
   ],
   "answers": [
     [
-      "First we ask when you plan to open and when you need to start bringing in stock. We work backwards from those dates.",
+      "First we ask when you are opening and when you need to start bringing in stock. We plan the handover so that the store is ready for you before the first delivery.",
       "We fit out new stores and refurbish existing ones, even while the shopping centre stays open."
     ],
     [
@@ -100,7 +100,7 @@ const en: Dictionary = {
   },
   "projects": {
     "ca": {
-      "type": "Escalator removal",
+      "type": "Escalator dismantling",
       "location": "Pardubice",
       "text": "Dismantling an escalator at C&A in the Pyramida shopping centre in Pardubice."
     },
@@ -114,14 +114,14 @@ const en: Dictionary = {
       "text": "Building a bakery for Lagardère at Liberec railway station."
     },
     "hamleys": {
-      "type": "Escalator removal",
+      "type": "Escalator dismantling",
       "location": "Prague",
       "text": "Dismantling an escalator at Hamleys on Na Příkopě in Prague."
     },
     "intersport": {
       "type": "Joining two retail units",
       "location": "Galerie Teplice",
-      "text": "We stripped two retail units back to shell and core and removed the partitions to create one larger store. We built the floors and staff facilities and installed the water lines, ventilation and electrical distribution board. We dismantled the furniture in the old store and moved it down two floors to the new one."
+      "text": "We stripped two neighbouring retail units back to shell and core and joined them into one store. We knocked down the partition, poured a new floor and installed the building services. We dismantled the furniture in the old store and moved it down two floors to the new one."
     },
     "centralMost": {
       "type": "Restroom refurbishment",
@@ -227,13 +227,14 @@ const en: Dictionary = {
     "detail": "Photo detail",
     "office": "OFFICE",
     "locker": "CHANGING ROOM",
+    "story": "The refit story",
     "more": [
       "More about this service",
       "More about this service",
       "More about this service"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | General contractor for retail stores and offices", "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages."}
+  "homeSeo": {"title": "RASCON Construction | General contractor for building and refitting retail stores and offices", "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages."}
 };
 
 export default en;

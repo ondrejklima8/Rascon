@@ -196,7 +196,7 @@ for (const project of projects) {
     const pos = $$('img',project).indexOf(e.target);
     showProject(project,Math.max(0,pos));
   });
-  $('figcaption',project.closest('figure')).addEventListener('click', () => project.click());
+  $('figcaption',project.closest('figure')).addEventListener('click', e => { if (!e.target.closest('a')) project.click(); });
 }
 $('.close').addEventListener('click', () => detail.close());
 function expand() {
@@ -693,6 +693,12 @@ function setLocale(code,save=false){
     const caption = $('figcaption',p.closest('figure'));
     const note = $('.case-note', caption);
     if(note) note.textContent = p.dataset.desc;
+    const story = $('.case-story a', caption);
+    if(story){
+      const hrefs=JSON.parse(story.dataset.hrefs||'{}');
+      if(hrefs[code])story.href=hrefs[code];
+      story.firstChild.nodeValue=t.servicePage.story;
+    }
     const alts = albumText[code][p.dataset.album];
     $$('img',p).forEach((img,j)=>img.alt = alts ? alts[j] : photoAlts[code][i]);
   });

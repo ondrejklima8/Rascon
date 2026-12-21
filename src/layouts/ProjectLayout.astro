@@ -43,7 +43,7 @@ if (caseStudy && firstService) crumbs.splice(1, 1, { name: firstService.data.tra
 const jsonLd = [breadcrumbLd(crumbs.map((b) => ({ name: b.name, url: absolute(b.href, Astro.site) })))];
 const sections = [['initialState', c.initialState], ['brief', c.brief], ['solution', c.solution], ['result', c.result]] as const;
 ---
-<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={d.photos.after[0]?.src} imageAlt={d.photos.after[0]?.alt?.[locale]}>
+<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={d.photos.after[0]?.src} imageAlt={d.photos.after[0]?.alt?.[locale]} localContact={!!caseStudy}>
 {caseStudy ? (
   <CaseStudy entry={entry} locale={locale} t={t} services={linkedServices} />
 ) : (

@@ -22,20 +22,20 @@ photos:
 translations:
   cs:
     title: "Hamleys"
-    projectType: "Demolice eskalátoru"
-    summary: "Demolice eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze."
+    projectType: "Demontáž eskalátoru"
+    summary: "Demontáž eskalátoru v hračkářství Hamleys v ulici Na Příkopě v Praze."
   en:
     title: "Hamleys"
-    projectType: "Escalator removal"
+    projectType: "Escalator dismantling"
     summary: "Dismantling an escalator at Hamleys on Na Příkopě in Prague."
   de:
     title: "Hamleys"
-    projectType: "Rolltreppenrückbau"
+    projectType: "Rolltreppendemontage"
     summary: "Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag."
   hu:
     title: "Hamleys"
-    projectType: "Mozgólépcső bontása"
-    summary: "Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban."
+    projectType: "Mozgólépcső leszerelése"
+    summary: "Mozgólépcső leszerelése a prágai Na Příkopě utcai Hamleys játékboltban."
   pl:
     title: "Hamleys"
     projectType: "Demontaż schodów ruchomych"

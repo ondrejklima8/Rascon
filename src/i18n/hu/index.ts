@@ -27,8 +27,8 @@ const hu: Dictionary = {
       "oldalát ismerjük"
     ],
     "text": [
-      "Sokáig a beruházói oldalon dolgoztunk, és üzletek építését és üzemeltetését irányítottuk. Ma ugyanilyen tapasztalatunk van a kivitelezői oldalról is – országszerte több tucat befejezett projekttel a hátunk mögött tudjuk, hogyan lehet egy építkezést biztonságosan és határidőre célba juttatni.",
-      "Éppen ezért tudunk úgy gondolkodni, mint Ön, és egy hullámhosszra kerülni. A problémákat előre látjuk, mielőtt bekövetkeznének, és elébük megyünk – a terjedelem és a kockázatok első felmérésétől egészen az átadásig. Ha valami meghaladja a szokásos kapacitásunkat, nem kertelünk: már az elején megmondjuk, és szükség esetén bevonjuk bevált alvállalkozóinkat és szakmai partnereinket."
+      "Hosszú éveken át közvetlenül a beruházó oldalán irányítottuk üzletek építését, átalakítását és üzemeltetését. Ma generálkivitelezőként felelünk az építkezés teljes menetéért az előkészítéstől az átadásig. Több tucat befejezett projekt van mögöttünk Csehország-szerte.",
+      "Saját tapasztalatból tudjuk, mit jelent Önnek egy határidő csúszása vagy a költségvetés változása. Amint látjuk, hogy valami késleltetheti vagy megdrágíthatja az építkezést, jelezzük, és megoldást javaslunk. Fontos számunkra, hogy legközelebb is hozzánk forduljon."
     ]
   },
   "stats": [
@@ -63,7 +63,7 @@ const hu: Dictionary = {
   ],
   "answers": [
     [
-      "Először azt kérdezzük meg, mikor nyit az üzlet, és mikor kell megkezdeni az áru beszállítását. Ezekből az időpontokból kiindulva ütemezzük a munkát.",
+      "Először azt kérdezzük meg, mikor nyit, és mikor kell megkezdeni az áru beszállítását. Az átadást úgy tervezzük, hogy az üzlet az első szállításig elkészüljön.",
       "Új üzletek teljes belső kialakítását és meglévő üzletek átépítését vállaljuk, akár a bevásárlóközpont nyitvatartása alatt is."
     ],
     [
@@ -100,9 +100,9 @@ const hu: Dictionary = {
   },
   "projects": {
     "ca": {
-      "type": "Mozgólépcső bontása",
+      "type": "Mozgólépcső leszerelése",
       "location": "Pardubice",
-      "text": "Mozgólépcső bontása a pardubicei Pyramida bevásárlóközpont C&A üzletében."
+      "text": "Mozgólépcső leszerelése a pardubicei Pyramida bevásárlóközpont C&A üzletében."
     },
     "hervis": {
       "type": "Üzlethelyiség átadása Shell & Core állapotban",
@@ -114,14 +114,14 @@ const hu: Dictionary = {
       "text": "Pékség kialakítása a Lagardère számára a libereci vasútállomáson."
     },
     "hamleys": {
-      "type": "Mozgólépcső bontása",
+      "type": "Mozgólépcső leszerelése",
       "location": "Prága",
-      "text": "Mozgólépcső bontása a prágai Na Příkopě utcai Hamleys játékboltban."
+      "text": "Mozgólépcső leszerelése a prágai Na Příkopě utcai Hamleys játékboltban."
     },
     "intersport": {
       "type": "Két üzlethelyiség összenyitása",
       "location": "Galerie Teplice",
-      "text": "Két üzlethelyiséget bontottunk vissza Shell & Core állapotig, majd a válaszfalak elbontásával egy nagyobb üzletet alakítottunk ki. Elkészítettük a padlókat és a kiszolgálóhelyiségeket, kiépítettük a vízvezetékeket és a szellőzést, valamint beszereltük az elektromos elosztószekrényt. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
+      "text": "Két szomszédos üzlethelyiséget Shell & Core állapotba állítottunk vissza, és egy üzletté nyitottuk össze. Elbontottuk a válaszfalat, új padlót öntöttünk, és kiépítettük a műszaki rendszereket. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
     },
     "centralMost": {
       "type": "Mosdók felújítása",
@@ -183,7 +183,7 @@ const hu: Dictionary = {
     "Közösségi profiljaink csak a hivatkozásra kattintva nyílnak meg. Ekkor az adott oldal adatvédelmi szabályai érvényesek."
   ],
   "photoAlts": [
-    "Mozgólépcsők Pardubicében a bontás előtt",
+    "Mozgólépcsők Pardubicében a leszerelés előtt",
     "Üzlettér látható légcsatornákkal",
     "Pult és vitrin a libereci vasútállomás pékségében",
     "Munkások a prágai Hamleys kibontott mozgólépcsője felett",
@@ -227,13 +227,14 @@ const hu: Dictionary = {
     "detail": "Fotó részlete",
     "office": "IRODA",
     "locker": "ÖLTÖZŐ",
+    "story": "Az átépítés története",
     "more": [
       "Bővebben a szolgáltatásról",
       "Bővebben a szolgáltatásról",
       "Bővebben a szolgáltatásról"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generálkivitelező üzletekhez és irodákhoz", "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk."}
+  "homeSeo": {"title": "RASCON Construction | Generálkivitelező üzletek és irodák építéséhez és felújításához", "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk."}
 };
 
 export default hu;

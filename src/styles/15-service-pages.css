@@ -219,3 +219,7 @@ body:has(.svc-lightbox[open]) {overflow:hidden}
 @media (max-width:768px) and (prefers-reduced-motion:reduce) {
   .svc-acc-panel,.svc-acc i,.svc-acc i::after {transition:none}
 }
+
+/* INTERSPORT v galerii: odkaz na příběh přestavby ve stylu „Více o službě“. */
+.gallery .case-story {margin-top:.7em;padding:0;font-size:clamp(15px,1.12vw,21px);opacity:1;transform:none}
+.gallery .case-story a {padding-block:6px}

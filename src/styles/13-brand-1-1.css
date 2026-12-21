@@ -63,3 +63,5 @@ span.brand:hover img {filter:grayscale(1) contrast(1.11) brightness(.66);mix-ble
   .contact-foot address {font-size:14px}
   .contact-foot .networks {margin-top:22px}
 }
+/* Telefonní sluchátko u „Nebo se pojďme potkat.“ – jemná linka, bez posunu jako u šipky. */
+.meeting svg.phone {width:.78em;height:.78em;stroke-width:1.5;translate:none!important}

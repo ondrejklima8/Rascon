@@ -1,8 +1,16 @@
 ---
 import type { Dictionary } from '../../i18n/types';
 import { asset } from '../../utils/paths';
-interface Props { t: Dictionary }
-const { t } = Astro.props;
+import { locales, type Locale } from '../../i18n/locales';
+import { routePath } from '../../i18n/routes';
+import { page } from '../../utils/paths';
+import { visibleEntries } from '../../utils/content';
+interface Props { t: Dictionary; locale: Locale }
+const { t, locale } = Astro.props;
+// Odkaz „Příběh přestavby“ pod INTERSPORTEM vede na lokalizovaný příběh (jen pokud je publikovaný).
+const story = (await visibleEntries('projects')).find((p) => p.id === 'intersport-teplice');
+const storyHrefs = story ? Object.fromEntries(locales.filter((code) => story.data.translations[code]).map((code) => [code, page(routePath(code, { type: 'project', id: story.id, slug: story.data.slugs }))])) : {};
+const storyHref = (storyHrefs as Record<string, string>)[locale];
 const A = asset('');
 import { homeProjects } from '../../data/projects';
 import { projectCaption, projectText } from '../../i18n/projects';
@@ -25,7 +33,7 @@ const counter = (i: number) => byIndex(i).photos > 1;
         <a class="project" href={`${A}assets/intersport-teplice.webp`} data-project="4" data-key="intersport" data-desc={desc(4)} data-source="https://www.galerieteplice.cz/obchod?id=intersport" data-credit="Galerie Teplice" aria-haspopup="dialog" aria-label={`${t.ui[10]} INTERSPORT`}>
           <div class="frame"><img src={`${A}assets/intersport-teplice.webp`} width="1200" height="800" alt={t.photoAlts[4]} loading="lazy" decoding="async"></div>
         </a>
-        <figcaption><div><h3>INTERSPORT</h3><span>{cap(4)}</span><p class="case-note">{desc(4)}</p></div><svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg></figcaption>
+        <figcaption><div><h3>INTERSPORT</h3><span>{cap(4)}</span><p class="case-note">{desc(4)}</p>{storyHref ? <p class="service-more case-story"><a href={storyHref} data-hrefs={JSON.stringify(storyHrefs)}>{t.servicePage.story}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></p> : null}</div>{!storyHref && <svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12H21M12 3l9 9-9 9"/></svg>}</figcaption>
       </figure>
       <figure class="reveal">
         <a class="project" href={`${A}assets/pekarna-2048.webp`} data-project="2" data-key="lagardere" data-desc={desc(2)} data-time="16:10" aria-haspopup="dialog" aria-label={`${t.ui[10]} Lagardère`}>
