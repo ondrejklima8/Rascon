@@ -77,7 +77,7 @@ scripts/               check-i18n.mjs, test-build.mjs, screenshots.mjs, deploy.s
 Novou animaci přidejte jako nový soubor v `src/components/animations/` (+ případně skript v `src/scripts/animations/`) a vložte ji do sekce nebo šablony.
 
 ## Mobilní úvod (jen ≤ 720 px)
-Budova se postaví (0–4,2 s), stojí (do 5,7 s), rozebere se (nápis, fasáda, střecha, konstrukce, základy; do 7,5 s) a kóta pod základnou se protáhne přes displej a vyjede s fotkou INTERSPORTU pod slogan (do 7,8 s). Logika `src/scripts/animations/hero-intro.js`, vzhled `src/styles/14-mobile-intro.css`, spouští třída `html.hero-build` z `BaseLayout.astro`. Galerie má od začátku konečnou výšku, krémový kryt ji jen překrývá, takže stránka nikdy neposkočí. Při posunu stránky úvod doběhne sám (Ondřejovo přání). Ovládání galerie ho ukončí plynulým doklouznutím fotky (0,55 s); změna šířky, skrytá karta nebo omezení pohybu okamžitě. Neopakuje se. Bez JavaScriptu a s omezeným pohybem je pod sloganem rovnou fotka. Desktop se nemění.
+Budova se postaví (0–4,2 s) a hned potom se kóta pod základnou protáhne přes displej a vyjede s fotkou INTERSPORTU pod slogan; fotka budovu překryje (do 5,45 s). Bourání Ondřej zamítl. Logika `src/scripts/animations/hero-intro.js`, vzhled `src/styles/14-mobile-intro.css`, spouští třída `html.hero-build` z `BaseLayout.astro`. Galerie má od začátku konečnou výšku, krémový kryt ji jen překrývá, takže stránka nikdy neposkočí. Při posunu stránky úvod doběhne sám (Ondřejovo přání). Ovládání galerie ho ukončí plynulým doklouznutím fotky (0,55 s); změna šířky, skrytá karta nebo omezení pohybu okamžitě. Neopakuje se. Bez JavaScriptu a s omezeným pohybem je pod sloganem rovnou fotka. Desktop se nemění.
 
 ## Texty a jazyky
 

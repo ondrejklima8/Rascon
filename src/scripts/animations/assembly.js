@@ -18,13 +18,12 @@ export function assembly(svg,kind) {
   const clamp=x=>Math.max(0,Math.min(x,1));
   const eased=x=>x*x*(3-2*x);
   let previousPosition=-1;
-  // progress(piece) vrací 0 (díl chybí) až 1 (díl osazen); výchozí je časová osa stavby.
-  function stage(position,progress) {
-    if(!progress&&position===previousPosition)return;
-    previousPosition=progress?-1:position;
+  function stage(position) {
+    if(position===previousPosition)return;
+    previousPosition=position;
     for(const piece of members){
       const {el,at,duration,x,y}=piece;
-      const u=progress?clamp(progress(piece)):clamp((position-at)/duration);
+      const u=clamp((position-at)/duration);
       if(piece.previous===u)continue;
       piece.previous=u;
       if(u===0){el.setAttribute('opacity','0');continue}
@@ -53,7 +52,5 @@ export function assembly(svg,kind) {
     return time>=length;
   }
   function still(){paint(length)}
-  // Vlastní pořadí dílů (rozebrání budovy v mobilním úvodu). Žárovky zůstávají podle polohy.
-  function pose(progress,position=length){stage(position,progress)}
-  return {paint,still,pose,members};
+  return {paint,still};
 }
