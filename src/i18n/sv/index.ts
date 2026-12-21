@@ -67,13 +67,11 @@ const sv: Dictionary = {
       "Vi färdigställer nya butiker och bygger om befintliga, även när köpcentrumet är öppet som vanligt."
     ],
     [
-      "Vi bygger nya kontor, utökar era befintliga lokaler eller anpassar dem för en mindre personalstyrka.",
-      "Vi tar hand om mellanväggar, golv, undertak, tekniska installationer och belysning – inklusive akustik och ljudisolering av mötesrum.",
+      "Vi bygger nya kontor och personalutrymmen i industrilokaler – från mellanväggar, golv och installationer till belysning, akustik och ljudisolering av mötesrum.",
       {
-        "text": "Om ni vill gör vi kontoret inflyttningsklart in i minsta detalj.",
+        "text": "Enligt era önskemål förbereder vi allt in i minsta detalj.",
         "emphasis": "Från första mellanväggen till sista blomman."
-      },
-      "Vi renoverar och bygger även om industrilokaler, omklädningsrum, toaletter och personalutrymmen."
+      }
     ],
     [
       "Vi river mellanväggar, demonterar utrustning och tömmer hela lokaler. Vi återställer lokaler till Shell & Core enligt hyresvärdens tekniska krav. Vi bilar bort golv till rätt nivå och demonterar varsamt de ledningar och ventilationssystem som hyresgästen har installerat."
@@ -230,9 +228,9 @@ const sv: Dictionary = {
     "office": "KONTOR",
     "locker": "OMKLÄDNING",
     "more": [
-      "Mer om butiker",
-      "Mer om kontor och industrilokaler",
-      "Mer om rivning"
+      "Mer om tjänsten",
+      "Mer om tjänsten",
+      "Mer om tjänsten"
     ]
   },
   "homeSeo": {"title": "RASCON Construction | Totalentreprenör för butiker och kontor", "description": "Vi bygger och bygger om butiker, kontor och industrilokaler i hela Tjeckien. Vi tar hand om hela projektet eller enskilda etapper."}

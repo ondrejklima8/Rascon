@@ -67,13 +67,11 @@ const en: Dictionary = {
       "We fit out new stores and refurbish existing ones, even while the shopping centre stays open."
     ],
     [
-      "We build new offices, expand existing ones or adapt them for a smaller team.",
-      "We take care of partitions, flooring, suspended ceilings, building services and lighting – including acoustics and soundproofing for meeting rooms.",
+      "We build new offices as well as staff facilities on industrial sites – from partitions, floors and building services to lighting, acoustics and soundproofing for meeting rooms.",
       {
-        "text": "If you’d like, we can get your offices ready down to the last detail.",
+        "text": "We prepare everything to your brief, down to the last detail.",
         "emphasis": "From the first partition to the last flower."
-      },
-      "We also refurbish and adapt industrial premises, changing rooms, washrooms and staff facilities."
+      }
     ],
     [
       "We remove partitions, dismantle equipment and clear entire premises. We return units to shell and core condition to the landlord’s specifications, stripping floors back to the required level and carefully removing services and ventilation systems installed by the tenant."
@@ -230,9 +228,9 @@ const en: Dictionary = {
     "office": "OFFICE",
     "locker": "CHANGING ROOM",
     "more": [
-      "More about retail",
-      "More about offices and industrial premises",
-      "More about demolition"
+      "More about this service",
+      "More about this service",
+      "More about this service"
     ]
   },
   "homeSeo": {"title": "RASCON Construction | General contractor for retail stores and offices", "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages."}

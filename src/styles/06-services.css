@@ -89,4 +89,3 @@
 @media(prefers-contrast:more){
   .trade.active h3 button {color:var(--ink);text-decoration:underline;text-underline-offset:.11em}
 }
-

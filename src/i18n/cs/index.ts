@@ -70,13 +70,11 @@ const cs = {
       "Zajišťujeme kompletní fit-out nových prodejen i přestavby těch stávajících. Pracujeme i za plného provozu obchodních center."
     ],
     [
-      "Vybudujeme vám kompletně nové kanceláře, rozšíříme ty stávající nebo je přizpůsobíme menšímu týmu.",
-      "Postaráme se o příčky, podlahy, podhledy, technické rozvody i osvětlení – včetně akustiky a odhlučnění zasedaček.",
+      "Vybudujeme nové kanceláře i zázemí v průmyslových provozech – od příček, podlah a rozvodů až po osvětlení, akustiku a odhlučnění zasedaček.",
       {
-        "text": "Pokud si přejete, připravíme vám kanceláře do posledního detailu.",
+        "text": "Podle zadání vše připravíme do posledního detailu.",
         "emphasis": "Od první příčky po poslední květinu."
-      },
-      "Realizujeme také rekonstrukce a stavební úpravy průmyslových prostor, šaten, sociálních zařízení a provozního zázemí."
+      }
     ],
     [
       "Bouráme příčky, demontujeme zařízení a vyklízíme celé provozy. Jednotky uvádíme do stavu Shell & Core přesně podle technických podmínek pronajímatele – od vybourání podlah na požadovanou výšku až po šetrnou demontáž nájemnických rozvodů a vzduchotechniky."
@@ -235,9 +233,9 @@ const cs = {
     "office": "KANCELÁŘ",
     "locker": "ŠATNA",
     "more": [
-      "Více o retailu",
-      "Více o kancelářích a průmyslových prostorech",
-      "Více o demolicích"
+      "Více o službě",
+      "Více o službě",
+      "Více o službě"
     ]
   },
   "homeSeo": {"title": "RASCON Construction | Generální dodavatel prodejen a kanceláří", "description": "Stavíme a přestavujeme prodejny, kanceláře a průmyslové prostory po celé ČR. Zajistíme celou realizaci i jednotlivé etapy."}

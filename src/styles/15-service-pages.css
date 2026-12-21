@@ -180,3 +180,15 @@ body:has(.svc-lightbox[open]) {overflow:hidden}
 /* Popisek pod ilustrací Kanceláří: na ose popisků KANCELÁŘ / ŠATNA, tlumeně šedý. */
 .svc-cover.illustration figcaption {justify-content:center;text-align:center;padding:0;margin-top:.15em}
 .svc-cover.illustration figcaption span {margin:0;color:#6c7479}
+
+/* Mobil: rozbalená služba se má vejít na displej i se spodní lištou prohlížeče (Ondřej 2026-12-21). */
+@media(max-width:768px){
+  .answer p {padding-bottom:14px}
+  .trade .answer p:not(:last-child) {padding-bottom:.5em}
+  .answer p.service-more {padding-top:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .service-more a {padding-block:6px}
+}
+@media(max-width:720px){
+  .art-slot {height:min(56vw,36svh,320px);margin-bottom:10px}
+  .trade.active h3 button {padding-bottom:10px}
+}

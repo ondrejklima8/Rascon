@@ -507,7 +507,8 @@ trades.forEach((trade,i) => {
       const offset=trades.slice(0,i).reduce((sum,t)=>sum+$('h3',t).getBoundingClientRect().height+1,0);
       const heading=top+offset;
       const end=heading+button.offsetHeight+$('.answer>div',trade).scrollHeight;
-      if(heading<inset || end>innerHeight-12)delta=heading-inset;
+      // Rezerva dole pro plovoucí lištu Safari na iPhonu, která překrývá spodek stránky.
+      if(heading<inset || end>innerHeight-76)delta=heading-inset;
     }else if(top<inset || top+sceneControl.offsetHeight>innerHeight){
       delta=top-inset;
     }
@@ -671,6 +672,7 @@ function setLocale(code,save=false){
       const hrefs=JSON.parse(more.dataset.hrefs||'{}');
       if(hrefs[code])more.href=hrefs[code];
       more.firstChild.nodeValue=t.servicePage.more[i];
+      more.setAttribute('aria-label',t.servicePage.more[i]+': '+t.services[i]);
     }
   });
   updateDrawing(drawn);

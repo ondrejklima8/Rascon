@@ -67,13 +67,11 @@ const de: Dictionary = {
       "Wir übernehmen den kompletten Ausbau neuer Läden und bauen bestehende Filialen um. Das Einkaufszentrum kann dabei geöffnet bleiben."
     ],
     [
-      "Wir bauen neue Büros aus, erweitern Ihre bestehenden Räume oder passen sie an ein kleineres Team an.",
-      "Wir kümmern uns um Trennwände, Böden, abgehängte Decken, Haustechnik und Beleuchtung – einschließlich Akustik und Schallschutz für Besprechungsräume.",
+      "Wir bauen neue Büros und Sozialräume in Industriebetrieben – von Trennwänden, Böden und Haustechnik bis zu Beleuchtung, Akustik und Schallschutz für Besprechungsräume.",
       {
-        "text": "Auf Wunsch richten wir Ihre Büros bis ins letzte Detail ein.",
+        "text": "Nach Ihren Vorgaben richten wir alles bis ins letzte Detail ein.",
         "emphasis": "Von der ersten Trennwand bis zur letzten Blume."
-      },
-      "Auch Industriebetriebe, Umkleiden, Sanitärräume und Personalräume bauen wir um und renovieren sie."
+      }
     ],
     [
       "Wir entfernen Trennwände, demontieren Anlagen und räumen ganze Betriebsstätten. Beim Rückbau auf Shell & Core halten wir uns an die technischen Vorgaben des Vermieters. Wir tragen Böden bis zur geforderten Höhe ab und demontieren die vom Mieter eingebauten Leitungen und Lüftungsanlagen fachgerecht."
@@ -230,9 +228,9 @@ const de: Dictionary = {
     "office": "BÜRO",
     "locker": "UMKLEIDE",
     "more": [
-      "Mehr zum Ladenbau",
-      "Mehr zu Büros und Industrieräumen",
-      "Mehr zum Rückbau"
+      "Mehr zur Leistung",
+      "Mehr zur Leistung",
+      "Mehr zur Leistung"
     ]
   },
   "homeSeo": {"title": "RASCON Construction | Generalunternehmer für Ladenbau und Büros", "description": "Wir bauen und modernisieren Geschäfte, Büros und Industrieräume in ganz Tschechien. Wir übernehmen das gesamte Projekt oder einzelne Bauabschnitte."}
