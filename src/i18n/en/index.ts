@@ -214,6 +214,27 @@ const en: Dictionary = {
       "Walkway between seating areas",
       "Pendant lights above the bar"
     ]
+  },
+  "servicePage": {
+    "label": "Services",
+    "jump": "How we work",
+    "process": "How the work proceeds",
+    "drawing": "Illustrative drawing",
+    "next": "Go to the next phase",
+    "nextShort": "Next phase",
+    "phases": "Work phases",
+    "faq": "Frequently asked questions",
+    "photo": "Photo",
+    "enlarge": "Enlarge photo",
+    "close": "Close",
+    "detail": "Photo detail",
+    "office": "OFFICE",
+    "locker": "CHANGING ROOM",
+    "more": [
+      "More about retail",
+      "More about offices and industrial premises",
+      "More about demolition"
+    ]
   }
 };
 

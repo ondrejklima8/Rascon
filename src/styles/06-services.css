@@ -35,7 +35,7 @@
 .sketch {grid-area:1/1;display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:visible;color:var(--paper);opacity:0;transform:translateY(3%);transition:opacity .22s,transform .52s var(--ease)}
 .sketch.office {object-fit:contain}
 .sketch.current {opacity:1;transform:none;transition-delay:.12s}
-.sketch path {vector-effect:non-scaling-stroke}
+.sketches .sketch path {vector-effect:non-scaling-stroke}
 .trade-list {grid-column:1;grid-row:3;min-width:0}
 .trade {border-bottom:1px solid var(--rule)}
 .trade h3 {font-size:clamp(27px,2.99vw,86px);font-weight:540;line-height:1.1;letter-spacing:-.037em}
@@ -78,8 +78,8 @@
   .trade-visual {display:none}
   .art-slot {display:block;height:min(63vw,42svh,352px);margin:0 0 14px}
   .machine {height:100%;outline-offset:-2px}
-  .sketch path {vector-effect:none;stroke-width:1.04}
-  .sketch [data-wc] path {stroke-width:1.7}
+  .sketches .sketch path {vector-effect:none;stroke-width:1.04}
+  .sketches .sketch [data-wc] path {stroke-width:1.7}
   .trade h3 {font-size:clamp(25px,7.6vw,41px)}
   .trade h3 button {gap:9px;padding:15px 0;min-height:56px}
   .trade h3 i {width:.64em}

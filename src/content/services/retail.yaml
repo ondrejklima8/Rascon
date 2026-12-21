@@ -1,31 +1,307 @@
-# Služba: Retail
-# Koncept – podstránka se zatím nepublikuje (status: draft).
-status: draft
+# Služba: Retail. Texty a podklady od kreativního týmu (Sluzby-pro-Claude.zip, Predani.md, Texty.md).
+# Čeština je předloha, ostatní jazyky jsou překlady. Fakta o zakázkách neměnit bez potvrzení Ondřeje.
+status: published
 order: 1
 homeIndex: 0
+# Adresa podstránky v jednotlivých jazycích (čeština používá název souboru).
+slugs:
+  en: retail
+  de: ladenbau
+  hu: uzletepites
+  pl: sklepy
+  sv: butiker
+animation: retail
+# Poloha sestavy prodejny pro fáze 01–06 (retail.svg, data-fit). 01 ukazuje hotový plán, 02 prázdný prostor.
+times: [7, 0, 3, 4, 6, 7]
+hero:
+  src: assets/intersport-teplice.webp
+  width: 1200
+  height: 800
+  position: "center 45%"
+credit:
+  name: "Galerie Teplice"
+  url: "https://www.galerieteplice.cz/obchod?id=intersport"
+story:
+  layout: duo
+  project: intersport-teplice
+  photos:
+    - src: assets/intersport-teplice-dlazba.webp
+      width: 1400
+      height: 1867
+      alt:
+        cs: "Částečně odstraněná dlažba, vpravo ještě stojí příčka."
+        en: "Floor tiles partly removed, with the partition still standing on the right."
+        de: "Teilweise entfernte Fliesen, rechts steht noch die Trennwand."
+        hu: "Részben felszedett burkolat, jobbra még áll a válaszfal."
+        pl: "Częściowo usunięta posadzka, po prawej jeszcze stoi ścianka działowa."
+        sv: "Golvplattorna delvis borttagna, till höger står mellanväggen kvar."
+    - src: assets/intersport-teplice-podlaha.webp
+      width: 1400
+      height: 1867
+      alt:
+        cs: "Prostor po vybourání příčky s nově vylitou podlahou."
+        en: "The space after the partition was removed, with the new floor poured."
+        de: "Die Fläche nach dem Abbruch der Trennwand mit neu gegossenem Boden."
+        hu: "A tér a válaszfal elbontása után, frissen öntött padlóval."
+        pl: "Przestrzeń po wyburzeniu ścianki, z nowo wylaną posadzką."
+        sv: "Lokalen efter att mellanväggen rivits, med det nygjutna golvet."
+next: demolice
 translations:
   cs:
     title: "Retail"
-    intro: "Nejdřív se ptáme, kdy otevíráte a kdy potřebujete začít navážet zboží. Od těchto termínů plánujeme celou realizaci."
+    heading: ["Od bourání", "po otevření."]
+    lead: "Víme, že předání prodejny a její otevření jsou dva různé termíny."
+    intro: "Kdy potřebujete začít navážet zboží? Přestavbu naplánujeme tak, abychom vám do té doby předali hotovou prodejnu včetně vybavení."
+    heroAlt: "Vstup do nové prodejny INTERSPORT v Galerii Teplice"
+    heroCaption: "INTERSPORT · Galerie Teplice"
+    process: "Jak vzniká prodejna."
     phases:
-      - title: "Prohlídka a posouzení prostoru"
-      - title: "Demontáže a Shell & Core"
-      - title: "Stavební úpravy a příčky"
-      - title: "Elektroinstalace, voda a vzduchotechnika"
-      - title: "Podlahy, osvětlení a vybavení"
+      - title: "Prohlídka a příprava projektu"
+        text: "Projdeme s vámi prostor, rozsah úprav i požadavky pronajímatele. Hned na začátku prověříme, jestli bude potřeba kolaudace nebo vyjádření hasičů či hygieny. S časem na vyřízení počítáme už v harmonogramu."
+      - title: "Demontáž a příprava prostoru"
+        text: "Rozebereme vybavení, vybouráme nepotřebné příčky a odstraníme staré podlahy. Pokud to zadání vyžaduje, připravíme prostor do stavu Shell & Core."
+      - title: "Dispozice a zázemí"
+        text: "Podle návrhu vytyčíme prodejní plochu, sklad a zázemí zaměstnanců. Postavíme příčky a osadíme dveře."
+      - title: "Technické rozvody"
+        text: "Pod stropem povedeme vzduchotechniku a kabely ke svítidlům. K nové pokladně přivedeme podlahou elektřinu a data. V zázemí připravíme přívod vody a odpad."
+      - title: "Vybavení prodejny"
+        text: "Namontujeme svítidla, osadíme regály a připojíme pokladnu. Pokud chcete využít nábytek z jiné prodejny, postaráme se i o jeho přestěhování."
       - title: "Dokončení a předání prodejny"
+        text: "Společně projdeme hotovou prodejnu. Připravíme vám podklady k předání i případné kolaudaci. Pokud si přejete, zúčastníme se s vámi i jednání s úřady."
+    story:
+      label: "INTERSPORT · Galerie Teplice"
+      title: "Dvě jednotky. Jedna prodejna."
+      text:
+        - "Vpravo na první fotce ještě stojí příčka mezi dvěma obchodními jednotkami. Odstranili jsme původní dlažbu, vybourali příčku a vylili novou podlahu. Pro větší prodejnu jsme vybudovali zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč."
+        - "Nábytek jsme rozebrali v původní prodejně INTERSPORTU a přestěhovali o dvě patra níž."
+      captions: ["Odstraňování původní dlažby", "Po vybourání příčky a vylití podlahy"]
+      link: "Příběh přestavby"
+    faq:
+      - question: "Zvládnete přestavbu za provozu centra?"
+        answer: "Ano. Se správou centra domluvíme, kudy budeme vozit materiál, jak ochráníme společné prostory a kdy můžeme bourat. Hlučné práce umíme naplánovat i na noc."
+      - question: "Kdo bude koordinovat jednotlivá řemesla?"
+        answer: "Jako generální dodavatel převezmeme celou realizaci. Máme vlastní stavební tým a na specializované práce si přibíráme osvědčené dodavatele. Můžeme převzít i samostatnou etapu."
+      - question: "Co když změnu musí schválit centrála?"
+        answer: "Sami jsme řídili výstavbu prodejen na straně investora. Už při plánování s vámi projdeme, která rozhodnutí potřebují souhlas centrály a kdy musí padnout, aby navazující práce mohly začít včas."
+      - question: "Potřebujeme hotový projekt?"
+        answer: "K první schůzce stačí místo, přibližná plocha, rozsah prací a termín předání. Rádi se spojíme s vaším architektem. Projektovou dokumentaci pro vás mohou připravit také naši partneři."
+    next: { question: "Končí vám nájemní smlouva?", label: "Demolice a Shell & Core" }
+    contact: { title: "Kdy otevíráte?", text: "Napište nám, kde prodejna bude, jak je velká a kdy potřebujete začít navážet zboží." }
+    seo:
+      title: "Výstavba a přestavba prodejen | RASCON Construction"
+      description: "Přestavby a fit-out prodejen na klíč, i za provozu obchodního centra. Předáme vám hotovou prodejnu včetně vybavení v termínu, kdy potřebujete navážet zboží."
   en:
     title: "Retail"
-    intro: "First we ask when you plan to open and when you need to start bringing in stock. We work backwards from those dates."
+    heading: ["From strip-out", "to opening."]
+    lead: "We know that handing over a store and opening it are two different dates."
+    intro: "When do you need to start bringing in stock? We plan the fit-out so that by then you have a finished store, fixtures included."
+    heroAlt: "Entrance to the new INTERSPORT store at Galerie Teplice"
+    heroCaption: "INTERSPORT · Galerie Teplice"
+    process: "How a store comes together."
+    phases:
+      - title: "Site visit and project preparation"
+        text: "We walk the unit with you and go through the scope of work and the landlord's requirements. Right at the start we check whether you will need an occupancy permit or sign-off from the fire service or public health authority, and we build the approval time into the schedule."
+      - title: "Strip-out and preparation"
+        text: "We dismantle the fixtures, remove partitions you no longer need and take up the old floors. If the brief requires it, we return the unit to shell and core."
+      - title: "Layout and back of house"
+        text: "Following the design, we set out the sales floor, stockroom and staff areas. We build the partitions and hang the doors."
+      - title: "Building services"
+        text: "We run ventilation ductwork and lighting cables at ceiling level. Power and data reach the new checkout through the floor. In the back of house we prepare the water supply and drainage."
+      - title: "Store fit-out"
+        text: "We install the lighting, put up the shelving and connect the checkout. If you want to reuse furniture from another store, we will move it for you."
+      - title: "Completion and handover"
+        text: "We walk through the finished store together. We prepare the handover documents and the paperwork for any final inspection. If you wish, we will join you at meetings with the authorities."
+    story:
+      label: "INTERSPORT · Galerie Teplice"
+      title: "Two units. One store."
+      text:
+        - "In the first photo, the partition between two retail units is still standing on the right. We removed the old floor tiles, knocked down the partition and poured a new floor. For the larger store we built staff facilities and installed water lines, ventilation and an electrical distribution board."
+        - "We dismantled the furniture in INTERSPORT's original store and moved it down two floors."
+      captions: ["Removing the original floor tiles", "After the partition came down and the new floor was poured"]
+      link: "The full story"
+    faq:
+      - question: "Can you work while the shopping centre is open?"
+        answer: "Yes. We agree with centre management how materials will be delivered, how common areas will be protected and when demolition can take place. Noisy work can be scheduled at night."
+      - question: "Who coordinates the individual trades?"
+        answer: "As general contractor we take on the whole project. We have our own construction team and bring in trusted subcontractors for specialist work. We can also take on a single stage."
+      - question: "What if head office has to approve a change?"
+        answer: "We have managed store construction on the client side ourselves. During planning we go through which decisions need head office approval and when they must be made so that the following work can start on time."
+      - question: "Do we need a finished design?"
+        answer: "For a first meeting, the location, approximate floor area, scope of work and handover date are enough. We are happy to work with your architect, and our partners can also prepare the design documents for you."
+    next: { question: "Is your lease coming to an end?", label: "Demolition and shell & core" }
+    contact: { title: "When are you opening?", text: "Tell us where the store will be, how big it is and when you need to start bringing in stock." }
+    seo:
+      title: "Retail store construction and refits | RASCON Construction"
+      description: "Turnkey store fit-outs and refits, including while the shopping centre stays open. We hand over a finished, fitted store by the date you need to bring in stock."
   de:
     title: "Ladenbau"
-    intro: "Zuerst fragen wir, wann Sie eröffnen und ab wann Sie Ware anliefern möchten. Von diesen Terminen aus planen wir rückwärts."
+    heading: ["Vom Rückbau", "bis zur Eröffnung."]
+    lead: "Wir wissen: Die Übergabe eines Geschäfts und seine Eröffnung sind zwei verschiedene Termine."
+    intro: "Ab wann möchten Sie Ware anliefern? Wir planen den Umbau so, dass Sie bis dahin ein fertiges Geschäft samt Einrichtung haben."
+    heroAlt: "Eingang der neuen INTERSPORT-Filiale in der Galerie Teplice"
+    heroCaption: "INTERSPORT · Galerie Teplice"
+    process: "So entsteht ein Geschäft."
+    phases:
+      - title: "Begehung und Projektvorbereitung"
+        text: "Wir gehen mit Ihnen die Fläche, den Umfang der Arbeiten und die Vorgaben des Vermieters durch. Gleich zu Beginn klären wir, ob eine Abnahme durch die Bauaufsicht oder eine Stellungnahme von Brandschutz oder Gesundheitsamt nötig ist, und planen die Zeit dafür ein."
+      - title: "Rückbau und Vorbereitung"
+        text: "Wir demontieren die Einrichtung, brechen nicht mehr benötigte Trennwände ab und entfernen alte Bodenbeläge. Wenn es die Aufgabe verlangt, bringen wir die Fläche in den Zustand Shell & Core."
+      - title: "Grundriss und Nebenräume"
+        text: "Nach dem Entwurf stecken wir Verkaufsfläche, Lager und Personalbereich ab. Wir stellen die Trennwände und setzen die Türen ein."
+      - title: "Haustechnik"
+        text: "Unter der Decke führen wir Lüftungskanäle und die Kabel zu den Leuchten. Strom und Daten gelangen durch den Boden zur neuen Kasse. In den Nebenräumen bereiten wir Wasseranschluss und Abwasser vor."
+      - title: "Ladeneinrichtung"
+        text: "Wir montieren die Leuchten, stellen die Regale auf und schließen die Kasse an. Wenn Sie Möbel aus einer anderen Filiale weiterverwenden möchten, übernehmen wir auch den Umzug."
+      - title: "Fertigstellung und Übergabe"
+        text: "Wir gehen gemeinsam durch das fertige Geschäft. Wir bereiten die Unterlagen für die Übergabe und eine eventuelle behördliche Abnahme vor. Auf Wunsch begleiten wir Sie auch zu Terminen bei den Behörden."
+    story:
+      label: "INTERSPORT · Galerie Teplice"
+      title: "Zwei Einheiten. Ein Geschäft."
+      text:
+        - "Auf dem ersten Foto steht rechts noch die Trennwand zwischen zwei Ladeneinheiten. Wir haben die alten Fliesen entfernt, die Wand abgebrochen und einen neuen Boden gegossen. Für das größere Geschäft haben wir Nebenräume gebaut sowie Wasserleitungen, Lüftung und eine elektrische Verteilung installiert."
+        - "Die Möbel haben wir in der bisherigen INTERSPORT-Filiale abgebaut und zwei Etagen tiefer gebracht."
+      captions: ["Entfernen der alten Fliesen", "Nach dem Abbruch der Trennwand und dem Gießen des Bodens"]
+      link: "Die ganze Geschichte"
+    faq:
+      - question: "Schaffen Sie den Umbau bei laufendem Betrieb des Centers?"
+        answer: "Ja. Mit dem Centermanagement stimmen wir ab, wie Material angeliefert wird, wie wir die Allgemeinflächen schützen und wann wir abbrechen dürfen. Laute Arbeiten können wir auch nachts einplanen."
+      - question: "Wer koordiniert die einzelnen Gewerke?"
+        answer: "Als Generalunternehmer übernehmen wir die gesamte Ausführung. Wir haben ein eigenes Bauteam und ziehen für Spezialarbeiten bewährte Nachunternehmer hinzu. Wir können auch eine einzelne Bauphase übernehmen."
+      - question: "Was, wenn die Zentrale eine Änderung freigeben muss?"
+        answer: "Wir haben selbst den Bau von Filialen auf Bauherrenseite geleitet. Schon bei der Planung gehen wir mit Ihnen durch, welche Entscheidungen die Zentrale treffen muss und bis wann, damit die folgenden Arbeiten rechtzeitig beginnen können."
+      - question: "Brauchen wir eine fertige Planung?"
+        answer: "Für das erste Gespräch genügen Standort, ungefähre Fläche, Umfang der Arbeiten und Übergabetermin. Gern stimmen wir uns mit Ihrem Architekten ab. Die Planung können auch unsere Partner für Sie erstellen."
+    next: { question: "Läuft Ihr Mietvertrag aus?", label: "Rückbau und Shell & Core" }
+    contact: { title: "Wann eröffnen Sie?", text: "Schreiben Sie uns, wo das Geschäft sein wird, wie groß es ist und ab wann Sie Ware anliefern möchten." }
+    seo:
+      title: "Ladenbau und Umbau von Geschäften | RASCON Construction"
+      description: "Schlüsselfertiger Ladenbau und Umbau, auch bei laufendem Betrieb des Einkaufszentrums. Wir übergeben ein fertig eingerichtetes Geschäft zu dem Termin, an dem Sie Ware anliefern."
   hu:
     title: "Üzletépítés"
-    intro: "Először azt kérdezzük meg, mikor nyit az üzlet, és mikor kell megkezdeni az áru beszállítását. Ezekből az időpontokból kiindulva ütemezzük a munkát."
+    heading: ["A bontástól", "a nyitásig."]
+    lead: "Tudjuk, hogy az üzlet átadása és a megnyitása két különböző időpont."
+    intro: "Mikortól kell beszállítani az árut? Úgy ütemezzük az átépítést, hogy addigra berendezett, kész üzletet adjunk át."
+    heroAlt: "Az új INTERSPORT üzlet bejárata a Galerie Teplice bevásárlóközpontban"
+    heroCaption: "INTERSPORT · Galerie Teplice"
+    process: "Így készül egy üzlet."
+    phases:
+      - title: "Bejárás és tervezés-előkészítés"
+        text: "Önnel együtt bejárjuk a helyiséget, átnézzük a munkák körét és a bérbeadó előírásait. Már az elején tisztázzuk, kell-e használatbavételi engedély, illetve tűzvédelmi vagy közegészségügyi hozzájárulás, és az ügyintézés idejével is számolunk az ütemtervben."
+      - title: "Bontás és előkészítés"
+        text: "Leszereljük a berendezést, elbontjuk a felesleges válaszfalakat és eltávolítjuk a régi padlót. Ha a feladat úgy kívánja, Shell & Core állapotba hozzuk a helyiséget."
+      - title: "Alaprajz és kiszolgáló terek"
+        text: "A terv szerint kitűzzük az eladóteret, a raktárt és a személyzeti helyiségeket. Felépítjük a válaszfalakat és beépítjük az ajtókat."
+      - title: "Épületgépészet és villamos hálózat"
+        text: "A mennyezet alatt vezetjük a légcsatornákat és a lámpák kábeleit. Az új pénztárhoz a padlón át juttatjuk el az áramot és az adathálózatot. A kiszolgáló részben előkészítjük a víz- és a szennyvízcsatlakozást."
+      - title: "Az üzlet berendezése"
+        text: "Felszereljük a lámpákat, beállítjuk a polcokat és bekötjük a pénztárt. Ha egy másik üzlet bútorait szeretné felhasználni, a költöztetést is vállaljuk."
+      - title: "Befejezés és átadás"
+        text: "Együtt bejárjuk a kész üzletet. Elkészítjük az átadás és az esetleges használatbavétel dokumentációját. Kérésére a hatósági egyeztetésekre is elkísérjük."
+    story:
+      label: "INTERSPORT · Galerie Teplice"
+      title: "Két egység. Egy üzlet."
+      text:
+        - "Az első fotón jobbra még áll a két üzlethelyiséget elválasztó fal. Felszedtük a régi burkolatot, elbontottuk a falat és új padlót öntöttünk. A nagyobb üzlethez kiszolgáló helyiségeket építettünk, valamint víz- és szellőzőhálózatot és elosztószekrényt szereltünk fel."
+        - "A bútorokat az INTERSPORT korábbi üzletében szereltük szét, és két emelettel lejjebb költöztettük."
+      captions: ["A régi burkolat felszedése", "A válaszfal elbontása és a padló kiöntése után"]
+      link: "Az átépítés története"
+    faq:
+      - question: "Meg tudják oldani az átépítést a bevásárlóközpont nyitvatartása alatt?"
+        answer: "Igen. A központ üzemeltetőjével egyeztetjük, merre szállítjuk az anyagot, hogyan védjük a közös tereket és mikor bonthatunk. A zajos munkákat éjszakára is be tudjuk ütemezni."
+      - question: "Ki koordinálja az egyes szakmákat?"
+        answer: "Generálkivitelezőként a teljes kivitelezést vállaljuk. Saját építőcsapatunk van, a speciális munkákra pedig bevált alvállalkozókat vonunk be. Egy-egy önálló szakaszt is elvállalunk."
+      - question: "Mi a teendő, ha a változtatást a központnak jóvá kell hagynia?"
+        answer: "Mi magunk is irányítottunk üzletépítést a megrendelő oldalán. Már a tervezéskor átnézzük Önnel, mely döntésekhez kell a központ jóváhagyása, és meddig kell megszületniük, hogy a további munkák időben indulhassanak."
+      - question: "Kész terv kell hozzá?"
+        answer: "Az első találkozóhoz elég a helyszín, a hozzávetőleges alapterület, a munkák köre és az átadás időpontja. Szívesen egyeztetünk az építészével, a tervdokumentációt partnereink is elkészíthetik."
+    next: { question: "Lejár a bérleti szerződése?", label: "Bontás és Shell & Core" }
+    contact: { title: "Mikor nyitnak?", text: "Írja meg, hol lesz az üzlet, mekkora, és mikortól kell beszállítani az árut." }
+    seo:
+      title: "Üzletek építése és átépítése | RASCON Construction"
+      description: "Kulcsrakész üzletépítés és átépítés, akár a bevásárlóközpont nyitvatartása alatt is. Berendezett, kész üzletet adunk át, mire az árut be kell szállítani."
   pl:
     title: "Sklepy"
-    intro: "Najpierw pytamy, kiedy otwieracie sklep i kiedy musicie zacząć przyjmować dostawy towaru. Na tej podstawie ustalamy harmonogram prac."
+    heading: ["Od wyburzenia", "do otwarcia."]
+    lead: "Wiemy, że przekazanie sklepu i jego otwarcie to dwa różne terminy."
+    intro: "Od kiedy musicie przyjmować towar? Przebudowę zaplanujemy tak, aby do tego dnia przekazać Wam gotowy sklep razem z wyposażeniem."
+    heroAlt: "Wejście do nowego sklepu INTERSPORT w centrum Galerie Teplice"
+    heroCaption: "INTERSPORT · Galerie Teplice"
+    process: "Jak powstaje sklep."
+    phases:
+      - title: "Wizja lokalna i przygotowanie projektu"
+        text: "Razem z Wami obejrzymy lokal, zakres prac i wymagania wynajmującego. Już na początku sprawdzimy, czy potrzebny będzie odbiór budowlany albo opinia straży pożarnej lub sanepidu, i uwzględnimy ten czas w harmonogramie."
+      - title: "Demontaż i przygotowanie lokalu"
+        text: "Rozbierzemy wyposażenie, wyburzymy zbędne ścianki działowe i usuniemy stare posadzki. Jeśli wymaga tego zlecenie, przywrócimy lokal do stanu Shell & Core."
+      - title: "Układ i zaplecze"
+        text: "Zgodnie z projektem wytyczymy salę sprzedaży, magazyn i zaplecze dla pracowników. Postawimy ścianki działowe i osadzimy drzwi."
+      - title: "Instalacje"
+        text: "Pod stropem poprowadzimy wentylację i przewody do opraw oświetleniowych. Do nowej kasy doprowadzimy przez posadzkę zasilanie i okablowanie sieciowe. Na zapleczu przygotujemy przyłącze wody i kanalizację."
+      - title: "Wyposażenie sklepu"
+        text: "Zamontujemy oświetlenie, ustawimy regały i podłączymy kasę. Jeśli chcecie wykorzystać meble z innego sklepu, zajmiemy się także ich przeprowadzką."
+      - title: "Zakończenie i przekazanie sklepu"
+        text: "Razem przejdziemy gotowy sklep. Przygotujemy dokumenty do przekazania i ewentualnego odbioru. Na życzenie weźmiemy też udział w spotkaniach z urzędami."
+    story:
+      label: "INTERSPORT · Galerie Teplice"
+      title: "Dwa lokale. Jeden sklep."
+      text:
+        - "Na pierwszym zdjęciu po prawej stronie stoi jeszcze ścianka między dwoma lokalami handlowymi. Usunęliśmy starą posadzkę, wyburzyliśmy ściankę i wylaliśmy nową podłogę. Dla większego sklepu zbudowaliśmy zaplecze oraz wykonaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną."
+        - "Meble rozebraliśmy w dotychczasowym sklepie INTERSPORT i przenieśliśmy dwa piętra niżej."
+      captions: ["Usuwanie starej posadzki", "Po wyburzeniu ścianki i wylaniu posadzki"]
+      link: "Historia przebudowy"
+    faq:
+      - question: "Czy poradzicie sobie z przebudową w czynnym centrum handlowym?"
+        answer: "Tak. Z zarządcą centrum ustalimy, którędy będziemy dowozić materiał, jak zabezpieczymy części wspólne i kiedy możemy prowadzić wyburzenia. Głośne prace możemy zaplanować także na noc."
+      - question: "Kto będzie koordynował poszczególne branże?"
+        answer: "Jako generalny wykonawca przejmujemy całą realizację. Mamy własną ekipę budowlaną, a do prac specjalistycznych angażujemy sprawdzonych podwykonawców. Możemy też przejąć pojedynczy etap."
+      - question: "A jeśli zmianę musi zatwierdzić centrala?"
+        answer: "Sami prowadziliśmy budowy sklepów po stronie inwestora. Już przy planowaniu omówimy z Wami, które decyzje wymagają zgody centrali i do kiedy muszą zapaść, aby kolejne prace mogły ruszyć na czas."
+      - question: "Czy potrzebujemy gotowego projektu?"
+        answer: "Na pierwsze spotkanie wystarczy lokalizacja, przybliżona powierzchnia, zakres prac i termin przekazania. Chętnie skontaktujemy się z Waszym architektem. Dokumentację projektową mogą przygotować także nasi partnerzy."
+    next: { question: "Kończy się Wam umowa najmu?", label: "Rozbiórki i Shell & Core" }
+    contact: { title: "Kiedy otwieracie?", text: "Napiszcie nam, gdzie będzie sklep, jaką ma powierzchnię i od kiedy musicie przyjmować towar." }
+    seo:
+      title: "Budowa i przebudowa sklepów | RASCON Construction"
+      description: "Budowa i przebudowa sklepów pod klucz, także w czynnym centrum handlowym. Przekażemy gotowy, wyposażony sklep na dzień, w którym musicie przyjąć towar."
   sv:
     title: "Butiker"
-    intro: "Först frågar vi när ni ska öppna och när ni behöver börja ta emot varor. Sedan planerar vi arbetet utifrån de datumen."
+    heading: ["Från rivning", "till öppning."]
+    lead: "Vi vet att överlämnandet av en butik och öppningsdagen är två olika datum."
+    intro: "När behöver ni börja ta emot varor? Vi planerar ombyggnaden så att ni till dess får en färdig butik, inredning inräknad."
+    heroAlt: "Entrén till den nya INTERSPORT-butiken i Galerie Teplice"
+    heroCaption: "INTERSPORT · Galerie Teplice"
+    process: "Så blir en butik till."
+    phases:
+      - title: "Besiktning och projektförberedelse"
+        text: "Vi går igenom lokalen, arbetets omfattning och hyresvärdens krav tillsammans med er. Redan från början tar vi reda på om det krävs slutbesked eller yttrande från räddningstjänst eller miljöförvaltning, och vi räknar in handläggningstiden i tidplanen."
+      - title: "Rivning och förberedelse"
+        text: "Vi monterar ner inredningen, river onödiga mellanväggar och tar bort gamla golv. Om uppdraget kräver det återställer vi lokalen till skal (shell & core)."
+      - title: "Planlösning och personalutrymmen"
+        text: "Enligt ritningarna mäter vi ut säljyta, lager och personalutrymmen. Vi bygger mellanväggarna och sätter dörrarna."
+      - title: "Installationer"
+        text: "Under taket drar vi ventilation och kablar till armaturerna. El och data når den nya kassan genom golvet. I personalutrymmena förbereder vi vatten och avlopp."
+      - title: "Butiksinredning"
+        text: "Vi monterar belysningen, ställer upp hyllorna och ansluter kassan. Vill ni återanvända inredning från en annan butik tar vi även hand om flytten."
+      - title: "Färdigställande och överlämning"
+        text: "Vi går igenom den färdiga butiken tillsammans. Vi tar fram underlagen för överlämningen och en eventuell slutbesiktning. Om ni vill följer vi med på möten med myndigheterna."
+    story:
+      label: "INTERSPORT · Galerie Teplice"
+      title: "Två lokaler. En butik."
+      text:
+        - "På det första fotot står mellanväggen mellan två butikslokaler fortfarande kvar till höger. Vi tog bort de gamla golvplattorna, rev väggen och göt ett nytt golv. För den större butiken byggde vi personalutrymmen och installerade vattenledningar, ventilation och en elcentral."
+        - "Inredningen monterade vi ner i INTERSPORTs gamla butik och flyttade två våningar ner."
+      captions: ["De gamla golvplattorna tas bort", "Efter att väggen rivits och golvet gjutits"]
+      link: "Hela berättelsen"
+    faq:
+      - question: "Klarar ni ombyggnaden medan köpcentret är öppet?"
+        answer: "Ja. Tillsammans med centrumledningen bestämmer vi hur material ska levereras, hur gemensamma ytor skyddas och när vi får riva. Bullriga arbeten kan vi även planera nattetid."
+      - question: "Vem samordnar de olika yrkesgrupperna?"
+        answer: "Som totalentreprenör tar vi ansvar för hela genomförandet. Vi har ett eget byggteam och anlitar beprövade underentreprenörer för specialarbeten. Vi kan också ta hand om en enskild etapp."
+      - question: "Vad händer om huvudkontoret måste godkänna en ändring?"
+        answer: "Vi har själva lett butiksbyggen på beställarsidan. Redan i planeringen går vi igenom vilka beslut som kräver huvudkontorets godkännande och när de måste fattas för att nästa arbetsmoment ska kunna starta i tid."
+      - question: "Behöver vi färdiga ritningar?"
+        answer: "Till ett första möte räcker plats, ungefärlig yta, arbetets omfattning och datum för överlämning. Vi samarbetar gärna med er arkitekt, och våra partner kan också ta fram projekthandlingarna."
+    next: { question: "Går ert hyresavtal ut?", label: "Rivning och shell & core" }
+    contact: { title: "När öppnar ni?", text: "Berätta var butiken ska ligga, hur stor den är och när ni behöver börja ta emot varor." }
+    seo:
+      title: "Butiksbyggen och ombyggnader | RASCON Construction"
+      description: "Butiksinredning och ombyggnader med totalansvar, även medan köpcentret är öppet. Vi lämnar över en färdig, inredd butik till dagen då ni ska ta emot varor."

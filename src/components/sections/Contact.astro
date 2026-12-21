@@ -1,21 +1,23 @@
 ---
 import type { Dictionary } from '../../i18n/types';
 import { asset } from '../../utils/paths';
-interface Props { t: Dictionary }
-const { t } = Astro.props;
+// Na podstránkách služeb se nadpis a pokyn mění podle služby (title, text), číslo sekce se nezobrazí.
+interface Props { t: Dictionary; title?: string; text?: string[]; number?: string | false }
+const { t, title = t.contact.title, text = [t.contact.start, t.contact.project], number = '05' } = Astro.props;
+const end = /[.?!]$/.test(title) ? title.slice(-1) : '';
+const headline = end ? title.slice(0, -1) : title;
 const A = asset('');
 ---
   <section class="section pad contact" id="kontakt">
     <!-- Uspořádání podle manuálu značky 1.1, s. 17: vlevo výzva a schůzka, vpravo pokyny a osobní kontakt. -->
     <div class="contact-lead reveal">
-      <div class="small label"><span>05</span>{' ' + t.nav[4]}</div>
-      <h2><a href="mailto:vladimir.ras@rascon.cz" draggable="false">{t.contact.title.slice(0, -1)}<span>.</span></a></h2>
+      <div class="small label">{number && <span>{number}</span>}{(number ? ' ' : '') + t.nav[4]}</div>
+      <h2><a href="mailto:vladimir.ras@rascon.cz" draggable="false">{headline}{end && <span>{end}</span>}</a></h2>
       <a class="meeting" href="tel:+420739316574" draggable="false">{t.contact.meeting + ' '}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
     </div>
     <div class="contact-side">
       <div class="brief reveal">
-        <p>{t.contact.start}</p>
-        <p>{t.contact.project}</p>
+        {text.map((line) => <p>{line}</p>)}
       </div>
     <div class="person">
       <a class="portrait" href="https://www.linkedin.com/in/vladim%C3%ADr-ra%C5%A1-ba54b231/" target="_blank" rel="noopener noreferrer" aria-label="Vladimír Raš · LinkedIn">

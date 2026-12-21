@@ -214,6 +214,27 @@ const sv: Dictionary = {
       "Gång mellan matplatserna",
       "Pendellampor ovanför baren"
     ]
+  },
+  "servicePage": {
+    "label": "Tjänster",
+    "jump": "Så arbetar vi",
+    "process": "Arbetets gång",
+    "drawing": "Illustrativ ritning",
+    "next": "Gå till nästa fas",
+    "nextShort": "Nästa fas",
+    "phases": "Arbetsfaser",
+    "faq": "Vanliga frågor",
+    "photo": "Foto",
+    "enlarge": "Förstora bilden",
+    "close": "Stäng",
+    "detail": "Bilddetalj",
+    "office": "KONTOR",
+    "locker": "OMKLÄDNING",
+    "more": [
+      "Mer om butiker",
+      "Mer om kontor och industrilokaler",
+      "Mer om rivning"
+    ]
   }
 };
 

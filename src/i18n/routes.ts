@@ -1,6 +1,6 @@
 // Lokalizované adresy. Čeština je v kořeni (/), ostatní jazyky mají předponu (/en/, /de/ …).
 // Názvy sekcí v adrese (sluzby, realizace …) se překládají zde; adresu konkrétní
-// služby nebo realizace lze pro jazyk přepsat polem `slug` v jejím souboru v src/content/.
+// služby nebo realizace lze pro jazyk přepsat polem `slugs` v jejím souboru v src/content/.
 import { defaultLocale, locales, type Locale } from './locales';
 
 export const sectionSlugs = {

@@ -219,6 +219,27 @@ const cs = {
       "Průchod mezi jídelními zónami",
       "Detail závěsných svítidel nad barem"
     ]
+  },
+  "servicePage": {
+    "label": "Služby",
+    "jump": "Jak postupujeme",
+    "process": "Postup prací",
+    "drawing": "Ilustrační výkres",
+    "next": "Přejít na další fázi",
+    "nextShort": "Další fáze",
+    "phases": "Fáze prací",
+    "faq": "Časté dotazy",
+    "photo": "Foto",
+    "enlarge": "Zvětšit fotografii",
+    "close": "Zavřít",
+    "detail": "Detail fotografie",
+    "office": "KANCELÁŘ",
+    "locker": "ŠATNA",
+    "more": [
+      "Více o retailu",
+      "Více o kancelářích a průmyslových prostorech",
+      "Více o demolicích"
+    ]
   }
 };
 

@@ -145,3 +145,11 @@ Parametry v URL: `?motion=off` vypne animace, `?sluzba=retail|stavby|demolice` o
 - Přístupnost WCAG 2.2 AA: popisky tlačítek, ovládání klávesnicí, `alt` u fotografií, respektovat „omezit pohyb“.
 - Jedna stránka = jeden `<h1>`.
 - Po změně spusťte `npm test`. Změny dělejte ve vlastní větvi a slučujte přes pull request.
+
+## Podstránky služeb (Etapa 2)
+- Adresy: `/sluzby/retail/`, `/sluzby/kancelare-a-prumyslove-prostory/`, `/sluzby/demolice/` (ostatní jazyky viz `slugs` v `src/content/services/*.yaml`; pole se nesmí jmenovat `slug`, Astro by ho vzalo jako id).
+- Texty všech šesti jazyků jsou v YAML (čeština od kreativního týmu, ostatní překlady). Šablona `src/layouts/ServiceLayout.astro`, vzhled `src/styles/15-service-pages.css` (vše pod `.svc`).
+- Výkres se šesti fázemi: `scripts/service-page.js`. Retail a Demolice = SVG `src/components/animations/service/*.svg` + `scripts/animations/shop-sequence.js` (postup.js od kreativního týmu, atributy `data-*` nesmí odstranit optimalizátor). Kanceláře = stejné plátno jako na hlavní stránce (`office.js`), časy fází v YAML `times`.
+- Fázi vybírá čtenář (tlačítka, šipky, klik na výkres). Nic se nepřehrává samo, posun stránky se neblokuje, při omezeném pohybu se fáze mění hned.
+- Hlavní stránka: v rozbalené službě odkaz „Více o …“ (`servicePage.more` v překladech). Při přepnutí jazyka bez načtení ho přepisuje `main.js`.
+- Příběh přestavby INTERSPORT: `src/content/projects/intersport-teplice.yaml` (`caseStudy`), komponenta `src/components/case/CaseStudy.astro`, vzhled `16-case-study.css`.

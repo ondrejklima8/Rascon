@@ -637,6 +637,13 @@ function setLocale(code,save=false){
       return p;
     });
     $('.answer-copy',item).replaceChildren(...paragraphs);
+    // Odkaz „Více o …“ na podstránku služby v právě zvoleném jazyce.
+    const more=$('.service-more a',item);
+    if(more){
+      const hrefs=JSON.parse(more.dataset.hrefs||'{}');
+      if(hrefs[code])more.href=hrefs[code];
+      more.firstChild.nodeValue=t.servicePage.more[i];
+    }
   });
   updateDrawing(drawn);
   $('.projects-head h2').replaceChildren(t.work[0],tag('span','.'));

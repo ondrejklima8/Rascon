@@ -214,6 +214,27 @@ const pl: Dictionary = {
       "Przejście między strefami",
       "Lampy wiszące nad barem"
     ]
+  },
+  "servicePage": {
+    "label": "Usługi",
+    "jump": "Jak działamy",
+    "process": "Przebieg prac",
+    "drawing": "Rysunek poglądowy",
+    "next": "Przejdź do następnego etapu",
+    "nextShort": "Następny etap",
+    "phases": "Etapy prac",
+    "faq": "Częste pytania",
+    "photo": "Zdjęcie",
+    "enlarge": "Powiększ zdjęcie",
+    "close": "Zamknij",
+    "detail": "Szczegół zdjęcia",
+    "office": "BIURO",
+    "locker": "SZATNIA",
+    "more": [
+      "Więcej o sklepach",
+      "Więcej o biurach i przestrzeniach przemysłowych",
+      "Więcej o rozbiórkach"
+    ]
   }
 };
 

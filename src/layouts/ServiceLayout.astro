@@ -1,15 +1,19 @@
 ---
-// Šablona podstránky služby. Struktura podle zadání (úvod, fotografie, výkres, fáze,
-// zkušenosti, související realizace, FAQ, další služby, kontakt). Prázdné části se nevykreslí.
-// Vzhled je zatím technický základ – finální design dodá kreativní tým.
+// Podstránka služby (Retail, Kanceláře a průmyslové prostory, Demolice) podle prototypu
+// kreativního týmu (Sluzby-pro-Claude.zip). Pořadí: úvod s fotkou, otázka k domluvě, šest fází
+// s interaktivním výkresem, příběh zakázky, časté dotazy, odkaz na další službu, kontakt.
+// Texty jsou v src/content/services/*.yaml, ovládání výkresu v scripts/service-page.js.
 import SubpageLayout from './SubpageLayout.astro';
+import Contact from '../components/sections/Contact.astro';
+import ServiceSketch from '../components/animations/service/ServiceSketch.astro';
+import OfficeSection from '../components/animations/service/OfficeSection.astro';
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/locales';
 import { useTranslations } from '../i18n';
 import { routePath, alternatesFor } from '../i18n/routes';
 import { asset, page, absolute } from '../utils/paths';
-import { breadcrumbLd, serviceLd } from '../utils/seo';
-import { company } from '../data/company';
+import { breadcrumbLd, serviceLd, faqLd } from '../utils/seo';
+import { existsSync } from 'node:fs';
 
 interface Props {
   entry: CollectionEntry<'services'>;
@@ -20,8 +24,10 @@ interface Props {
 }
 const { entry, locale, available, related, others } = Astro.props;
 const t = useTranslations(locale);
-const c = entry.data.translations[locale]!;
-const route = { type: 'service' as const, id: entry.id, slug: entry.data.slug };
+const ui = t.servicePage;
+const data = entry.data;
+const c = data.translations[locale]!;
+const route = { type: 'service' as const, id: entry.id, slug: data.slugs };
 const alternates = alternatesFor(route, available);
 const url = absolute(page(routePath(locale, route)), Astro.site);
 const homePath = page(routePath(locale, { type: 'home' }));
@@ -30,47 +36,141 @@ const crumbs = [
   { name: t.nav[1], href: `${homePath}#sluzby` },
   { name: c.title, href: page(routePath(locale, route)) },
 ];
-const title = c.seo?.title ?? `${c.title} — RASCON Construction`;
-const description = c.seo?.description ?? c.intro ?? t.description;
+const title = c.seo?.title ?? `${c.title} | RASCON Construction`;
+const description = c.seo?.description ?? c.lead ?? c.intro ?? t.description;
 const jsonLd = [
-  serviceLd(c.title, c.intro, url, absolute(page(''), Astro.site)),
+  serviceLd(c.title, description, url, absolute(homePath, Astro.site)),
   breadcrumbLd(crumbs.map((b) => ({ name: b.name, url: absolute(b.href, Astro.site) }))),
+  ...(c.faq?.length ? [faqLd(c.faq)] : []),
 ];
+
+/** Poslední znak nadpisu (tečka, otazník) se obarví modře. */
+const accent = (text: string) => {
+  const end = /[.?!]$/.test(text) ? text.slice(-1) : '';
+  return { text: end ? text.slice(0, -1) : text, end };
+};
+/** Fotka ve více velikostech (soubory -640/-1024/-1536 nebo -700 vedle originálu). */
+const sources = (src: string, width?: number) => {
+  if (/-1536\.webp$/.test(src)) return [640, 1024, 1536].map((w) => `${asset(src.replace('-1536', `-${w}`))} ${w}w`).join(', ');
+  const small = src.replace(/\.webp$/, '-700.webp');
+  if (width && small !== src && existsSync(`public/${small}`)) return `${asset(src.replace(/\.webp$/, '-700.webp'))} 700w, ${asset(src)} ${width}w`;
+  return undefined;
+};
+const id = entry.id;
+const heading = c.heading ?? [c.title, ''];
+const phases = c.phases ?? [];
+const story = data.story;
+const storyProject = story?.project ? related.find((p) => p.id === story.project) : undefined;
+const next = data.next ? others.find((s) => s.id === data.next) : undefined;
+const arrow = 'M4 20 20 4M5 4h15v15';
+const process = accent(c.process ?? ui.process);
 ---
-<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={entry.data.hero?.src}>
-<article class="service-page" data-service={entry.id}>
-  <header class="section pad">
-    <h1>{c.title}<span>.</span></h1>
-    {c.intro && <p class="lead">{c.intro}</p>}
-  </header>
-  {entry.data.hero && (
-    <figure class="pad"><img src={asset(entry.data.hero.src)} width={entry.data.hero.width} height={entry.data.hero.height} alt={entry.data.hero.alt?.[locale] ?? ''} decoding="async"></figure>
-  )}
-  {/* Místo pro interaktivní výkres (entry.data.animation) – připravuje kreativní tým. */}
-  {c.phases?.length ? (
-    <section class="section pad phases">
-      <ol>{c.phases.map((phase, i) => <li><span class="small">{String(i + 1).padStart(2, '0')}</span><h2>{phase.title}</h2>{phase.text && <p>{phase.text}</p>}</li>)}</ol>
-    </section>
-  ) : null}
-  {c.experience?.length ? <section class="section pad">{c.experience.map((p) => <p>{p}</p>)}</section> : null}
-  {related.length > 0 && (
-    <section class="section pad related">
-      <h2>{t.work[0]}<span>.</span></h2>
-      <ul>{related.map((p) => <li><a href={page(routePath(locale, { type: 'project', id: p.id, slug: p.data.slug }))}>{p.data.translations[locale]?.title ?? p.data.translations.cs!.title}</a></li>)}</ul>
-    </section>
-  )}
-  {c.faq?.length ? (
-    <section class="section pad faq">{c.faq.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
-  ) : null}
-  {others.length > 0 && (
-    <nav class="section pad other-services" aria-label={t.nav[1]}>
-      <ul>{others.map((s) => <li><a href={page(routePath(locale, { type: 'service', id: s.id, slug: s.data.slug }))}>{s.data.translations[locale]?.title ?? s.data.translations.cs!.title}</a></li>)}</ul>
-    </nav>
-  )}
-  <section class="section pad contact-person">
-    <h2>{t.contact.title}</h2>
-    <p><strong>{company.contactPerson.name}</strong> · {t.contact.position}</p>
-    <p><a href={`tel:${company.contactPerson.phone}`}>+420 739 316 574</a> · <a href={`mailto:${company.contactPerson.email}`}>{company.contactPerson.email}</a></p>
+<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={data.hero?.src}>
+<article class="svc" id={id} data-animation={data.animation} data-times={data.times ? JSON.stringify(data.times) : undefined}>
+  <section class="svc-hero pad">
+    <div class="svc-intro">
+      <div class="small svc-label">{ui.label}<i></i>{c.title}</div>
+      <h1>{heading[0]}{heading[1] && <><br><span>{heading[1]}</span></>}</h1>
+      {c.lead && <p class="svc-lead">{c.lead}</p>}
+      {c.intro && <p>{c.intro}</p>}
+      {phases.length > 0 && <a class="svc-jump" href="#postup">{ui.jump}<svg class="svc-arr down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d={arrow}/></svg></a>}
+    </div>
+    <figure class={data.heroIllustration ? 'svc-cover illustration' : 'svc-cover'}>
+      {data.hero && <img src={asset(data.hero.src)} srcset={sources(data.hero.src, data.hero.width)} sizes="(max-width: 900px) 90vw, 46vw" width={data.hero.width} height={data.hero.height} alt={c.heroAlt ?? ''} style={data.hero.position ? `object-position:${data.hero.position}` : undefined} fetchpriority="high" decoding="async">}
+      {data.heroIllustration === 'office-section' && <OfficeSection label={c.heroAlt ?? c.title} office={ui.office} locker={ui.locker} />}
+      {(c.heroCaption || data.credit) && (
+        <figcaption>{c.heroCaption && <span>{c.heroCaption}</span>}{data.credit && <a href={data.credit.url} target="_blank" rel="noopener">{ui.photo} · {data.credit.name}</a>}</figcaption>
+      )}
+    </figure>
   </section>
+
+  {c.agreement && (
+    <section class="svc-context">
+      <h2>{accent(c.agreement.title).text}<span>{accent(c.agreement.title).end}</span></h2>
+      <div>{c.agreement.text.map((p) => <p>{p}</p>)}</div>
+    </section>
+  )}
+
+  {phases.length === 6 && data.animation && (
+    <section class="svc-process pad" id="postup" aria-labelledby="postup-nadpis">
+      <div class="small svc-label">{ui.process}</div>
+      <h2 id="postup-nadpis">{process.text}<span>{process.end}</span></h2>
+      <div class="svc-board">
+        <div class="svc-blueprint">
+          <button type="button" class="svc-drawing" aria-label={ui.next} title={ui.nextShort}><ServiceSketch animation={data.animation} /></button>
+          <small>{ui.drawing}</small>
+        </div>
+        <div class="svc-steps" role="group" aria-label={ui.phases}>
+          {phases.map((phase, k) => (
+            <button type="button" aria-pressed={k === 0 ? 'true' : 'false'} aria-controls={`faze-${k + 1}`} aria-label={`${k + 1}. ${phase.title}`}><b>{String(k + 1).padStart(2, '0')}</b><span>{phase.title}</span></button>
+          ))}
+        </div>
+        <div class="svc-explain" aria-live="polite">
+          {phases.map((phase, k) => (
+            <div id={`faze-${k + 1}`} hidden={k !== 0}><h3>{phase.title}</h3>{phase.text && <p>{phase.text}</p>}</div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {story && c.story && (
+    <section class={`svc-story pad is-${story.layout}`}>
+      <div>
+        <div class="small svc-label">{c.story.label}</div>
+        <h2>{accent(c.story.title).text}<span>{accent(c.story.title).end}</span></h2>
+        {c.story.text.map((p) => <p>{p}</p>)}
+        {storyProject && c.story.link && (
+          <a class="svc-jump" href={page(routePath(locale, { type: 'project', id: storyProject.id, slug: storyProject.data.slugs }))}>{c.story.link}<svg class="svc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d={arrow}/></svg></a>
+        )}
+      </div>
+      {story.layout === 'duo' && (
+        <div class="svc-duo" data-label={c.story.label}>
+          {story.photos.map((photo, k) => (
+            <figure>
+              <button type="button" class="svc-enlarge" aria-label={`${ui.enlarge}: ${photo.alt?.[locale] ?? ''}`} data-full={asset(photo.src)} data-caption={`${c.story!.label} · 0${k + 1}`}>
+                <img src={asset(photo.src.replace(/\.webp$/, '-700.webp'))} srcset={sources(photo.src, photo.width)} sizes="(max-width: 900px) 45vw, 24vw" width={photo.width} height={photo.height} alt={photo.alt?.[locale] ?? ''} loading="lazy" decoding="async">
+              </button>
+              {c.story!.captions[k] && <figcaption><b>{String(k + 1).padStart(2, '0')}</b> {c.story!.captions[k]}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+      {story.layout === 'grid' && (
+        <figure>
+          <div class="svc-grid">{story.photos.map((photo) => <img src={asset(photo.src)} width="400" height="533" alt={photo.alt?.[locale] ?? ''} loading="lazy" decoding="async">)}</div>
+          <figcaption><span>{c.story.captions[0]}{story.source && <> · <a href={story.source.url} target="_blank" rel="noopener">{story.source.name}</a></>}{story.source?.year && ` · ${story.source.year}`}</span></figcaption>
+        </figure>
+      )}
+      {story.layout === 'photo' && (
+        <figure>
+          <img class="svc-photo" src={asset(story.photos[0].src)} srcset={sources(story.photos[0].src, story.photos[0].width)} sizes="(max-width: 900px) 90vw, 43vw" width={story.photos[0].width} height={story.photos[0].height} alt={story.photos[0].alt?.[locale] ?? ''} loading="lazy" decoding="async">
+          {c.story.captions[0] && <figcaption>{c.story.captions[0]}</figcaption>}
+        </figure>
+      )}
+    </section>
+  )}
+
+  {c.faq?.length ? (
+    <section class="svc-faq">
+      <h2>{ui.faq}<span>.</span></h2>
+      <div>{c.faq.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
+    </section>
+  ) : null}
+
+  {next && c.next && (
+    <aside class="svc-next">
+      <span>{c.next.question}</span>
+      <a href={page(routePath(locale, { type: 'service', id: next.id, slug: next.data.slugs }))}>{c.next.label}<svg class="svc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d={arrow}/></svg></a>
+    </aside>
+  )}
 </article>
+<Contact t={t} title={c.contact?.title} text={c.contact ? [c.contact.text] : undefined} number={false} />
+{story?.layout === 'duo' && (
+  <dialog class="svc-lightbox" aria-label={ui.detail}>
+    <form method="dialog"><span></span><button>{ui.close} ×</button></form>
+    <img alt="">
+  </dialog>
+)}
+<script src="../scripts/service-page.js"></script>
 </SubpageLayout>

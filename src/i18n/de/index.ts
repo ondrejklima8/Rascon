@@ -214,6 +214,27 @@ const de: Dictionary = {
       "Durchgang zwischen Sitzbereichen",
       "Pendelleuchten über der Theke"
     ]
+  },
+  "servicePage": {
+    "label": "Leistungen",
+    "jump": "So gehen wir vor",
+    "process": "Ablauf der Arbeiten",
+    "drawing": "Illustrative Zeichnung",
+    "next": "Zur nächsten Phase",
+    "nextShort": "Nächste Phase",
+    "phases": "Bauphasen",
+    "faq": "Häufige Fragen",
+    "photo": "Foto",
+    "enlarge": "Foto vergrößern",
+    "close": "Schließen",
+    "detail": "Fotodetail",
+    "office": "BÜRO",
+    "locker": "UMKLEIDE",
+    "more": [
+      "Mehr zum Ladenbau",
+      "Mehr zu Büros und Industrieräumen",
+      "Mehr zum Rückbau"
+    ]
   }
 };
 

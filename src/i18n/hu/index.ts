@@ -214,6 +214,27 @@ const hu: Dictionary = {
       "Átjáró az étkezőrészek között",
       "Függőlámpák a pult felett"
     ]
+  },
+  "servicePage": {
+    "label": "Szolgáltatások",
+    "jump": "Így dolgozunk",
+    "process": "A munka menete",
+    "drawing": "Szemléltető rajz",
+    "next": "Tovább a következő szakaszra",
+    "nextShort": "Következő szakasz",
+    "phases": "Munkaszakaszok",
+    "faq": "Gyakori kérdések",
+    "photo": "Fotó",
+    "enlarge": "Fotó nagyítása",
+    "close": "Bezárás",
+    "detail": "Fotó részlete",
+    "office": "IRODA",
+    "locker": "ÖLTÖZŐ",
+    "more": [
+      "Bővebben az üzletépítésről",
+      "Bővebben az irodákról és ipari terekről",
+      "Bővebben a bontásról"
+    ]
   }
 };
 

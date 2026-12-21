@@ -1,0 +1,14 @@
+---
+// Ilustrační řez kanceláří a šatnou v hale (úvodní obrázek podstránky Kanceláře).
+// Popisky KANCELÁŘ / ŠATNA se překládají podle jazyka stránky.
+import raw from './office-section.svg?raw';
+interface Props { label: string; office: string; locker: string }
+const { label, office, locker } = Astro.props;
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const svg = raw
+  .replace(/ xmlns="[^"]*"/, '')
+  .replace(/aria-label="[^"]*"/, `aria-label="${escape(label)}" class="section-drawing"`)
+  .replace('>KANCELÁŘ<', `>${escape(office)}<`)
+  .replace('>ŠATNA<', `>${escape(locker)}<`);
+---
+<Fragment set:html={svg} />

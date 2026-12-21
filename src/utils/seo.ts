@@ -71,7 +71,15 @@ export function serviceLd(name: string, description: string | undefined, url: st
     name,
     ...(description ? { description } : {}),
     url,
-    provider: { '@id': `${homeUrl}#organization` },
+    provider: { '@type': 'GeneralContractor', '@id': `${homeUrl}#organization`, name: company.name, url: homeUrl },
     areaServed: { '@type': 'Country', name: 'Czechia' },
+  };
+}
+
+export function faqLd(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
   };
 }
