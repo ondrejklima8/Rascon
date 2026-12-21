@@ -239,7 +239,11 @@ const cs = {
       "Více o službě"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generální dodavatel pro výstavbu a rekonstrukce prodejen a kanceláří", "description": "Stavíme a přestavujeme prodejny, kanceláře a průmyslové prostory po celé ČR. Zajistíme celou realizaci i jednotlivé etapy."}
+  "homeSeo": {
+    "title": "RASCON Construction | Generální dodavatel pro výstavbu a rekonstrukce prodejen a kanceláří",
+    "description": "Stavíme a přestavujeme prodejny, kanceláře a průmyslové prostory po celé ČR. Zajistíme celou realizaci i jednotlivé etapy.",
+    "imageAlt": "Logo RASCON Construction na krémovém pozadí."
+  }
 };
 
 export default cs;

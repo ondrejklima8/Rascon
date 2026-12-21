@@ -234,7 +234,11 @@ const sv: Dictionary = {
       "Mer om tjänsten"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Totalentreprenör för nybyggnad och ombyggnad av butiker och kontor", "description": "Vi bygger och bygger om butiker, kontor och industrilokaler i hela Tjeckien. Vi tar hand om hela projektet eller enskilda etapper."}
+  "homeSeo": {
+    "title": "RASCON Construction | Totalentreprenör för nybyggnad och ombyggnad av butiker och kontor",
+    "description": "Vi bygger och bygger om butiker, kontor och industrilokaler i hela Tjeckien. Vi tar hand om hela projektet eller enskilda etapper.",
+    "imageAlt": "RASCON Constructions logotyp på gräddvit bakgrund."
+  }
 };
 
 export default sv;

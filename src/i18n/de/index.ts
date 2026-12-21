@@ -234,7 +234,11 @@ const de: Dictionary = {
       "Mehr zur Leistung"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generalunternehmer für Neubau und Umbau von Geschäften und Büros", "description": "Wir bauen und modernisieren Geschäfte, Büros und Industrieräume in ganz Tschechien. Wir übernehmen das gesamte Projekt oder einzelne Bauabschnitte."}
+  "homeSeo": {
+    "title": "RASCON Construction | Generalunternehmer für Neubau und Umbau von Geschäften und Büros",
+    "description": "Wir bauen und modernisieren Geschäfte, Büros und Industrieräume in ganz Tschechien. Wir übernehmen das gesamte Projekt oder einzelne Bauabschnitte.",
+    "imageAlt": "Logo von RASCON Construction auf cremefarbenem Hintergrund."
+  }
 };
 
 export default de;

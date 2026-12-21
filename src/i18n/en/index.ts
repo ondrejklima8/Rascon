@@ -234,7 +234,11 @@ const en: Dictionary = {
       "More about this service"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | General contractor for building and refitting retail stores and offices", "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages."}
+  "homeSeo": {
+    "title": "RASCON Construction | General contractor for building and refitting retail stores and offices",
+    "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages.",
+    "imageAlt": "RASCON Construction logo on a cream background."
+  }
 };
 
 export default en;

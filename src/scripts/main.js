@@ -588,6 +588,8 @@ function syncHeadMeta(code,href){
   const set=(sel,value)=>{const el=document.querySelector(sel);if(el)el.setAttribute('content',value)};
   set('meta[property="og:title"]',t.homeSeo.title);
   set('meta[property="og:description"]',t.homeSeo.description);
+  set('meta[property="og:image:alt"]',t.homeSeo.imageAlt);
+  set('meta[name="twitter:image:alt"]',t.homeSeo.imageAlt);
   set('meta[property="og:url"]',href);
   set('meta[property="og:locale"]',localeInfo[code].og);
   const alternates=$$('meta[property="og:locale:alternate"]');

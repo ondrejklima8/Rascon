@@ -234,7 +234,11 @@ const hu: Dictionary = {
       "Bővebben a szolgáltatásról"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generálkivitelező üzletek és irodák építéséhez és felújításához", "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk."}
+  "homeSeo": {
+    "title": "RASCON Construction | Generálkivitelező üzletek és irodák építéséhez és felújításához",
+    "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk.",
+    "imageAlt": "A RASCON Construction logója krémszínű háttéren."
+  }
 };
 
 export default hu;

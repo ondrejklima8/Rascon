@@ -234,7 +234,11 @@ const pl: Dictionary = {
       "Więcej o usłudze"
     ]
   },
-  "homeSeo": {"title": "RASCON Construction | Generalny wykonawca budowy i przebudowy sklepów oraz biur", "description": "Budujemy i przebudowujemy sklepy, biura i przestrzenie przemysłowe w całych Czechach. Realizujemy całe inwestycje lub poszczególne etapy."}
+  "homeSeo": {
+    "title": "RASCON Construction | Generalny wykonawca budowy i przebudowy sklepów oraz biur",
+    "description": "Budujemy i przebudowujemy sklepy, biura i przestrzenie przemysłowe w całych Czechach. Realizujemy całe inwestycje lub poszczególne etapy.",
+    "imageAlt": "Logo RASCON Construction na kremowym tle."
+  }
 };
 
 export default pl;
