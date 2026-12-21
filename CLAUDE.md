@@ -2,6 +2,8 @@
 
 Společná dokumentace (struktura, spouštění, testy, nasazení, rozdělení práce s ChatGPT) je v **[AGENTS.md](AGENTS.md)**. Čti ji jako první.
 
+Pravidla značky (RASCON Brand System 1.1) jsou v **[RASCON-AI.md](RASCON-AI.md)**. Respektuj je při každé práci na webu: fakta, tón, názvy služeb, barvy a typografii. Nevymýšlej chybějící údaje o firmě, zakázkách ani klientech. Náměty „jen k vyzkoušení“ připrav jen jako náhled.
+
 ## Stručně
 - Astro 7 + TypeScript, statický výstup do `dist/` (bez Node.js na serveru). Hosting: GitHub Pages `/Rascon/` (vývoj), FORPSI `rascon.cz` (produkce, zatím neaktivní).
 - Hlavní stránka v 6 jazycích: `/`, `/en/`, `/de/`, `/hu/`, `/pl/`, `/sv/`. Texty v `src/i18n/<jazyk>/index.ts`.

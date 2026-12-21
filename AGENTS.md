@@ -2,6 +2,8 @@
 
 Tento soubor čtou **Claude** i **ChatGPT** (a kdokoli další, kdo na webu pracuje). Popisuje strukturu projektu, rozdělení práce a pravidla, aby na sebe změny navazovaly.
 
+**Pravidla značky:** před každou prací na webu nebo obsahu si přečtěte [RASCON-AI.md](RASCON-AI.md) (RASCON Brand System 1.1: fakta, tón, barvy, typografie, rozhodnutí pro web). Podrobný manuál `01-Manual.pdf` má Ondřej; v repozitáři není kvůli velikosti. Náměty označené v manuálu „jen k vyzkoušení“ se připravují jako náhled a na web se zavádějí až po schválení.
+
 ## Rozdělení práce
 
 | Claude (technika) | ChatGPT (kreativa) |
@@ -41,7 +43,7 @@ src/
 │   ├── ServiceLayout.astro   šablona podstránky služby
 │   └── ProjectLayout.astro   šablona případové studie
 ├── content/           ★ kreativní: obsah podstránek (YAML)
-│   ├── services/      retail.yaml, kancelare-a-komercni-prostory.yaml, demolice.yaml
+│   ├── services/      retail.yaml, kancelare-a-prumyslove-prostory.yaml, demolice.yaml
 │   └── projects/      intersport-teplice.yaml, central-most.yaml, …
 ├── content.config.ts  schéma (kontrola) obsahu služeb a realizací
 ├── i18n/
@@ -74,6 +76,9 @@ scripts/               check-i18n.mjs, test-build.mjs, screenshots.mjs, deploy.s
 
 Novou animaci přidejte jako nový soubor v `src/components/animations/` (+ případně skript v `src/scripts/animations/`) a vložte ji do sekce nebo šablony.
 
+## Mobilní úvod (jen ≤ 720 px)
+Budova se postaví (0–4,2 s) a hned potom se kóta pod základnou protáhne přes displej a vyjede s fotkou INTERSPORTU pod slogan; fotka budovu překryje (do 5,45 s). Bourání Ondřej zamítl. Logika `src/scripts/animations/hero-intro.js`, vzhled `src/styles/14-mobile-intro.css`, spouští třída `html.hero-build` z `BaseLayout.astro`. Galerie má od začátku konečnou výšku, krémový kryt ji jen překrývá, takže stránka nikdy neposkočí. Při posunu stránky úvod doběhne sám (Ondřejovo přání). Ovládání galerie ho ukončí plynulým doklouznutím fotky (0,55 s); změna šířky, skrytá karta nebo omezení pohybu okamžitě. Neopakuje se. Bez JavaScriptu a s omezeným pohybem je pod sloganem rovnou fotka. Desktop se nemění.
+
 ## Texty a jazyky
 
 - Texty hlavní stránky: `src/i18n/<jazyk>/index.ts`. Čeština je vzor; každý jazyk musí mít **stejné klíče a stejný počet položek**. `npm run build` to kontroluje a při chybě skončí.
@@ -83,6 +88,13 @@ Novou animaci přidejte jako nový soubor v `src/components/animations/` (+ př�
 - Na hlavní stránce přepne jazyk text bez načtení stránky a změní adresu; staré odkazy `?lang=en` fungují dál.
 - Při přepnutí jazyka zůstává návštěvník na stejné podstránce (jazykové menu má pro každý jazyk adresu té samé stránky).
 - Neměňte marketingové texty bez schválení (kreativní tým).
+
+## Realizace na hlavní stránce
+
+- Neměnné údaje (klient, rok, plocha v m², počet fotek, čí je zakázka) jsou v `src/data/projects.ts`. Texty v jazycích (druh realizace, lokalita, popis, doba realizace, rozsah dodávky) jsou v `src/i18n/<jazyk>/index.ts` pod `projects`.
+- Popisek karty se skládá v pořadí **druh realizace · lokalita · rok** (`src/i18n/projects.ts`), u Central Most a Central Bistro navíc „Zakázka RASCONu“ / „Zkušenost týmu“. Chybějící údaje se vynechají bez pomlček. Plocha, doba a rozsah se zobrazí v detailu, jakmile se doplní.
+- Počítadlo fotek se zobrazí jen u realizací s více fotkami (`photos` > 1).
+- Central Bistro 2020 je zkušenost týmu před založením RASCONu, Central Most 2023 (toalety) je zakázka RASCONu. Toto rozlišení musí zůstat ve všech jazycích.
 
 ## Podstránky služeb a realizací
 
@@ -133,3 +145,11 @@ Parametry v URL: `?motion=off` vypne animace, `?sluzba=retail|stavby|demolice` o
 - Přístupnost WCAG 2.2 AA: popisky tlačítek, ovládání klávesnicí, `alt` u fotografií, respektovat „omezit pohyb“.
 - Jedna stránka = jeden `<h1>`.
 - Po změně spusťte `npm test`. Změny dělejte ve vlastní větvi a slučujte přes pull request.
+
+## Podstránky služeb (Etapa 2)
+- Adresy: `/sluzby/retail/`, `/sluzby/kancelare-a-prumyslove-prostory/`, `/sluzby/demolice/` (ostatní jazyky viz `slugs` v `src/content/services/*.yaml`; pole se nesmí jmenovat `slug`, Astro by ho vzalo jako id).
+- Texty všech šesti jazyků jsou v YAML (čeština od kreativního týmu, ostatní překlady). Šablona `src/layouts/ServiceLayout.astro`, vzhled `src/styles/15-service-pages.css` (vše pod `.svc`).
+- Výkres se šesti fázemi: `scripts/service-page.js`. Retail a Demolice = SVG `src/components/animations/service/*.svg` + `scripts/animations/shop-sequence.js` (postup.js od kreativního týmu, atributy `data-*` nesmí odstranit optimalizátor). Kanceláře = stejné plátno jako na hlavní stránce (`office.js`), časy fází v YAML `times`.
+- Fázi vybírá čtenář (tlačítka, šipky, klik na výkres). Nic se nepřehrává samo, posun stránky se neblokuje, při omezeném pohybu se fáze mění hned.
+- Hlavní stránka: v rozbalené službě odkaz „Více o …“ (`servicePage.more` v překladech). Při přepnutí jazyka bez načtení ho přepisuje `main.js`.
+- Příběh přestavby INTERSPORT: `src/content/projects/intersport-teplice.yaml` (`caseStudy`), komponenta `src/components/case/CaseStudy.astro`, vzhled `16-case-study.css`.

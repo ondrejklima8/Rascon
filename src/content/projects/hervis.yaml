@@ -21,25 +21,25 @@ photos:
 translations:
   cs:
     title: "Hervis"
-    projectType: "Příprava prodejny"
-    summary: "Příprava obchodní jednotky pro Hervis."
+    projectType: "Předání jednotky ve stavu Shell & Core"
+    summary: "Pro Hervis jsme připravili prázdnou obchodní jednotku k předání. Právě tak měl prostor podle zadání vypadat."
   en:
     title: "Hervis"
-    projectType: "Shop preparation"
-    summary: "Preparing a retail unit for Hervis."
+    projectType: "Unit handed over in Shell & Core condition"
+    summary: "For Hervis, we prepared an empty retail unit for handover. This is exactly how the space was meant to look according to the brief."
   de:
     title: "Hervis"
-    projectType: "Ladenvorbereitung"
-    summary: "Vorbereitung einer Ladenfläche für Hervis."
+    projectType: "Übergabe der Fläche im Shell-&-Core-Zustand"
+    summary: "Für Hervis haben wir eine leere Ladenfläche zur Übergabe vorbereitet. Genau so sollte der Raum laut Auftrag aussehen."
   hu:
     title: "Hervis"
-    projectType: "Üzlethelyiség előkészítése"
-    summary: "Üzlethelyiség előkészítése a Hervis számára."
+    projectType: "Üzlethelyiség átadása Shell & Core állapotban"
+    summary: "A Hervis számára üres üzlethelyiséget készítettünk elő átadásra. A megrendelés szerint pontosan így kellett kinéznie."
   pl:
     title: "Hervis"
-    projectType: "Przygotowanie lokalu"
-    summary: "Przygotowanie lokalu handlowego dla sieci Hervis."
+    projectType: "Przekazanie lokalu w stanie Shell & Core"
+    summary: "Dla sieci Hervis przygotowaliśmy pusty lokal handlowy do przekazania. Właśnie tak miał wyglądać zgodnie z zamówieniem."
   sv:
     title: "Hervis"
-    projectType: "Förberedelse av butikslokal"
-    summary: "Förberedelse av en butikslokal för Hervis."
+    projectType: "Lokal överlämnad i Shell & Core-skick"
+    summary: "Åt Hervis förberedde vi en tom butikslokal för överlämning. Precis så skulle lokalen se ut enligt uppdraget."

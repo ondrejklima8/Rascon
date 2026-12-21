@@ -53,7 +53,7 @@ const de: Dictionary = {
   "serviceTitle": "Was wir tun",
   "services": [
     "Ladenbau",
-    "Büros und Gewerberäume",
+    "Büros und Industrieräume",
     "Rückbau"
   ],
   "scope": "Wir übernehmen schlüsselfertige Projekte und einzelne Bauabschnitte.",
@@ -96,42 +96,55 @@ const de: Dictionary = {
     "meeting": "Oder treffen wir uns persönlich.",
     "start": "Für den Anfang reichen uns der Standort, die ungefähre Fläche, eine Beschreibung der Arbeiten und der gewünschte Übergabetermin.",
     "project": "Wenn es schon Planunterlagen gibt, hängen Sie diese bitte an die E-Mail an. Wir stimmen uns gerne mit Ihrem Architektur- oder Planungsbüro ab. Auch unsere Partner können die Unterlagen für Sie erstellen.",
-    "enquiries": "Anfragen und Projektunterlagen",
     "position": "Geschäftsführer und leitender Projektmanager",
     "companyId": "Firmen-ID",
     "vatId": "USt-IdNr.",
     "back": "Nach oben"
   },
-  "projects": [
-    [
-      "Rolltreppenrückbau · Pardubice",
-      "Demontage einer Rolltreppe bei C&A im Einkaufszentrum Pyramida in Pardubice."
-    ],
-    [
-      "Ladenvorbereitung",
-      "Vorbereitung einer Ladenfläche für Hervis."
-    ],
-    [
-      "Bäckereiausbau · Liberec",
-      "Ausbau einer Bäckerei für Lagardère am Bahnhof Liberec."
-    ],
-    [
-      "Rolltreppenrückbau · Prag",
-      "Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag."
-    ],
-    [
-      "Zusammenlegung zweier Ladenflächen · Galerie Teplice",
-      "Wir haben zwei Ladenflächen in den Rohbauzustand (Shell & Core) zurückversetzt und durch den Abbruch der Trennwände zu einer größeren Filiale verbunden. Wir bauten die Böden und Nebenräume aus und installierten Wasserleitungen, Lüftung und Stromverteiler. Die Möbel der alten Filiale demontierten wir und brachten sie zwei Etagen tiefer in die neue."
-    ],
-    [
-      "2023 · Sanierung der WC-Anlagen · RASCON",
-      "Im zweiten Obergeschoss am Foodcourt sanierten wir die Toiletten, Waschbereiche und den Wickelbereich. Wir erneuerten Wand- und Bodenfliesen, Kabinen, Decke und Beleuchtung."
-    ],
-    [
-      "2020 · Central Most · Erfahrung des Teams",
-      "Schon vor der Gründung von RASCON wirkten Mitglieder unseres Teams am Umbau des Foodcourts Central Bistro mit. Es entstanden Sitzplätze an den Bücherregalen, Bartheken und eine Spielecke."
-    ]
-  ],
+  "projects": {
+    "ca": {
+      "type": "Rolltreppenrückbau",
+      "location": "Pardubice",
+      "text": "Demontage einer Rolltreppe bei C&A im Einkaufszentrum Pyramida in Pardubice."
+    },
+    "hervis": {
+      "type": "Übergabe der Fläche im Shell-&-Core-Zustand",
+      "text": "Für Hervis haben wir eine leere Ladenfläche zur Übergabe vorbereitet. Genau so sollte der Raum laut Auftrag aussehen."
+    },
+    "lagardere": {
+      "type": "Bäckereiausbau",
+      "location": "Liberec",
+      "text": "Ausbau einer Bäckerei für Lagardère am Bahnhof Liberec."
+    },
+    "hamleys": {
+      "type": "Rolltreppenrückbau",
+      "location": "Prag",
+      "text": "Demontage einer Rolltreppe bei Hamleys in der Straße Na Příkopě in Prag."
+    },
+    "intersport": {
+      "type": "Zusammenlegung zweier Ladenflächen",
+      "location": "Galerie Teplice",
+      "text": "Wir haben zwei Ladenflächen in den Rohbauzustand (Shell & Core) zurückversetzt und durch den Abbruch der Trennwände zu einer größeren Filiale verbunden. Wir bauten die Böden und Nebenräume aus und installierten Wasserleitungen, Lüftung und Stromverteiler. Die Möbel der alten Filiale demontierten wir und brachten sie zwei Etagen tiefer in die neue."
+    },
+    "centralMost": {
+      "type": "Sanierung der WC-Anlagen",
+      "location": "Most",
+      "text": "Im zweiten Obergeschoss am Foodcourt sanierten wir die Toiletten, Waschbereiche und den Wickelbereich. Wir erneuerten Wand- und Bodenfliesen, Kabinen, Decke und Beleuchtung."
+    },
+    "centralBistro": {
+      "location": "Central Most",
+      "text": "Schon vor der Gründung von RASCON wirkten Mitglieder unseres Teams am Umbau des Foodcourts Central Bistro mit. Es entstanden Sitzplätze an den Bücherregalen, Bartheken und eine Spielecke."
+    }
+  },
+  "projectKinds": {
+    "rascon": "RASCON-Auftrag",
+    "team": "Erfahrung des Teams"
+  },
+  "projectFacts": {
+    "area": "Fläche",
+    "duration": "Bauzeit",
+    "scope": "Leistungsumfang"
+  },
   "ui": [
     "Zum Inhalt",
     "Startseite",
@@ -201,7 +214,29 @@ const de: Dictionary = {
       "Durchgang zwischen Sitzbereichen",
       "Pendelleuchten über der Theke"
     ]
-  }
+  },
+  "servicePage": {
+    "label": "Leistungen",
+    "jump": "So gehen wir vor",
+    "process": "Ablauf der Arbeiten",
+    "drawing": "Illustrative Zeichnung",
+    "next": "Zur nächsten Phase",
+    "nextShort": "Nächste Phase",
+    "phases": "Bauphasen",
+    "faq": "Häufige Fragen",
+    "photo": "Foto",
+    "enlarge": "Foto vergrößern",
+    "close": "Schließen",
+    "detail": "Fotodetail",
+    "office": "BÜRO",
+    "locker": "UMKLEIDE",
+    "more": [
+      "Mehr zum Ladenbau",
+      "Mehr zu Büros und Industrieräumen",
+      "Mehr zum Rückbau"
+    ]
+  },
+  "homeSeo": {"title": "RASCON Construction | Generalunternehmer für Ladenbau und Büros", "description": "Wir bauen und modernisieren Geschäfte, Büros und Industrieräume in ganz Tschechien. Wir übernehmen das gesamte Projekt oder einzelne Bauabschnitte."}
 };
 
 export default de;

@@ -19,6 +19,7 @@ interface Props {
   alternates: Partial<Record<Locale, string>>;
   breadcrumbs: { name: string; href: string }[];
   image?: string;
+  imageAlt?: string;
   jsonLd?: object[];
 }
 const { locale, alternates, breadcrumbs, ...rest } = Astro.props;

@@ -7,11 +7,13 @@ import { page, absolute } from '../utils/paths';
 
 export const GET: APIRoute = async ({ site }) => {
   const groups: Record<string, string>[] = [];
+  // Testovací verze (NOINDEX=true) nemá do vyhledávačů posílat žádné adresy.
+  const noindex = process.env.NOINDEX === 'true';
   const add = (route: Route, available: readonly Locale[] = locales) =>
     groups.push(alternatesFor(route, available) as Record<string, string>);
-  add({ type: 'home' });
-  for (const entry of await visibleEntries('services')) add({ type: 'service', id: entry.id, slug: entry.data.slug }, entryLocales(entry));
-  for (const entry of await visibleEntries('projects')) add({ type: 'project', id: entry.id, slug: entry.data.slug }, entryLocales(entry));
+  if (!noindex) add({ type: 'home' });
+  if (!noindex) for (const entry of await visibleEntries('services')) add({ type: 'service', id: entry.id, slug: entry.data.slugs }, entryLocales(entry));
+  if (!noindex) for (const entry of await visibleEntries('projects')) add({ type: 'project', id: entry.id, slug: entry.data.slugs }, entryLocales(entry));
 
   const url = (path: string) => absolute(page(path), site);
   const body = groups

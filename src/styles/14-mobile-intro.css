@@ -1,0 +1,31 @@
+/* Mobilní úvod: výkres budovy nad horní částí galerie (src/scripts/animations/hero-intro.js).
+   Galerie má od začátku konečnou výšku a polohu, kryt ji jen dočasně překrývá.
+   Bez JavaScriptu, s omezeným pohybem i po skončení úvodu je pod sloganem rovnou fotka. */
+.intro-cover{display:none}
+@media(max-width:720px){
+ :root{--intro-mw:clamp(186px,min(64vw,35svh),330px);--intro-top:14px}
+ :root{--intro-cover:calc(var(--intro-mw) * .8414 + var(--intro-top))}
+ .hero{position:relative;z-index:5;grid-template-areas:'kinds' 'title' 'claim';padding-bottom:30px}
+ .hero .model.motion{display:none}
+ html.hero-build .hero .model.motion{
+   display:block;position:absolute;grid-area:auto;top:calc(100% + var(--intro-top));left:50%;
+   width:var(--intro-mw);margin:0;translate:-50% 0;z-index:2;pointer-events:none
+ }
+ html.hero-build .intro-cover{
+   display:block;position:absolute;grid-area:auto;left:0;right:0;top:100%;height:var(--intro-cover);
+   background:var(--paper);z-index:1
+ }
+ .intro-line{position:absolute;bottom:0;left:40%;width:20%;height:1.5px;background:#6091B0;opacity:0}
+ .intro-line::before,.intro-line::after{content:"";position:absolute;top:-3px;width:1px;height:7px;background:inherit}
+ .intro-line::before{left:0}
+ .intro-line::after{right:0}
+ html.hero-build .showcase .slide{translate:0 var(--drop,var(--intro-cover))}
+ /* Pojistka, kdyby se skript vůbec nenačetl: po chvíli ukáže konečný stav. */
+ html.hero-build :is(.intro-cover,.hero .model.motion){animation:intro-giveup 0s 16s forwards}
+ html.hero-build .showcase .slide{animation:intro-settle 0s 16s forwards}
+}
+@media(max-width:720px) and (max-height:665px){
+ :root{--intro-mw:clamp(148px,31svh,200px);--intro-top:10px}
+}
+@keyframes intro-giveup{to{visibility:hidden}}
+@keyframes intro-settle{to{translate:0 0}}

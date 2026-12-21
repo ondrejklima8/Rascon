@@ -1,0 +1,13 @@
+---
+// Interaktivní výkres na podstránce služby (šest fází). Kreslí ho scripts/service-page.js:
+// retail a demolice = SVG od kreativního týmu (atributy data-* nesmí odstranit žádný optimalizátor),
+// kanceláře = plátno ze scripts/animations/office.js (stejná animace jako na hlavní stránce).
+import retail from './retail.svg?raw';
+import demolition from './demolice.svg?raw';
+interface Props { animation: 'retail' | 'office' | 'demolition' }
+const { animation } = Astro.props;
+const svg = animation === 'retail' ? retail : animation === 'demolition' ? demolition : '';
+---
+{animation === 'office'
+  ? <canvas class="sketch office" width="1200" height="820" aria-hidden="true"></canvas>
+  : <Fragment set:html={svg} />}

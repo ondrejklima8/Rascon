@@ -1,24 +1,305 @@
-# Služba: Demolice
-# Koncept – podstránka se zatím nepublikuje (status: draft).
-status: draft
+# Služba: Demolice. Texty od kreativního týmu (Sluzby-pro-Claude.zip, Texty.md).
+# Čeština je předloha, ostatní jazyky jsou překlady. Fakta o zakázkách neměnit bez potvrzení Ondřeje.
+status: published
 order: 3
 homeIndex: 2
+# Adresa podstránky v jednotlivých jazycích (čeština používá název souboru).
+slugs:
+  en: demolition
+  de: rueckbau
+  hu: bontas
+  pl: rozbiorki
+  sv: rivning
+animation: demolition
+# Poloha sestavy prodejny pro fáze 01–06 (demolice.svg). 05 a 06 mají stejnou polohu.
+times: [7, 5, 2, 1, 0, 0]
+hero:
+  src: assets/hervis-1536.webp
+  width: 1536
+  height: 2048
+  position: "center 43%"
+story:
+  layout: photo
+  photos:
+    - src: assets/hamleys-1536.webp
+      width: 1536
+      height: 2048
+      alt:
+        cs: "Ocelová konstrukce se dvěma kladkostroji nad odkrytým eskalátorem v pražském Hamleys"
+        en: "Steel frame with two chain hoists above the exposed escalator at Hamleys in Prague"
+        de: "Stahlkonstruktion mit zwei Kettenzügen über der freigelegten Rolltreppe bei Hamleys in Prag"
+        hu: "Acélszerkezet két láncos emelővel a feltárt mozgólépcső felett a prágai Hamleysben"
+        pl: "Stalowa konstrukcja z dwiema wciągarkami nad odsłoniętymi schodami ruchomymi w praskim Hamleys"
+        sv: "Stålkonstruktion med två kättingtelfrar över den friliggande rulltrappan på Hamleys i Prag"
+next: retail
 translations:
   cs:
     title: "Demolice"
-    intro: "Bouráme příčky, demontujeme zařízení a vyklízíme celé provozy. Jednotky uvádíme do stavu Shell & Core přesně podle technických podmínek pronajímatele – od vybourání podlah na požadovanou výšku až po šetrnou demontáž nájemnických rozvodů a vzduchotechniky."
+    heading: ["Připravíme prostor", "pro dalšího."]
+    lead: "Víme, co má po odchodu nájemce zůstat. A co musí pryč."
+    intro: "I takhle vypadá hotová zakázka. Pro Hervis jsme připravili prázdnou jednotku k předání pronajímateli ve stavu Shell & Core."
+    heroAlt: "Vyklizená obchodní jednotka Hervis s odkrytým stropem a rozvody"
+    heroCaption: "Hervis · Předání jednotky ve stavu Shell & Core"
+    agreement:
+      title: "Musí se opravdu všechno vybourat?"
+      text:
+        - "Při vracení prodejny do stavu Shell & Core nejdřív prověříme, co by mohl využít další nájemce. Proč odstraňovat funkční vzduchotechniku nebo bourat příčky, které bude za pár týdnů někdo stavět znovu?"
+        - "Se správou obchodního centra a budoucím nájemcem vám pomůžeme vyjednat, co může v prostoru zůstat. Vy tak můžete ušetřit na demolicích a nový nájemce na výstavbě."
+    process: "Zpátky do Shell & Core."
+    phases:
+      - title: "Podmínky pronajímatele"
+        text: "Projdeme technické podmínky předání. Ověříme požadovanou výšku podlahy i polohu napojovacích bodů. S pronajímatelem si potvrdíme, co v jednotce zůstane."
+      - title: "Odpojení zařízení"
+        text: "Se správou centra domluvíme odstávky. Odpojíme osvětlení i pokladní techniku a demontujeme svítidla."
+      - title: "Demontáž vybavení"
+        text: "Rozebereme pokladní pult, regály i vestavěný nábytek a demontujeme dveře do zázemí. Vybavení, které chcete dál používat, můžeme přestěhovat."
+      - title: "Příčky a rozvody"
+        text: "Vybouráme nepotřebné příčky a šetrně demontujeme rozvody a vzduchotechniku nájemce. Společné části budovy zůstanou zachované."
+      - title: "Odstranění podlah"
+        text: "Podlahu vybouráme do úrovně, kterou určil pronajímatel. Další nájemce tak má místo pro vlastní skladbu podlahy."
+      - title: "Předání prázdné jednotky"
+        text: "Společně zkontrolujeme výšku podlahy, napojovací body i ponechané rozvody. Jednotka je připravená k předání pronajímateli."
+    story:
+      label: "Hamleys · Praha"
+      title: "Jak dostat eskalátor z prodejny?"
+      text:
+        - "S demontáží eskalátoru v pražském Hamleys si před námi několik firem nevědělo rady."
+        - "Navrhli jsme proto vlastní konstrukci a nechali ji vyrobit u našeho dodavatele. S její pomocí jsme eskalátor rozebrali."
+      captions: ["Hamleys · Demontáž eskalátoru · Praha"]
+    faq:
+      - question: "Co přesně znamená Shell & Core?"
+        answer: "Shell & Core je základní stav prostoru bez interiéru předchozího nájemce. Zůstává konstrukce budovy a napojení na hlavní rozvody. Pokud další nájemce některé úpravy využije, můžeme s pronajímatelem předem domluvit, že je ponecháme."
+      - question: "Kdy vám máme poslat podmínky předání?"
+        answer: "Ideálně už s první poptávkou. Připojte místo, přibližnou plochu a datum, kdy máte prostor vrátit. Pokud podmínky ještě nemáte, můžeme zatím domluvit prohlídku."
+      - question: "Bouráte i za provozu obchodního centra?"
+        answer: "Ano. Hlučné práce a přesuny materiálu naplánujeme se správou centra podle provozu okolních prodejen. Pracovat můžeme i v noci."
+      - question: "Dokážete po demontáži postavit novou prodejnu?"
+        answer: "Ano. Převezmeme i navazující stavební práce, technické rozvody a montáž vybavení podle vašeho návrhu."
+    next: { question: "Máte pro prostor nového nájemce?", label: "Realizace prodejen" }
+    contact: { title: "Kdy jednotku vracíte?", text: "Pošlete nám místo, přibližnou plochu a termín předání. Pokud máte technické podmínky pronajímatele, přiložte je k e-mailu." }
+    seo: { title: "Demolice interiérů a návrat do Shell & Core | RASCON", description: "Před vrácením prodejny pomůžeme s obchodním centrem a dalším nájemcem domluvit, co může zůstat. Zajistíme demontáž vybavení i bourání příček." }
   en:
     title: "Demolition"
-    intro: "We remove partitions, dismantle equipment and clear entire premises. We return units to shell and core condition to the landlord’s specifications, stripping floors back to the required level and carefully removing services and ventilation systems installed by the tenant."
+    heading: ["We get the space ready", "for the next tenant."]
+    lead: "We know what has to stay when a tenant moves out. And what has to go."
+    intro: "This is what a finished job can look like too. For Hervis, we prepared an empty unit for handover to the landlord in shell and core condition."
+    heroAlt: "Cleared Hervis retail unit with exposed ceiling and services"
+    heroCaption: "Hervis · Unit handed over in shell and core condition"
+    agreement:
+      title: "Does everything really have to be stripped out?"
+      text:
+        - "When returning a store to shell and core, we first check what the next tenant could use. Why remove working ventilation or knock down partitions that someone will rebuild in a few weeks?"
+        - "We help you negotiate with the shopping centre management and the future tenant what can stay in the space. You can save on demolition, and the new tenant on the fit-out."
+    process: "Back to shell and core."
+    phases:
+      - title: "Landlord's requirements"
+        text: "We go through the technical handover requirements. We check the required floor level and the position of the connection points, and confirm with the landlord what will remain in the unit."
+      - title: "Disconnecting equipment"
+        text: "We agree shutdowns with the centre management. We disconnect the lighting and checkout equipment and take down the light fittings."
+      - title: "Removing fixtures"
+        text: "We dismantle the checkout counter, shelving and built-in furniture and remove the doors to the back of house. Anything you want to keep using, we can move for you."
+      - title: "Partitions and services"
+        text: "We knock down partitions that are no longer needed and carefully remove the tenant's services and ventilation. The shared parts of the building stay intact."
+      - title: "Removing floors"
+        text: "We break out the floor down to the level set by the landlord, leaving room for the next tenant's own floor build-up."
+      - title: "Handing over the empty unit"
+        text: "Together we check the floor level, connection points and the services left in place. The unit is ready to be handed back to the landlord."
+    story:
+      label: "Hamleys · Prague"
+      title: "How do you get an escalator out of a store?"
+      text:
+        - "Several companies before us could not work out how to dismantle the escalator at Hamleys in Prague."
+        - "So we designed our own structure and had it made by our supplier. With its help, we took the escalator apart."
+      captions: ["Hamleys · Escalator removal · Prague"]
+    faq:
+      - question: "What exactly does shell and core mean?"
+        answer: "Shell and core is the basic state of a space without the previous tenant's interior. The building structure and connections to the main services remain. If the next tenant can use some of the existing work, we can agree with the landlord in advance that it stays."
+      - question: "When should we send you the handover requirements?"
+        answer: "Ideally with your first enquiry. Include the location, approximate floor area and the date you have to return the space. If you do not have the requirements yet, we can arrange a site visit in the meantime."
+      - question: "Do you carry out demolition while the shopping centre is open?"
+        answer: "Yes. We plan noisy work and material movements with the centre management around the opening hours of the neighbouring stores. We can also work at night."
+      - question: "Can you build a new store once the strip-out is done?"
+        answer: "Yes. We also take on the follow-on construction work, building services and installation of fixtures to your design."
+    next: { question: "Do you have a new tenant for the space?", label: "Store fit-outs" }
+    contact: { title: "When are you returning the unit?", text: "Send us the location, approximate floor area and handover date. If you have the landlord's technical requirements, attach them to your email." }
+    seo: { title: "Interior strip-out and return to shell and core | RASCON", description: "Before you hand back a store, we help you agree with the shopping centre and the next tenant what can stay. We remove fixtures and knock down partitions." }
   de:
     title: "Rückbau"
-    intro: "Wir entfernen Trennwände, demontieren Anlagen und räumen ganze Betriebsstätten. Beim Rückbau auf Shell & Core halten wir uns an die technischen Vorgaben des Vermieters. Wir tragen Böden bis zur geforderten Höhe ab und demontieren die vom Mieter eingebauten Leitungen und Lüftungsanlagen fachgerecht."
+    heading: ["Wir machen die Fläche frei", "für den Nächsten."]
+    lead: "Wir wissen, was nach dem Auszug des Mieters bleiben soll. Und was raus muss."
+    intro: "Auch so sieht ein abgeschlossener Auftrag aus. Für Hervis haben wir eine leere Einheit zur Übergabe an den Vermieter im Zustand Shell & Core vorbereitet."
+    heroAlt: "Geräumte Hervis-Ladeneinheit mit freigelegter Decke und Leitungen"
+    heroCaption: "Hervis · Übergabe der Einheit im Zustand Shell & Core"
+    agreement:
+      title: "Muss wirklich alles raus?"
+      text:
+        - "Bevor wir ein Geschäft in den Zustand Shell & Core zurückbauen, prüfen wir zuerst, was der nächste Mieter nutzen könnte. Warum eine funktionierende Lüftung entfernen oder Trennwände abbrechen, die in ein paar Wochen jemand neu baut?"
+        - "Wir helfen Ihnen, mit dem Centermanagement und dem künftigen Mieter auszuhandeln, was in der Fläche bleiben kann. So sparen Sie beim Rückbau und der neue Mieter beim Ausbau."
+    process: "Zurück zu Shell & Core."
+    phases:
+      - title: "Vorgaben des Vermieters"
+        text: "Wir gehen die technischen Übergabebedingungen durch. Wir prüfen die geforderte Bodenhöhe und die Lage der Anschlusspunkte und klären mit dem Vermieter, was in der Einheit bleibt."
+      - title: "Abschalten der Anlagen"
+        text: "Mit dem Centermanagement stimmen wir die Abschaltungen ab. Wir trennen Beleuchtung und Kassentechnik und demontieren die Leuchten."
+      - title: "Demontage der Einrichtung"
+        text: "Wir bauen Kassentheke, Regale und Einbaumöbel ab und demontieren die Türen zu den Nebenräumen. Einrichtung, die Sie weiter nutzen möchten, können wir umziehen."
+      - title: "Trennwände und Leitungen"
+        text: "Wir brechen nicht benötigte Trennwände ab und demontieren die Leitungen und die Lüftung des Mieters schonend. Die gemeinsamen Gebäudeteile bleiben erhalten."
+      - title: "Entfernen der Böden"
+        text: "Den Boden tragen wir bis auf die vom Vermieter festgelegte Höhe ab. So hat der nächste Mieter Platz für seinen eigenen Bodenaufbau."
+      - title: "Übergabe der leeren Einheit"
+        text: "Gemeinsam prüfen wir Bodenhöhe, Anschlusspunkte und verbleibende Leitungen. Die Einheit ist bereit zur Übergabe an den Vermieter."
+    story:
+      label: "Hamleys · Prag"
+      title: "Wie bekommt man eine Rolltreppe aus einem Geschäft?"
+      text:
+        - "Mit dem Ausbau der Rolltreppe bei Hamleys in Prag wussten sich vor uns mehrere Firmen keinen Rat."
+        - "Deshalb haben wir eine eigene Konstruktion entworfen und bei unserem Lieferanten fertigen lassen. Mit ihrer Hilfe haben wir die Rolltreppe zerlegt."
+      captions: ["Hamleys · Demontage der Rolltreppe · Prag"]
+    faq:
+      - question: "Was genau bedeutet Shell & Core?"
+        answer: "Shell & Core ist der Grundzustand einer Fläche ohne den Innenausbau des Vormieters. Es bleiben die Gebäudekonstruktion und die Anschlüsse an die Hauptleitungen. Wenn der nächste Mieter einen Teil des Ausbaus nutzen kann, können wir mit dem Vermieter vorab vereinbaren, ihn zu belassen."
+      - question: "Wann sollen wir Ihnen die Übergabebedingungen schicken?"
+        answer: "Am besten schon mit der ersten Anfrage. Nennen Sie Standort, ungefähre Fläche und das Datum, an dem Sie die Fläche zurückgeben müssen. Wenn Sie die Bedingungen noch nicht haben, können wir vorerst eine Begehung vereinbaren."
+      - question: "Bauen Sie auch bei laufendem Betrieb des Einkaufszentrums zurück?"
+        answer: "Ja. Laute Arbeiten und Materialtransporte planen wir mit dem Centermanagement nach dem Betrieb der benachbarten Geschäfte. Wir können auch nachts arbeiten."
+      - question: "Können Sie nach dem Rückbau ein neues Geschäft bauen?"
+        answer: "Ja. Wir übernehmen auch die anschließenden Bauarbeiten, die Haustechnik und die Montage der Einrichtung nach Ihrem Entwurf."
+    next: { question: "Haben Sie einen neuen Mieter für die Fläche?", label: "Ladenbau" }
+    contact: { title: "Wann geben Sie die Einheit zurück?", text: "Schicken Sie uns Standort, ungefähre Fläche und Übergabetermin. Wenn Sie die technischen Bedingungen des Vermieters haben, hängen Sie sie an die E-Mail an." }
+    seo: { title: "Innenrückbau und Rückbau auf Shell & Core | RASCON", description: "Vor der Rückgabe Ihres Geschäfts klären wir mit dem Einkaufszentrum und dem Nachmieter, was bleiben kann. Wir demontieren die Einrichtung und brechen Trennwände ab." }
   hu:
     title: "Bontás"
-    intro: "Válaszfalakat bontunk, berendezéseket szerelünk le és teljes üzemeket ürítünk ki. A bérleményt a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő által kiépített vezetékeket és légtechnikai rendszereket gondosan leszereljük."
+    heading: ["Előkészítjük a teret", "a következő bérlőnek."]
+    lead: "Tudjuk, minek kell maradnia a bérlő kiköltözése után. És minek kell mennie."
+    intro: "Egy befejezett munka így is kinézhet. A Hervis számára egy üres egységet készítettünk elő, hogy Shell & Core állapotban adhassák vissza a bérbeadónak."
+    heroAlt: "Kiürített Hervis üzlethelyiség feltárt födémmel és vezetékekkel"
+    heroCaption: "Hervis · Az egység átadása Shell & Core állapotban"
+    agreement:
+      title: "Tényleg mindent ki kell bontani?"
+      text:
+        - "Mielőtt egy üzletet Shell & Core állapotba állítunk vissza, először megvizsgáljuk, mit tudna hasznosítani a következő bérlő. Miért szerelnénk le működő légtechnikát, vagy bontanánk el válaszfalakat, amelyeket néhány hét múlva valaki újra felépít?"
+        - "Segítünk egyeztetni a bevásárlóközpont üzemeltetőjével és a leendő bérlővel, mi maradhat a térben. Így Ön a bontáson, az új bérlő pedig a kivitelezésen spórolhat."
+    process: "Vissza Shell & Core állapotba."
+    phases:
+      - title: "A bérbeadó feltételei"
+        text: "Átnézzük az átadás műszaki feltételeit. Ellenőrizzük az előírt padlószintet és a csatlakozási pontok helyét, és a bérbeadóval egyeztetjük, mi marad az egységben."
+      - title: "A berendezések leválasztása"
+        text: "Az üzemeltetővel egyeztetjük a lekapcsolásokat. Leválasztjuk a világítást és a pénztártechnikát, és leszereljük a lámpatesteket."
+      - title: "A berendezés leszerelése"
+        text: "Szétszedjük a pénztárpultot, a polcokat és a beépített bútorokat, és leszereljük a kiszolgáló helyiségek ajtajait. A tovább használni kívánt berendezést átköltöztethetjük."
+      - title: "Válaszfalak és vezetékek"
+        text: "Elbontjuk a felesleges válaszfalakat, és gondosan leszereljük a bérlő vezetékeit és légtechnikáját. Az épület közös részei érintetlenek maradnak."
+      - title: "A padló eltávolítása"
+        text: "A padlót a bérbeadó által meghatározott szintig bontjuk vissza. Így a következő bérlőnek lesz helye a saját padlórétegrendjéhez."
+      - title: "Az üres egység átadása"
+        text: "Közösen ellenőrizzük a padlószintet, a csatlakozási pontokat és a megmaradó vezetékeket. Az egység készen áll a bérbeadónak történő átadásra."
+    story:
+      label: "Hamleys · Prága"
+      title: "Hogyan lehet kijuttatni egy mozgólépcsőt az üzletből?"
+      text:
+        - "A prágai Hamleys mozgólépcsőjének leszerelésével előttünk több cég sem tudott mit kezdeni."
+        - "Ezért saját szerkezetet terveztünk, és legyártattuk a beszállítónkkal. Ennek segítségével szedtük szét a mozgólépcsőt."
+      captions: ["Hamleys · A mozgólépcső leszerelése · Prága"]
+    faq:
+      - question: "Mit jelent pontosan a Shell & Core?"
+        answer: "A Shell & Core a tér alapállapota az előző bérlő belső kialakítása nélkül. Megmarad az épület szerkezete és a fő közművekhez való csatlakozás. Ha a következő bérlő hasznosítani tud bizonyos kialakításokat, előre megegyezhetünk a bérbeadóval, hogy ezek maradjanak."
+      - question: "Mikor küldjük el az átadási feltételeket?"
+        answer: "Ideális esetben már az első ajánlatkéréssel. Adja meg a helyszínt, a hozzávetőleges alapterületet és azt a dátumot, amikor vissza kell adnia a teret. Ha még nincsenek meg a feltételek, addig is egyeztethetünk egy bejárást."
+      - question: "A bevásárlóközpont nyitvatartása alatt is bontanak?"
+        answer: "Igen. A zajos munkákat és az anyagmozgatást az üzemeltetővel a szomszédos üzletek működéséhez igazítva tervezzük meg. Éjszaka is tudunk dolgozni."
+      - question: "A bontás után új üzletet is fel tudnak építeni?"
+        answer: "Igen. Vállaljuk a kapcsolódó építési munkákat, az épületgépészetet és a berendezés beépítését is az Ön terve szerint."
+    next: { question: "Van már új bérlő a térre?", label: "Üzletépítés" }
+    contact: { title: "Mikor adják vissza az egységet?", text: "Küldje el a helyszínt, a hozzávetőleges alapterületet és az átadás időpontját. Ha megvannak a bérbeadó műszaki feltételei, csatolja őket az e-mailhez." }
+    seo: { title: "Belső bontás és visszaállítás Shell & Core állapotba | RASCON", description: "Az üzlet visszaadása előtt segítünk megegyezni a bevásárlóközponttal és a következő bérlővel, mi maradhat. Leszereljük a berendezést és elbontjuk a válaszfalakat." }
   pl:
     title: "Rozbiórki"
-    intro: "Wyburzamy ścianki działowe, demontujemy urządzenia i opróżniamy całe obiekty. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Skuwamy podłogi do wymaganej rzędnej i ostrożnie demontujemy instalacje oraz wentylację najemcy."
+    heading: ["Przygotujemy lokal", "dla następnego najemcy."]
+    lead: "Wiemy, co ma zostać po wyprowadzce najemcy. I co musi zniknąć."
+    intro: "Tak też wygląda ukończone zlecenie. Dla Hervis przygotowaliśmy pusty lokal do przekazania wynajmującemu w stanie Shell & Core."
+    heroAlt: "Opróżniony lokal Hervis z odsłoniętym stropem i instalacjami"
+    heroCaption: "Hervis · Przekazanie lokalu w stanie Shell & Core"
+    agreement:
+      title: "Czy naprawdę wszystko trzeba wyburzyć?"
+      text:
+        - "Zanim przywrócimy sklep do stanu Shell & Core, sprawdzamy najpierw, co mógłby wykorzystać kolejny najemca. Po co usuwać sprawną wentylację albo wyburzać ścianki, które za kilka tygodni ktoś postawi od nowa?"
+        - "Pomożemy Wam wynegocjować z zarządcą centrum handlowego i przyszłym najemcą, co może zostać w lokalu. Wy zaoszczędzicie na rozbiórce, a nowy najemca na budowie."
+    process: "Z powrotem do Shell & Core."
+    phases:
+      - title: "Warunki wynajmującego"
+        text: "Omówimy warunki techniczne przekazania. Sprawdzimy wymaganą rzędną posadzki i położenie punktów przyłączeniowych oraz potwierdzimy z wynajmującym, co zostanie w lokalu."
+      - title: "Odłączenie urządzeń"
+        text: "Z zarządcą centrum ustalimy wyłączenia. Odłączymy oświetlenie i sprzęt kasowy oraz zdemontujemy oprawy."
+      - title: "Demontaż wyposażenia"
+        text: "Rozbierzemy ladę kasową, regały i meble do zabudowy oraz zdemontujemy drzwi na zaplecze. Wyposażenie, którego chcecie dalej używać, możemy przewieźć."
+      - title: "Ścianki i instalacje"
+        text: "Wyburzymy zbędne ścianki działowe i ostrożnie zdemontujemy instalacje oraz wentylację najemcy. Części wspólne budynku pozostaną nienaruszone."
+      - title: "Usunięcie posadzek"
+        text: "Posadzkę skujemy do poziomu wyznaczonego przez wynajmującego. Kolejny najemca będzie miał miejsce na własny układ warstw podłogi."
+      - title: "Przekazanie pustego lokalu"
+        text: "Wspólnie sprawdzimy rzędną posadzki, punkty przyłączeniowe i pozostawione instalacje. Lokal jest gotowy do przekazania wynajmującemu."
+    story:
+      label: "Hamleys · Praga"
+      title: "Jak wynieść schody ruchome ze sklepu?"
+      text:
+        - "Z demontażem schodów ruchomych w praskim Hamleys przed nami nie poradziło sobie kilka firm."
+        - "Dlatego zaprojektowaliśmy własną konstrukcję i zleciliśmy jej wykonanie naszemu dostawcy. Z jej pomocą rozebraliśmy schody ruchome."
+      captions: ["Hamleys · Demontaż schodów ruchomych · Praga"]
+    faq:
+      - question: "Co dokładnie oznacza Shell & Core?"
+        answer: "Shell & Core to podstawowy stan lokalu bez wykończenia poprzedniego najemcy. Zostaje konstrukcja budynku i przyłącza do głównych instalacji. Jeśli kolejny najemca wykorzysta część rozwiązań, możemy wcześniej uzgodnić z wynajmującym, że zostaną."
+      - question: "Kiedy mamy przesłać warunki przekazania?"
+        answer: "Najlepiej już z pierwszym zapytaniem. Podajcie lokalizację, przybliżoną powierzchnię i datę zwrotu lokalu. Jeśli nie macie jeszcze warunków, możemy na razie umówić wizję lokalną."
+      - question: "Czy prowadzicie rozbiórki w czynnym centrum handlowym?"
+        answer: "Tak. Głośne prace i transport materiałów planujemy z zarządcą centrum zgodnie z pracą sąsiednich sklepów. Możemy pracować także w nocy."
+      - question: "Czy po demontażu zbudujecie nowy sklep?"
+        answer: "Tak. Przejmiemy także dalsze prace budowlane, instalacje i montaż wyposażenia według Waszego projektu."
+    next: { question: "Macie nowego najemcę dla lokalu?", label: "Sklepy" }
+    contact: { title: "Kiedy zwracacie lokal?", text: "Przyślijcie nam lokalizację, przybliżoną powierzchnię i termin przekazania. Jeśli macie warunki techniczne wynajmującego, dołączcie je do e-maila." }
+    seo: { title: "Rozbiórki wnętrz i powrót do stanu Shell & Core | RASCON", description: "Przed zwrotem sklepu pomożemy uzgodnić z centrum handlowym i kolejnym najemcą, co może zostać. Zdemontujemy wyposażenie i wyburzymy ścianki." }
   sv:
     title: "Rivning"
-    intro: "Vi river mellanväggar, demonterar utrustning och tömmer hela lokaler. Vi återställer lokaler till Shell & Core enligt hyresvärdens tekniska krav. Vi bilar bort golv till rätt nivå och demonterar varsamt de ledningar och ventilationssystem som hyresgästen har installerat."
+    heading: ["Vi gör lokalen redo", "för nästa hyresgäst."]
+    lead: "Vi vet vad som ska vara kvar när en hyresgäst flyttar ut. Och vad som måste bort."
+    intro: "Så här kan också ett färdigt uppdrag se ut. Åt Hervis förberedde vi en tom lokal för överlämning till hyresvärden i skicket shell & core."
+    heroAlt: "Utrymd Hervis-butikslokal med friliggande bjälklag och installationer"
+    heroCaption: "Hervis · Lokalen överlämnad i skicket shell & core"
+    agreement:
+      title: "Måste verkligen allt rivas?"
+      text:
+        - "När en butik ska återställas till shell & core undersöker vi först vad nästa hyresgäst skulle kunna använda. Varför ta bort fungerande ventilation eller riva väggar som någon bygger upp igen om några veckor?"
+        - "Vi hjälper er att förhandla med köpcentrets förvaltning och den blivande hyresgästen om vad som kan vara kvar i lokalen. Ni kan spara på rivningen och den nya hyresgästen på byggandet."
+    process: "Tillbaka till shell & core."
+    phases:
+      - title: "Hyresvärdens villkor"
+        text: "Vi går igenom de tekniska villkoren för överlämning. Vi kontrollerar den krävda golvnivån och anslutningspunkternas placering och bekräftar med hyresvärden vad som blir kvar i lokalen."
+      - title: "Frånkoppling av utrustning"
+        text: "Vi kommer överens med förvaltningen om avstängningar. Vi kopplar bort belysning och kassautrustning och demonterar armaturerna."
+      - title: "Demontering av inredning"
+        text: "Vi tar isär kassadisken, hyllorna och den fasta inredningen och demonterar dörrarna till personalutrymmena. Inredning som ni vill fortsätta använda kan vi flytta."
+      - title: "Väggar och installationer"
+        text: "Vi river onödiga mellanväggar och demonterar varsamt hyresgästens installationer och ventilation. Byggnadens gemensamma delar lämnas orörda."
+      - title: "Borttagning av golv"
+        text: "Vi bilar bort golvet ner till den nivå som hyresvärden bestämt. Nästa hyresgäst får då plats för sin egen golvuppbyggnad."
+      - title: "Överlämning av tom lokal"
+        text: "Tillsammans kontrollerar vi golvnivån, anslutningspunkterna och de installationer som lämnas kvar. Lokalen är redo att lämnas över till hyresvärden."
+    story:
+      label: "Hamleys · Prag"
+      title: "Hur får man ut en rulltrappa ur en butik?"
+      text:
+        - "Flera företag före oss visste inte hur rulltrappan på Hamleys i Prag skulle demonteras."
+        - "Därför konstruerade vi en egen stålkonstruktion och lät vår leverantör tillverka den. Med dess hjälp tog vi isär rulltrappan."
+      captions: ["Hamleys · Demontering av rulltrappa · Prag"]
+    faq:
+      - question: "Vad betyder shell & core egentligen?"
+        answer: "Shell & core är lokalens grundskick utan den tidigare hyresgästens inredning. Byggnadens stomme och anslutningarna till huvudinstallationerna finns kvar. Om nästa hyresgäst kan använda vissa delar kan vi i förväg komma överens med hyresvärden om att de lämnas kvar."
+      - question: "När ska vi skicka villkoren för överlämning?"
+        answer: "Helst redan med er första förfrågan. Ange plats, ungefärlig yta och datum då lokalen ska lämnas tillbaka. Om ni inte har villkoren ännu kan vi boka en besiktning så länge."
+      - question: "River ni även när köpcentret är öppet?"
+        answer: "Ja. Bullriga arbeten och materialtransporter planerar vi med förvaltningen utifrån de intilliggande butikernas öppettider. Vi kan även arbeta nattetid."
+      - question: "Kan ni bygga en ny butik efter demonteringen?"
+        answer: "Ja. Vi tar även hand om efterföljande byggarbeten, installationer och montering av inredning enligt ert förslag."
+    next: { question: "Har ni en ny hyresgäst till lokalen?", label: "Butiker" }
+    contact: { title: "När lämnar ni tillbaka lokalen?", text: "Skicka plats, ungefärlig yta och datum för överlämning. Om ni har hyresvärdens tekniska villkor, bifoga dem i mejlet." }
+    seo: { title: "Invändig rivning och återställning till shell & core | RASCON", description: "Innan ni lämnar tillbaka butiken hjälper vi er att komma överens med köpcentret och nästa hyresgäst om vad som kan vara kvar. Vi demonterar inredning och river mellanväggar." }

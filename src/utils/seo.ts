@@ -44,15 +44,16 @@ export function organizationLd(t: Dictionary, locale: Locale, homeUrl: string, a
   };
 }
 
-export function websiteLd(homeUrl: string, locale: Locale) {
+/** rootUrl = kořen webu (stabilní identita napříč jazyky), pageUrl = úvodní stránka v daném jazyce. */
+export function websiteLd(rootUrl: string, pageUrl: string, locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': `${homeUrl}#website`,
-    url: homeUrl,
+    '@id': `${rootUrl}#website`,
+    url: pageUrl,
     name: company.name,
     inLanguage: localeInfo[locale].hreflang,
-    publisher: { '@id': `${homeUrl}#organization` },
+    publisher: { '@id': `${rootUrl}#organization` },
   };
 }
 
@@ -71,7 +72,15 @@ export function serviceLd(name: string, description: string | undefined, url: st
     name,
     ...(description ? { description } : {}),
     url,
-    provider: { '@id': `${homeUrl}#organization` },
+    provider: { '@type': 'GeneralContractor', '@id': `${homeUrl}#organization`, name: company.name, url: homeUrl },
     areaServed: { '@type': 'Country', name: 'Czechia' },
+  };
+}
+
+export function faqLd(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
   };
 }

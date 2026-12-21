@@ -1,11 +1,11 @@
-// Animace služby Kanceláře a komerční prostory (kreslí se na <canvas>).
+// Animace služby Kanceláře a průmyslové prostory (kreslí se na <canvas>).
 // Přehrávání, opakování a viditelnost řídí scripts/main.js (playDrawing).
 import { officeLabels } from '../../i18n/client';
 
 // The service player owns visibility, replay and the animation clock.
 export function officeDrawing(canvas, motion) {
   const end = 19.9;
-  const services = canvas.closest('.trades');
+  const services = canvas.closest('.trades, .svc-process');
   let lastOffset = 1;
   const c = canvas.getContext('2d');
   let position = -1;
@@ -38,7 +38,7 @@ export function officeDrawing(canvas, motion) {
     redraw();
     // Keep the pencil stroke in sync even when the canvas is paused or replayed.
     const offset = Math.min(1, Math.max(0, (end - t) / .55));
-    if (offset !== lastOffset) {
+    if (offset !== lastOffset && services) {
       services.style.setProperty('--flower-offset', offset);
       lastOffset = offset;
     }

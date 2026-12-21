@@ -8,6 +8,7 @@ import { useTranslations } from '../i18n';
 import { routePath, alternatesFor } from '../i18n/routes';
 import { asset, page, absolute } from '../utils/paths';
 import { breadcrumbLd } from '../utils/seo';
+import CaseStudy from '../components/case/CaseStudy.astro';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -19,7 +20,7 @@ const { entry, locale, available, services } = Astro.props;
 const t = useTranslations(locale);
 const d = entry.data;
 const c = d.translations[locale]!;
-const route = { type: 'project' as const, id: entry.id, slug: d.slug };
+const route = { type: 'project' as const, id: entry.id, slug: d.slugs };
 const alternates = alternatesFor(route, available);
 const homePath = page(routePath(locale, { type: 'home' }));
 const crumbs = [
@@ -35,10 +36,17 @@ const facts = [
 ].filter(([, v]) => v !== undefined && v !== '') as [string, string | number][];
 const galleries = (['before', 'during', 'after'] as const).filter((k) => d.photos[k].length);
 const linkedServices = services.filter((s) => d.services.some((ref) => ref.id === s.id));
+const caseStudy = d.caseStudy && c.caseStudy;
+// Odkaz zpět ve drobečkové navigaci vede u případové studie na první související službu.
+const firstService = linkedServices[0];
+if (caseStudy && firstService) crumbs.splice(1, 1, { name: firstService.data.translations[locale]?.title ?? firstService.data.translations.cs!.title, href: page(routePath(locale, { type: 'service', id: firstService.id, slug: firstService.data.slugs })) });
 const jsonLd = [breadcrumbLd(crumbs.map((b) => ({ name: b.name, url: absolute(b.href, Astro.site) })))];
 const sections = [['initialState', c.initialState], ['brief', c.brief], ['solution', c.solution], ['result', c.result]] as const;
 ---
-<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={d.photos.after[0]?.src}>
+<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={d.photos.after[0]?.src} imageAlt={d.photos.after[0]?.alt?.[locale]}>
+{caseStudy ? (
+  <CaseStudy entry={entry} locale={locale} t={t} services={linkedServices} />
+) : (
 <article class="project-page" data-project={entry.id} data-kind={d.kind}>
   <header class="section pad">
     <h1>{c.title}<span>.</span></h1>
@@ -55,8 +63,9 @@ const sections = [['initialState', c.initialState], ['brief', c.brief], ['soluti
   {d.credit && <p class="pad small"><a href={d.credit.url} target="_blank" rel="noopener noreferrer">{d.credit.name} ↗</a></p>}
   {linkedServices.length > 0 && (
     <nav class="section pad" aria-label={t.nav[1]}>
-      <ul>{linkedServices.map((s) => <li><a href={page(routePath(locale, { type: 'service', id: s.id, slug: s.data.slug }))}>{s.data.translations[locale]?.title ?? s.data.translations.cs!.title}</a></li>)}</ul>
+      <ul>{linkedServices.map((s) => <li><a href={page(routePath(locale, { type: 'service', id: s.id, slug: s.data.slugs }))}>{s.data.translations[locale]?.title ?? s.data.translations.cs!.title}</a></li>)}</ul>
     </nav>
   )}
 </article>
+)}
 </SubpageLayout>

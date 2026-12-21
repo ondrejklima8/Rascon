@@ -1,0 +1,65 @@
+/* Úpravy podle manuálu značky 1.1 (prosinec 2026). */
+.detail-copy .detail-facts {min-height:0;margin-top:6px}
+.detail-copy .detail-facts[hidden] {display:none}
+
+/* Cookies: místo plovoucí ikony jednoduchý textový odkaz v patičce (manuál s. 17). */
+.footer .foot-cookies {color:inherit;font:inherit;padding:12px 4px;margin:-12px 0 -12px clamp(14px,1.6vw,28px);text-decoration:underline;text-decoration-color:#fbf8f266;text-underline-offset:.22em;text-decoration-thickness:1px;transition:color .25s,text-decoration-color .25s}
+.footer .foot-cookies:hover,.footer .foot-cookies:focus-visible {color:#aac9dc;text-decoration-color:currentColor}
+
+/* Mobilní hlavička: dotykové plochy alespoň 44 × 44 px (manuál s. 17). Ikona menu zůstává u pravého okraje. */
+@media (max-width:720px) {
+  header .mobile-toggle {flex:none;width:44px;height:44px;margin-right:-8px;padding-right:8px;box-sizing:border-box}
+  header .locale {flex:none;min-width:44px;min-height:44px}
+  header {gap:clamp(8px,3.2vw,22px)}
+}
+
+/* Loga klientů: interakce jen u log s odkazem na realizaci. Šipka se při najetí zvýrazní a posune šikmo. */
+span.brand img {transition:none}
+span.brand:hover img {filter:grayscale(1) contrast(1.11) brightness(.66);mix-blend-mode:multiply}
+:is(a,button).brand .arrow {opacity:.76}
+:is(a,button).brand:is(:hover,:focus-visible) .arrow {opacity:1;color:var(--ink);translate:4px -4px}
+:is(a,button).brand:focus-visible {outline:2px solid #456780;outline-offset:-6px}
+@media (hover:none) {
+  :is(a,button).brand .arrow {opacity:1}
+}
+
+/* Kontakt podle manuálu značky 1.1, s. 17. Vlevo výzva (e-mail) a schůzka (telefon), vpravo pokyny a Vladimír Raš. */
+.contact {display:grid;grid-template-columns:minmax(0,44fr) minmax(0,52fr);column-gap:4%;align-items:start;padding-block:clamp(54px,5.6vw,128px) clamp(40px,4.2vw,100px)}
+.contact .label {padding-top:0;margin-bottom:clamp(22px,2.3vw,48px)}
+.contact h2 {font-size:clamp(42px,5vw,110px);line-height:1.04;letter-spacing:-.044em;text-wrap:wrap}
+.contact h2 a {display:inline-block}
+.contact h2 a:hover {color:#aac9dc}
+.meeting {display:inline-flex;align-items:center;gap:.35em;margin-top:clamp(14px,1.4vw,30px);font-size:clamp(17px,1.45vw,30px);font-weight:490;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:#aac9dc8c}
+.meeting svg {width:.8em;height:.8em;transition:translate .3s var(--ease)}
+.meeting:is(:hover,:focus-visible) {color:var(--paper);text-decoration-color:currentColor}
+.meeting:is(:hover,:focus-visible) svg {translate:3px -3px}
+.contact-side {padding-top:clamp(4px,.4vw,10px)}
+.contact .brief p {max-width:36em;font-size:clamp(16px,1.32vw,25px);line-height:1.46;letter-spacing:-.02em;text-wrap:pretty;margin-top:.95em}
+.contact .brief p:first-child {margin-top:0}
+.contact .person {border-top:1px solid #fbf8f23b;margin-top:clamp(22px,2.3vw,50px);padding-top:clamp(20px,2.1vw,46px);align-items:flex-start}
+.contact .person .portrait {width:clamp(104px,9.2vw,190px)}
+.contact .person strong {font-size:clamp(22px,1.9vw,40px);font-weight:560;letter-spacing:-.03em}
+.contact .position {font-size:clamp(14px,1.05vw,21px);color:#fbf8f2d9}
+.contact .person a {font-size:clamp(16px,1.25vw,26px);font-weight:470;letter-spacing:-.015em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:#fbf8f266}
+.contact .person a[href^="tel:"] {margin-top:.75em}
+.contact .person a[href^="mailto:"] {margin-top:.3em;text-decoration-color:#fbf8f266}
+.contact .person a:is(:hover,:focus-visible) {color:#aac9dc;text-decoration-color:currentColor}
+.contact .person .portrait {text-decoration:none}
+.contact-foot {grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;border-top:1px solid #fbf8f23b;margin-top:clamp(36px,3.8vw,90px);padding-top:clamp(18px,1.55vw,40px)}
+.contact-foot address {grid-column:1;border:0;padding:0;font-style:normal;font-size:clamp(14px,1.05vw,21px);line-height:1.5;color:#fbf8f2d9}
+.contact-foot .networks {grid-column:2;margin:0;flex-wrap:wrap}
+@media (max-width:720px) {
+  .contact {display:block;padding-block:42px 32px}
+  .contact .label {margin-bottom:24px}
+  .contact h2 {font-size:min(11vw,62px);line-height:1.07}
+  .meeting {margin-top:12px;font-size:clamp(17px,4.8vw,22px)}
+  .contact-side {margin-top:28px;padding:0}
+  .contact .brief p {font-size:16px;margin-top:14px}
+  .contact .person {margin-top:28px;padding-top:24px;align-items:center}
+  .contact .person .portrait {width:clamp(84px,26vw,132px)}
+  .contact .person strong {font-size:clamp(20px,5.6vw,28px)}
+  .contact .person a {font-size:clamp(15px,4.4vw,19px)}
+  .contact-foot {display:block;margin-top:32px;padding-top:22px}
+  .contact-foot address {font-size:14px}
+  .contact-foot .networks {margin-top:22px}
+}

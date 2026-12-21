@@ -1,0 +1,258 @@
+# Služba: Kanceláře a průmyslové prostory. Texty od kreativního týmu (Sluzby-pro-Claude.zip, Texty.md).
+# Čeština je předloha, ostatní jazyky jsou překlady. Fakta o zakázkách neměnit bez potvrzení Ondřeje.
+status: published
+order: 2
+homeIndex: 1
+# Adresa podstránky v jednotlivých jazycích (čeština používá název souboru).
+slugs:
+  en: offices-and-industrial-premises
+  de: bueros-und-industrieraeume
+  hu: irodak-es-ipari-terek
+  pl: biura-i-przestrzenie-przemyslowe
+  sv: kontor-och-industrilokaler
+animation: office
+# Čas animace kanceláře (src/scripts/animations/office.js) v sekundách pro fáze 01–06.
+times: [0, 4.52, 8.75, 10.22, 15.48, 19.9]
+heroIllustration: office-section
+next: retail
+translations:
+  cs:
+    title: "Kanceláře a průmyslové prostory"
+    heading: ["Od první příčky", "po poslední květinu."]
+    lead: "Vybudujeme vám nové kanceláře, rozšíříme ty stávající nebo je přizpůsobíme menšímu týmu."
+    intro: "V průmyslových provozech rekonstruujeme také šatny, sociální zařízení a zázemí zaměstnanců."
+    heroAlt: "Řez pracovištěm s kanceláří, kuchyňkou a šatnou ve výrobní hale"
+    heroCaption: "Kanceláře a zázemí v hale · ilustrační řez"
+    agreement:
+      title: "Uslyší kolegové vedle každý váš telefonát?"
+      text:
+        - "Když vedle zasedačky sedí tým, který celý den telefonuje, záleží i na tom, jak příčka navazuje na podhled. Ještě před stavbou s vámi a architektem projdeme, kde potřebujete klid a jestli vám ho navržené řešení zajistí."
+        - "Podle potřeby zajistíme akustický výpočet a s našimi architekty navrhneme úpravy příček a podhledů. Do výkresu si s vámi zakreslíme i stoly. Podle nich rozmístíme zásuvky a datové přípojky."
+    process: "Přestavba kanceláře."
+    phases:
+      - title: "Nové uspořádání pracoviště"
+        text: "Nejdřív se podíváme, jak budete v kancelářích pracovat. S vámi a architektem projdeme rozmístění stolů, zásuvek i to, kde se potřebujete v klidu domluvit."
+      - title: "Vyklizení a demontáže"
+        text: "Domluvíme se, co si chcete nechat. Vystěhujeme nábytek, rozebereme podhledy a odstraníme staré podlahové krytiny."
+      - title: "Příčky a podlahy"
+        text: "Postavíme příčky podle toho, jaké soukromí v jednotlivých místnostech potřebujete. Nové podlahy na sebe navážeme tak, aby u dveří nevznikly schody."
+      - title: "Rozvody a podhledy"
+        text: "Vzduchotechniku upravíme podle nových místností. K pracovním místům přivedeme elektřinu a data. Pod rozvody pak zavěsíme podhledy."
+      - title: "Nábytek a vybavení"
+        text: "Osadíme recepční pult, pracovní stoly a úložné skříně. V zadní části kanceláře připravíme kuchyňku s posezením."
+      - title: "Poslední detaily"
+        text: "Vyzkoušíme osvětlení nad stoly a nastavíme žaluzie. Pokud si přejete, připravíme vám kanceláře do posledního detailu. Od první příčky po poslední květinu."
+    faq:
+      - question: "Můžeme si nechat část nábytku?"
+        answer: "Ano. Při prohlídce se domluvíme, co chcete zachovat. Vybavení můžeme rozebrat a přestěhovat do nových prostor."
+      - question: "Může být rozhovor slyšet do vedlejší místnosti?"
+        answer: "Ano, zvuk se může šířit přes příčku i prostorem nad podhledem. Záleží hlavně na tom, z čeho je příčka postavená a jak navazuje na podhled. Proto s architektem prověříme skladbu příček i jejich napojení. Podle potřeby přizveme odborníka na akustiku."
+      - question: "Můžeme vám poslat návrh od našeho architekta?"
+        answer: "Ano. Spojíme se s ním a projdeme návaznosti stavebních prací a technických rozvodů. Pokud projektanta teprve hledáte, dokumentaci mohou připravit naši partneři."
+      - question: "Převezmete i samotnou rekonstrukci zázemí?"
+        answer: "Ano. Můžeme se postarat jen o šatny, umývárny nebo třeba kuchyňku. Rozsah společně upřesníme při prohlídce."
+      - question: "Musíme po dobu stavby zavřít celý provoz?"
+        answer: "Záleží na dispozici a na tom, které rozvody jsou společné. Při prohlídce domluvíme, co můžeme oddělit a kdy bude nutné provoz omezit."
+    next: { question: "Chystáte i novou prodejnu?", label: "Retail" }
+    contact: { title: "Co se u vás mění?", text: "Napište nám, kde máte provozovnu, co potřebujete upravit a odkdy chcete prostor používat." }
+    seo: { title: "Rekonstrukce kanceláří a průmyslových prostor | RASCON", description: "Při plánování kanceláří s vámi projdeme dispozici, akustiku i umístění zásuvek. V průmyslových provozech upravíme také šatny a sociální zázemí." }
+  en:
+    title: "Offices and industrial premises"
+    heading: ["From the first partition", "to the last plant."]
+    lead: "We build new offices, expand existing ones or adapt them for a smaller team."
+    intro: "On industrial sites we also refurbish changing rooms, washrooms and staff facilities."
+    heroAlt: "Section through a workplace with an office, kitchenette and changing room inside a production hall"
+    heroCaption: "Offices and staff facilities in a hall · illustrative section"
+    agreement:
+      title: "Will your colleagues next door hear every phone call?"
+      text:
+        - "When a team that is on the phone all day sits next to the meeting room, even the junction between the partition and the suspended ceiling matters. Before construction starts, we go through with you and your architect where you need quiet and whether the proposed design will give it to you."
+        - "If needed, we arrange an acoustic assessment and work with our architects on changes to partitions and ceilings. We also mark the desks on the drawing with you and place sockets and data points to suit them."
+    process: "An office refit."
+    phases:
+      - title: "New workplace layout"
+        text: "First we look at how you will work in the offices. Together with you and your architect we go through the desk layout, the sockets and where you need a quiet place to talk."
+      - title: "Clearing and strip-out"
+        text: "We agree on what you want to keep. We move out the furniture, take down the suspended ceilings and remove the old floor coverings."
+      - title: "Partitions and floors"
+        text: "We build partitions according to the privacy each room needs. The new floors are matched so that there are no steps at the doors."
+      - title: "Services and ceilings"
+        text: "We adapt the ventilation to the new rooms and bring power and data to the workstations. Then we hang the suspended ceilings below the services."
+      - title: "Furniture and fit-out"
+        text: "We install the reception desk, workstations and storage cabinets. At the back of the office we fit out a kitchenette with seating."
+      - title: "Final details"
+        text: "We test the lighting above the desks and adjust the blinds. If you wish, we will get the offices ready down to the last detail. From the first partition to the last plant."
+    faq:
+      - question: "Can we keep some of the furniture?"
+        answer: "Yes. During the site visit we agree on what you want to keep. We can dismantle the furniture and move it to the new space."
+      - question: "Can a conversation be heard in the next room?"
+        answer: "Yes, sound can travel through the partition wall as well as through the void above the suspended ceiling. It depends mainly on how the partition is built and how it meets the ceiling. That is why we check the partition build-up and its connections with your architect. If needed, we bring in an acoustics specialist."
+      - question: "Can we send you a design from our own architect?"
+        answer: "Yes. We get in touch with them and go through how the construction work and building services fit together. If you are still looking for a designer, our partners can prepare the documents."
+      - question: "Will you take on just the staff facilities?"
+        answer: "Yes. We can handle only the changing rooms, washrooms or, for example, a kitchenette. We agree on the exact scope during the site visit."
+      - question: "Do we have to close the whole site during the works?"
+        answer: "It depends on the layout and which services are shared. During the site visit we agree on what can be separated and when operations will need to be limited."
+    next: { question: "Planning a new store as well?", label: "Retail" }
+    contact: { title: "What is changing for you?", text: "Tell us where your premises are, what needs to change and from when you want to use the space." }
+    seo: { title: "Office refurbishment and industrial premises | RASCON", description: "When planning offices, we go through the layout, acoustics and socket positions with you. On industrial sites we also refurbish changing rooms and staff facilities." }
+  de:
+    title: "Büros und Industrieräume"
+    heading: ["Von der ersten Trennwand", "bis zur letzten Pflanze."]
+    lead: "Wir bauen neue Büros, erweitern bestehende oder passen sie an ein kleineres Team an."
+    intro: "In Industriebetrieben sanieren wir auch Umkleiden, Sanitärräume und Sozialbereiche."
+    heroAlt: "Schnitt durch einen Arbeitsbereich mit Büro, Teeküche und Umkleide in einer Produktionshalle"
+    heroCaption: "Büros und Sozialräume in der Halle · Schnitt zur Veranschaulichung"
+    agreement:
+      title: "Hören die Kollegen nebenan jedes Ihrer Telefonate?"
+      text:
+        - "Sitzt neben dem Besprechungsraum ein Team, das den ganzen Tag telefoniert, kommt es auch darauf an, wie die Trennwand an die abgehängte Decke anschließt. Noch vor Baubeginn gehen wir mit Ihnen und dem Architekten durch, wo Sie Ruhe brauchen und ob die geplante Lösung sie bietet."
+        - "Bei Bedarf sorgen wir für eine akustische Berechnung und planen mit unseren Architekten Anpassungen an Wänden und Decken. Gemeinsam zeichnen wir auch die Schreibtische in den Plan ein und setzen Steckdosen und Datenanschlüsse danach."
+    process: "Umbau eines Büros."
+    phases:
+      - title: "Neue Arbeitsplatzaufteilung"
+        text: "Zuerst schauen wir uns an, wie Sie in den Büros arbeiten werden. Mit Ihnen und dem Architekten gehen wir die Anordnung der Tische und Steckdosen durch und klären, wo Sie ungestört sprechen müssen."
+      - title: "Räumung und Demontage"
+        text: "Wir besprechen, was Sie behalten möchten. Wir räumen die Möbel aus, bauen die abgehängten Decken ab und entfernen alte Bodenbeläge."
+      - title: "Trennwände und Böden"
+        text: "Wir stellen Trennwände so, wie viel Privatsphäre jeder Raum braucht. Die neuen Böden schließen so aneinander an, dass an den Türen keine Stufen entstehen."
+      - title: "Leitungen und Decken"
+        text: "Die Lüftung passen wir an die neuen Räume an und bringen Strom und Daten an die Arbeitsplätze. Unter den Leitungen hängen wir dann die Decken ab."
+      - title: "Möbel und Ausstattung"
+        text: "Wir montieren Empfangstheke, Arbeitstische und Schränke. Im hinteren Teil des Büros richten wir eine Teeküche mit Sitzecke ein."
+      - title: "Letzte Details"
+        text: "Wir testen die Beleuchtung über den Tischen und stellen die Jalousien ein. Auf Wunsch bereiten wir die Büros bis ins letzte Detail vor. Von der ersten Trennwand bis zur letzten Pflanze."
+    faq:
+      - question: "Können wir einen Teil der Möbel behalten?"
+        answer: "Ja. Bei der Begehung besprechen wir, was Sie behalten möchten. Die Möbel können wir abbauen und in die neuen Räume bringen."
+      - question: "Kann man ein Gespräch im Nebenraum hören?"
+        answer: "Ja, Schall kann sich durch die Trennwand und auch über den Hohlraum oberhalb der abgehängten Decke ausbreiten. Entscheidend ist vor allem, wie die Trennwand aufgebaut ist und wie sie an die Decke anschließt. Deshalb prüfen wir mit dem Architekten den Wandaufbau und die Anschlüsse. Bei Bedarf ziehen wir einen Akustiker hinzu."
+      - question: "Können wir Ihnen den Entwurf unseres Architekten schicken?"
+        answer: "Ja. Wir nehmen Kontakt mit ihm auf und stimmen die Bauarbeiten und die Haustechnik aufeinander ab. Wenn Sie noch einen Planer suchen, können unsere Partner die Unterlagen erstellen."
+      - question: "Übernehmen Sie auch nur die Sanierung der Sozialräume?"
+        answer: "Ja. Wir können uns nur um Umkleiden, Waschräume oder zum Beispiel eine Teeküche kümmern. Den Umfang klären wir gemeinsam bei der Begehung."
+      - question: "Müssen wir während der Bauzeit den ganzen Betrieb schließen?"
+        answer: "Das hängt vom Grundriss ab und davon, welche Leitungen gemeinsam genutzt werden. Bei der Begehung vereinbaren wir, was sich abtrennen lässt und wann der Betrieb eingeschränkt werden muss."
+    next: { question: "Planen Sie auch ein neues Geschäft?", label: "Ladenbau" }
+    contact: { title: "Was ändert sich bei Ihnen?", text: "Schreiben Sie uns, wo sich Ihr Betrieb befindet, was angepasst werden soll und ab wann Sie die Räume nutzen möchten." }
+    seo: { title: "Büroumbau und Sanierung von Industrieräumen | RASCON", description: "Bei der Büroplanung gehen wir mit Ihnen Grundriss, Akustik und die Lage der Steckdosen durch. In Industriebetrieben sanieren wir auch Umkleiden und Sozialräume." }
+  hu:
+    title: "Irodák és ipari terek"
+    heading: ["Az első válaszfaltól", "az utolsó virágig."]
+    lead: "Új irodát építünk, bővítjük a meglévőt, vagy átalakítjuk egy kisebb csapat számára."
+    intro: "Ipari üzemekben öltözőket, vizesblokkokat és dolgozói kiszolgáló helyiségeket is felújítunk."
+    heroAlt: "Metszet egy gyártócsarnokban kialakított irodáról, teakonyháról és öltözőről"
+    heroCaption: "Irodák és kiszolgáló helyiségek a csarnokban · szemléltető metszet"
+    agreement:
+      title: "A szomszédban minden telefonhívását hallják a kollégák?"
+      text:
+        - "Ha a tárgyaló mellett egy egész nap telefonáló csapat ül, az is számít, hogyan csatlakozik a válaszfal az álmennyezethez. Még az építés előtt átnézzük Önnel és az építésszel, hol van szüksége csendre, és a tervezett megoldás biztosítja-e azt."
+        - "Szükség esetén akusztikai számítást készíttetünk, és építészeinkkel javaslatot teszünk a válaszfalak és álmennyezetek módosítására. Az asztalokat is berajzoljuk Önnel a tervbe, és ezek alapján helyezzük el a konnektorokat és adatcsatlakozókat."
+    process: "Egy iroda átépítése."
+    phases:
+      - title: "Új munkahelyi elrendezés"
+        text: "Először megnézzük, hogyan fognak dolgozni az irodában. Önnel és az építésszel átnézzük az asztalok és konnektorok elhelyezését, és azt is, hol kell nyugodtan egyeztetni."
+      - title: "Kiürítés és bontás"
+        text: "Megbeszéljük, mit szeretne megtartani. Kiköltöztetjük a bútorokat, leszereljük az álmennyezetet és eltávolítjuk a régi padlóburkolatot."
+      - title: "Válaszfalak és padlók"
+        text: "A válaszfalakat aszerint építjük, mennyi elkülönülésre van szükség az egyes helyiségekben. Az új padlókat úgy csatlakoztatjuk egymáshoz, hogy az ajtóknál ne legyen lépcső."
+      - title: "Vezetékek és álmennyezet"
+        text: "A légtechnikát az új helyiségekhez igazítjuk, a munkahelyekhez áramot és adathálózatot vezetünk. A vezetékek alá ezután felszereljük az álmennyezetet."
+      - title: "Bútorok és berendezés"
+        text: "Beépítjük a recepciós pultot, a munkaasztalokat és a tárolószekrényeket. Az iroda hátsó részében teakonyhát alakítunk ki ülőhelyekkel."
+      - title: "Utolsó részletek"
+        text: "Kipróbáljuk az asztalok feletti világítást és beállítjuk a redőnyöket. Ha szeretné, az irodát az utolsó részletig előkészítjük. Az első válaszfaltól az utolsó virágig."
+    faq:
+      - question: "Megtarthatjuk a bútorok egy részét?"
+        answer: "Igen. A bejáráskor megbeszéljük, mit szeretne megtartani. A berendezést szétszedhetjük és átköltöztethetjük az új helyre."
+      - question: "Hallható lehet egy beszélgetés a szomszéd helyiségben?"
+        answer: "Igen, a hang a válaszfalon keresztül és az álmennyezet feletti téren át is terjedhet. Ez főleg attól függ, milyen a válaszfal rétegrendje, és hogyan csatlakozik az álmennyezethez. Ezért az építésszel ellenőrizzük a válaszfalak felépítését és csatlakozásait. Szükség esetén akusztikai szakembert is bevonunk."
+      - question: "Elküldhetjük Önöknek a saját építészünk tervét?"
+        answer: "Igen. Felvesszük vele a kapcsolatot, és átnézzük az építési munkák és az épületgépészet összefüggéseit. Ha még tervezőt keres, a dokumentációt partnereink is elkészíthetik."
+      - question: "Csak a kiszolgáló helyiségek felújítását is vállalják?"
+        answer: "Igen. Vállalhatjuk csak az öltözőket, mosdókat vagy például egy teakonyhát. A pontos terjedelmet a bejáráskor közösen egyeztetjük."
+      - question: "Az építés idejére be kell zárnunk az egész üzemet?"
+        answer: "Ez az alaprajztól és attól függ, mely vezetékek közösek. A bejáráskor megbeszéljük, mit tudunk leválasztani, és mikor kell korlátozni a működést."
+    next: { question: "Új üzletet is terveznek?", label: "Üzletépítés" }
+    contact: { title: "Mi változik Önöknél?", text: "Írja meg, hol van a telephelye, mit kell átalakítani, és mikortól szeretné használni a teret." }
+    seo: { title: "Irodafelújítás és ipari terek átalakítása | RASCON", description: "Az iroda tervezésekor átnézzük Önnel az elrendezést, az akusztikát és a konnektorok helyét. Ipari üzemekben öltözőket és szociális helyiségeket is felújítunk." }
+  pl:
+    title: "Biura i przestrzenie przemysłowe"
+    heading: ["Od pierwszej ścianki", "po ostatni kwiat."]
+    lead: "Zbudujemy nowe biuro, rozbudujemy istniejące albo dopasujemy je do mniejszego zespołu."
+    intro: "W zakładach przemysłowych remontujemy także szatnie, węzły sanitarne i zaplecze dla pracowników."
+    heroAlt: "Przekrój stanowiska pracy z biurem, aneksem kuchennym i szatnią w hali produkcyjnej"
+    heroCaption: "Biura i zaplecze w hali · przekrój poglądowy"
+    agreement:
+      title: "Czy koledzy za ścianą usłyszą każdą Waszą rozmowę telefoniczną?"
+      text:
+        - "Gdy obok sali konferencyjnej siedzi zespół, który cały dzień rozmawia przez telefon, liczy się nawet to, jak ścianka łączy się z sufitem podwieszanym. Jeszcze przed budową przejdziemy z Wami i architektem, gdzie potrzebujecie ciszy i czy zaprojektowane rozwiązanie ją zapewni."
+        - "W razie potrzeby zlecimy obliczenia akustyczne i z naszymi architektami zaproponujemy zmiany ścianek i sufitów. Razem naniesiemy na rysunek także biurka i według nich rozmieścimy gniazdka i przyłącza danych."
+    process: "Przebudowa biura."
+    phases:
+      - title: "Nowy układ miejsc pracy"
+        text: "Najpierw sprawdzimy, jak będziecie pracować w biurze. Z Wami i architektem omówimy rozmieszczenie biurek i gniazdek oraz to, gdzie potrzebujecie spokojnego miejsca do rozmów."
+      - title: "Opróżnienie i demontaż"
+        text: "Ustalimy, co chcecie zachować. Wyniesiemy meble, zdemontujemy sufity podwieszane i usuniemy stare wykładziny."
+      - title: "Ścianki i podłogi"
+        text: "Postawimy ścianki działowe zależnie od tego, ile prywatności potrzeba w poszczególnych pomieszczeniach. Nowe podłogi połączymy tak, by przy drzwiach nie powstały progi."
+      - title: "Instalacje i sufity"
+        text: "Dostosujemy wentylację do nowych pomieszczeń i doprowadzimy prąd oraz dane do stanowisk pracy. Pod instalacjami zamontujemy sufity podwieszane."
+      - title: "Meble i wyposażenie"
+        text: "Zamontujemy ladę recepcji, biurka i szafy. W tylnej części biura przygotujemy aneks kuchenny z miejscem do siedzenia."
+      - title: "Ostatnie szczegóły"
+        text: "Sprawdzimy oświetlenie nad biurkami i wyregulujemy żaluzje. Jeśli chcecie, przygotujemy biuro do ostatniego szczegółu. Od pierwszej ścianki po ostatni kwiat."
+    faq:
+      - question: "Czy możemy zachować część mebli?"
+        answer: "Tak. Podczas wizji lokalnej ustalimy, co chcecie zachować. Meble możemy zdemontować i przewieźć do nowych pomieszczeń."
+      - question: "Czy rozmowę może być słychać w sąsiednim pomieszczeniu?"
+        answer: "Tak, dźwięk może przenikać przez ściankę działową, a także przez przestrzeń nad sufitem podwieszanym. Zależy to głównie od tego, z czego zbudowana jest ścianka i jak łączy się z sufitem. Dlatego z architektem sprawdzimy budowę ścianek i ich połączenia. W razie potrzeby zaprosimy specjalistę od akustyki."
+      - question: "Czy możemy przesłać projekt naszego architekta?"
+        answer: "Tak. Skontaktujemy się z nim i omówimy powiązania prac budowlanych z instalacjami. Jeśli dopiero szukacie projektanta, dokumentację mogą przygotować nasi partnerzy."
+      - question: "Czy podejmiecie się samego remontu zaplecza?"
+        answer: "Tak. Możemy zająć się tylko szatniami, umywalniami albo na przykład aneksem kuchennym. Zakres ustalimy wspólnie podczas wizji lokalnej."
+      - question: "Czy na czas budowy musimy zamknąć cały zakład?"
+        answer: "To zależy od układu pomieszczeń i od tego, które instalacje są wspólne. Podczas wizji lokalnej ustalimy, co da się oddzielić i kiedy trzeba będzie ograniczyć pracę."
+    next: { question: "Planujecie też nowy sklep?", label: "Sklepy" }
+    contact: { title: "Co się u Was zmienia?", text: "Napiszcie nam, gdzie jest Wasz zakład, co trzeba zmienić i od kiedy chcecie korzystać z pomieszczeń." }
+    seo: { title: "Remonty biur i przestrzeni przemysłowych | RASCON", description: "Planując biuro, omawiamy z Wami układ, akustykę i rozmieszczenie gniazdek. W zakładach przemysłowych remontujemy też szatnie i zaplecze socjalne." }
+  sv:
+    title: "Kontor och industrilokaler"
+    heading: ["Från första väggen", "till sista blomman."]
+    lead: "Vi bygger nya kontor, bygger ut befintliga eller anpassar dem till ett mindre team."
+    intro: "I industrilokaler renoverar vi även omklädningsrum, sanitetsutrymmen och personalutrymmen."
+    heroAlt: "Sektion genom en arbetsplats med kontor, pentry och omklädningsrum i en produktionshall"
+    heroCaption: "Kontor och personalutrymmen i en hall · illustrativ sektion"
+    agreement:
+      title: "Hör kollegorna bredvid varje telefonsamtal?"
+      text:
+        - "När ett team som pratar i telefon hela dagen sitter bredvid mötesrummet spelar även anslutningen mellan vägg och undertak roll. Innan bygget börjar går vi igenom med er och arkitekten var ni behöver lugn och om den föreslagna lösningen ger det."
+        - "Vid behov ordnar vi en akustisk beräkning och tar fram ändringar av väggar och undertak med våra arkitekter. Vi ritar även in skrivborden tillsammans med er och placerar eluttag och datauttag efter dem."
+    process: "En kontorsombyggnad."
+    phases:
+      - title: "Ny planlösning för arbetsplatsen"
+        text: "Först tittar vi på hur ni kommer att arbeta på kontoret. Tillsammans med er och arkitekten går vi igenom placeringen av skrivbord och eluttag och var ni behöver kunna prata ostört."
+      - title: "Utrymning och demontering"
+        text: "Vi kommer överens om vad ni vill behålla. Vi flyttar ut möblerna, tar ner undertaken och river bort gamla golvbeläggningar."
+      - title: "Väggar och golv"
+        text: "Vi bygger mellanväggar efter hur mycket avskildhet varje rum behöver. De nya golven ansluter till varandra så att det inte blir några trappsteg vid dörrarna."
+      - title: "Installationer och undertak"
+        text: "Vi anpassar ventilationen till de nya rummen och drar el och data till arbetsplatserna. Sedan monterar vi undertaken under installationerna."
+      - title: "Möbler och inredning"
+        text: "Vi monterar receptionsdisk, skrivbord och förvaringsskåp. Längst bak på kontoret inreder vi ett pentry med sittplatser."
+      - title: "Sista detaljerna"
+        text: "Vi provar belysningen över skrivborden och ställer in persiennerna. Om ni vill gör vi kontoret klart in i minsta detalj. Från första väggen till sista blomman."
+    faq:
+      - question: "Kan vi behålla en del av möblerna?"
+        answer: "Ja. Vid besiktningen kommer vi överens om vad ni vill behålla. Vi kan demontera inredningen och flytta den till de nya lokalerna."
+      - question: "Kan ett samtal höras i rummet bredvid?"
+        answer: "Ja, ljud kan spridas genom mellanväggen och även genom utrymmet ovanför undertaket. Det beror främst på hur väggen är uppbyggd och hur den ansluter till undertaket. Därför kontrollerar vi väggarnas uppbyggnad och anslutningar tillsammans med arkitekten. Vid behov tar vi in en akustikexpert."
+      - question: "Kan vi skicka ett förslag från vår egen arkitekt?"
+        answer: "Ja. Vi kontaktar arkitekten och går igenom hur byggarbetena och installationerna hänger ihop. Om ni fortfarande letar efter en projektör kan våra partner ta fram handlingarna."
+      - question: "Tar ni även på er bara renoveringen av personalutrymmen?"
+        answer: "Ja. Vi kan ta hand om enbart omklädningsrum, tvättrum eller till exempel ett pentry. Omfattningen bestämmer vi tillsammans vid besiktningen."
+      - question: "Måste vi stänga hela verksamheten under bygget?"
+        answer: "Det beror på planlösningen och vilka installationer som är gemensamma. Vid besiktningen kommer vi överens om vad som kan avskiljas och när verksamheten behöver begränsas."
+    next: { question: "Planerar ni även en ny butik?", label: "Butiker" }
+    contact: { title: "Vad förändras hos er?", text: "Berätta var er verksamhet finns, vad som behöver ändras och från när ni vill använda lokalen." }
+    seo: { title: "Kontorsrenovering och industrilokaler | RASCON", description: "När vi planerar kontor går vi igenom planlösning, akustik och placering av eluttag med er. I industrilokaler renoverar vi även omklädningsrum och personalutrymmen." }

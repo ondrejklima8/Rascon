@@ -1,16 +1,39 @@
 # Realizace: INTERSPORT
-# Koncept – případová studie se zatím nepublikuje (status: draft).
+# Případová studie „Příběh přestavby“ podle podkladu kreativního týmu (INTERSPORT-Teplice-prubeh.html).
 # Údaje převzaté z hlavní stránky. Nevyplněné údaje se na stránce nezobrazí.
-status: draft
+status: published
 order: 1
 kind: rascon
 client: "INTERSPORT"
 location: "Teplice"
 services: [retail, demolice]
+# Vlastní podoba stránky: schéma dvou podlaží s přepínačem Před / Během / Po.
+caseStudy: intersport-teplice
 credit:
   name: "Galerie Teplice"
   url: "https://www.galerieteplice.cz/obchod?id=intersport"
 photos:
+  during:
+    - src: assets/intersport-teplice-dlazba.webp
+      width: 1400
+      height: 1867
+      alt:
+        cs: "Částečně odstraněná dlažba, vpravo ještě stojí příčka."
+        en: "Floor tiles partly removed, with the partition still standing on the right."
+        de: "Teilweise entfernte Fliesen, rechts steht noch die Trennwand."
+        hu: "Részben felszedett burkolat, jobbra még áll a válaszfal."
+        pl: "Częściowo usunięta posadzka, po prawej jeszcze stoi ścianka działowa."
+        sv: "Golvplattorna delvis borttagna, till höger står mellanväggen kvar."
+    - src: assets/intersport-teplice-podlaha.webp
+      width: 1400
+      height: 1867
+      alt:
+        cs: "Prostor po vybourání příčky s nově vylitou podlahou."
+        en: "The space after the partition was removed, with the new floor poured."
+        de: "Die Fläche nach dem Abbruch der Trennwand mit neu gegossenem Boden."
+        hu: "A tér a válaszfal elbontása után, frissen öntött padlóval."
+        pl: "Przestrzeń po wyburzeniu ścianki, z nowo wylaną posadzką."
+        sv: "Lokalen efter att mellanväggen rivits, med det nygjutna golvet."
   after:
     - src: assets/intersport-teplice.webp
       width: 1200
@@ -25,6 +48,21 @@ photos:
 translations:
   cs:
     title: "INTERSPORT"
+    caseStudy:
+      heading: ["Dvě jednotky.", "Jedna prodejna."]
+      lead: "V Galerii Teplice jsme pro INTERSPORT postavili větší prodejnu a přestěhovali do ní původní nábytek."
+      place: "Galerie Teplice"
+      caption: "INTERSPORT · Teplice"
+      process: "Průběh zakázky"
+      steps:
+        - { label: "Před", title: "Dvě sousední jednotky.", text: "O dvě patra níž jsme převzali dvě sousední obchodní jednotky. Obě jsme nejdřív uvedli do stavu Shell & Core." }
+        - { label: "Během", title: "Jeden větší prostor.", text: "Vybourali jsme dělicí příčky, položili podlahy a vybudovali zázemí pro zaměstnance. Instalovali jsme rozvody vody, vzduchotechniku a elektrický rozvaděč." }
+        - { label: "Po", title: "Nábytek o dvě patra níž.", text: "Část vybavení už měl INTERSPORT v původní prodejně. Nábytek jsme tam rozebrali a přesunuli do nové prodejny." }
+      note: "Orientační schéma přestavby a přesunu nábytku."
+      schematic: { alt: "Schéma dvou podlaží mezi původní a novou prodejnou v obchodním centru", original: "Původní prodejna", unitA: "Jednotka A", unitB: "Jednotka B", joined: "Nová prodejna", floors: ["patra", "níž"] }
+      proof: { label: "Průběh prací", title: "Tady ještě stála příčka.", text: "Vpravo na první fotce ještě stojí příčka, která obě jednotky oddělovala. Odstranili jsme původní dlažbu, příčku vybourali a pak vylili novou podlahu.", captions: ["Odstraňování původní dlažby", "Po vybourání příčky a vylití podlahy"] }
+      contact: { title: "Stěhujete prodejnu do většího prostoru?", text: "Napište nám, kde prodejna bude, jak je velká a kdy potřebujete začít navážet zboží." }
+    seo: { title: "INTERSPORT Galerie Teplice – přestavba prodejny | RASCON", description: "V Galerii Teplice jsme ze dvou jednotek vytvořili jednu prodejnu INTERSPORT. Nábytek jsme rozebrali a přestěhovali o dvě patra níž." }
     projectType: "Propojení dvou jednotek"
     summary: "Dvě obchodní jednotky jsme uvedli do stavu Shell & Core. Vybourali jsme příčky a oba prostory spojili v jednu větší prodejnu. Zhotovili jsme podlahy i zázemí a instalovali rozvody vody, vzduchotechniku a elektrický rozvaděč. Nábytek jsme demontovali v původní prodejně a přestěhovali o dvě patra níž do nové."
     scope:
@@ -35,21 +73,96 @@ translations:
       - "Demontáž nábytku v původní prodejně a přestěhování vybavení o dvě patra níže"
   en:
     title: "INTERSPORT"
+    caseStudy:
+      heading: ["Two units.", "One store."]
+      lead: "At Galerie Teplice we built a larger store for INTERSPORT and moved the original furniture into it."
+      place: "Galerie Teplice"
+      caption: "INTERSPORT · Teplice"
+      process: "How the project went"
+      steps:
+        - { label: "Before", title: "Two neighbouring units.", text: "Two floors down, we took over two neighbouring retail units. First we stripped both back to shell and core." }
+        - { label: "During", title: "One larger space.", text: "We knocked down the dividing partitions, laid the floors and built staff facilities. We installed the water lines, ventilation and an electrical distribution board." }
+        - { label: "After", title: "Furniture two floors down.", text: "INTERSPORT already had some of the fixtures in its original store. We dismantled the furniture there and moved it to the new store." }
+      note: "Indicative diagram of the refit and the furniture move."
+      schematic: { alt: "Diagram of two floors between the original and the new store in the shopping centre", original: "Original store", unitA: "Unit A", unitB: "Unit B", joined: "New store", floors: ["floors", "down"] }
+      proof: { label: "Work in progress", title: "A partition stood here.", text: "In the first photo, the partition that separated the two units is still standing on the right. We removed the original floor tiles, knocked down the partition and then poured a new floor.", captions: ["Removing the original floor tiles", "After the partition came down and the new floor was poured"] }
+      contact: { title: "Moving your store to a larger space?", text: "Tell us where the store will be, how big it is and when you need to start bringing in stock." }
+    seo: { title: "INTERSPORT Galerie Teplice – store refit | RASCON", description: "At Galerie Teplice we turned two units into one INTERSPORT store. We dismantled the furniture and moved it two floors down." }
     projectType: "Joining two retail units"
     summary: "We stripped two retail units back to shell and core and removed the partitions to create one larger store. We built the floors and staff facilities and installed the water lines, ventilation and electrical distribution board. We dismantled the furniture in the old store and moved it down two floors to the new one."
   de:
     title: "INTERSPORT"
+    caseStudy:
+      heading: ["Zwei Einheiten.", "Ein Geschäft."]
+      lead: "In der Galerie Teplice haben wir für INTERSPORT ein größeres Geschäft gebaut und die bisherigen Möbel dorthin umgezogen."
+      place: "Galerie Teplice"
+      caption: "INTERSPORT · Teplice"
+      process: "Ablauf des Auftrags"
+      steps:
+        - { label: "Vorher", title: "Zwei benachbarte Einheiten.", text: "Zwei Etagen tiefer haben wir zwei benachbarte Ladeneinheiten übernommen. Beide haben wir zuerst in den Zustand Shell & Core gebracht." }
+        - { label: "Während", title: "Eine größere Fläche.", text: "Wir haben die Trennwände abgebrochen, die Böden verlegt und Personalräume gebaut. Wir haben Wasserleitungen, Lüftung und eine elektrische Verteilung installiert." }
+        - { label: "Nachher", title: "Möbel zwei Etagen tiefer.", text: "Einen Teil der Einrichtung hatte INTERSPORT bereits in der bisherigen Filiale. Dort haben wir die Möbel abgebaut und in das neue Geschäft gebracht." }
+      note: "Schematische Darstellung des Umbaus und des Möbelumzugs."
+      schematic: { alt: "Schema zweier Etagen zwischen der bisherigen und der neuen Filiale im Einkaufszentrum", original: "Bisherige Filiale", unitA: "Einheit A", unitB: "Einheit B", joined: "Neues Geschäft", floors: ["Etagen", "tiefer"] }
+      proof: { label: "Bauablauf", title: "Hier stand noch eine Trennwand.", text: "Auf dem ersten Foto steht rechts noch die Trennwand, die beide Einheiten trennte. Wir haben die alten Fliesen entfernt, die Wand abgebrochen und dann einen neuen Boden gegossen.", captions: ["Entfernen der alten Fliesen", "Nach dem Abbruch der Trennwand und dem Gießen des Bodens"] }
+      contact: { title: "Ziehen Sie mit Ihrem Geschäft auf eine größere Fläche?", text: "Schreiben Sie uns, wo das Geschäft sein wird, wie groß es ist und ab wann Sie Ware anliefern möchten." }
+    seo: { title: "INTERSPORT Galerie Teplice – Umbau der Filiale | RASCON", description: "In der Galerie Teplice haben wir aus zwei Einheiten eine INTERSPORT-Filiale gemacht. Die Möbel haben wir abgebaut und zwei Etagen tiefer gebracht." }
     projectType: "Zusammenlegung zweier Ladenflächen"
     summary: "Wir haben zwei Ladenflächen in den Rohbauzustand (Shell & Core) zurückversetzt und durch den Abbruch der Trennwände zu einer größeren Filiale verbunden. Wir bauten die Böden und Nebenräume aus und installierten Wasserleitungen, Lüftung und Stromverteiler. Die Möbel der alten Filiale demontierten wir und brachten sie zwei Etagen tiefer in die neue."
   hu:
     title: "INTERSPORT"
+    caseStudy:
+      heading: ["Két egység.", "Egy üzlet."]
+      lead: "A Galerie Teplice bevásárlóközpontban nagyobb üzletet építettünk az INTERSPORT számára, és átköltöztettük bele az eredeti bútorokat."
+      place: "Galerie Teplice"
+      caption: "INTERSPORT · Teplice"
+      process: "A munka menete"
+      steps:
+        - { label: "Előtte", title: "Két szomszédos egység.", text: "Két szinttel lejjebb két szomszédos üzlethelyiséget vettünk át. Mindkettőt először Shell & Core állapotba állítottuk vissza." }
+        - { label: "Közben", title: "Egy nagyobb tér.", text: "Elbontottuk az elválasztó válaszfalakat, lefektettük a padlót, és kiépítettük a dolgozói helyiségeket. Beszereltük a vízvezetéket, a légtechnikát és az elektromos elosztószekrényt." }
+        - { label: "Utána", title: "Bútorok két szinttel lejjebb.", text: "A berendezés egy része már megvolt az INTERSPORT eredeti üzletében. Ott szétszedtük a bútorokat, és átvittük őket az új üzletbe." }
+      note: "Az átépítés és a bútorköltöztetés vázlatos sémája."
+      schematic: { alt: "Két szint sémája az eredeti és az új üzlet között a bevásárlóközpontban", original: "Eredeti üzlet", unitA: "A egység", unitB: "B egység", joined: "Új üzlet", floors: ["szinttel", "lejjebb"] }
+      proof: { label: "A munka menete", title: "Itt még válaszfal állt.", text: "Az első fotón jobbra még áll a két egységet elválasztó válaszfal. Eltávolítottuk az eredeti burkolatot, elbontottuk a válaszfalat, majd új padlót öntöttünk.", captions: ["Az eredeti burkolat eltávolítása", "A válaszfal elbontása és a padló kiöntése után"] }
+      contact: { title: "Nagyobb helyre költözteti az üzletét?", text: "Írja meg, hol lesz az üzlet, mekkora, és mikortól kell beszállítani az árut." }
+    seo: { title: "INTERSPORT Galerie Teplice – üzletátépítés | RASCON", description: "A Galerie Teplice-ben két egységből egy INTERSPORT üzletet alakítottunk ki. A bútorokat szétszedtük, és két szinttel lejjebb költöztettük." }
     projectType: "Két üzlethelyiség összenyitása"
     summary: "Két üzlethelyiséget bontottunk vissza Shell & Core állapotig, majd a válaszfalak elbontásával egy nagyobb üzletet alakítottunk ki. Elkészítettük a padlókat és a kiszolgálóhelyiségeket, kiépítettük a vízvezetékeket és a szellőzést, valamint beszereltük az elektromos elosztószekrényt. A régi üzletben szétszereltük a bútorokat, és két szinttel lejjebb szállítottuk őket az új üzletbe."
   pl:
     title: "INTERSPORT"
+    caseStudy:
+      heading: ["Dwa lokale.", "Jeden sklep."]
+      lead: "W Galerie Teplice zbudowaliśmy dla INTERSPORT większy sklep i przenieśliśmy do niego dotychczasowe meble."
+      place: "Galerie Teplice"
+      caption: "INTERSPORT · Teplice"
+      process: "Przebieg zlecenia"
+      steps:
+        - { label: "Przed", title: "Dwa sąsiednie lokale.", text: "Dwa piętra niżej przejęliśmy dwa sąsiednie lokale handlowe. Oba najpierw doprowadziliśmy do stanu Shell & Core." }
+        - { label: "W trakcie", title: "Jedna większa przestrzeń.", text: "Wyburzyliśmy ścianki działowe, wykonaliśmy posadzki i zbudowaliśmy zaplecze dla pracowników. Zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną." }
+        - { label: "Po", title: "Meble dwa piętra niżej.", text: "Część wyposażenia INTERSPORT miał już w dotychczasowym sklepie. Tam rozebraliśmy meble i przenieśliśmy je do nowego sklepu." }
+      note: "Poglądowy schemat przebudowy i przeprowadzki mebli."
+      schematic: { alt: "Schemat dwóch pięter między dotychczasowym a nowym sklepem w centrum handlowym", original: "Dotychczasowy sklep", unitA: "Lokal A", unitB: "Lokal B", joined: "Nowy sklep", floors: ["piętra", "niżej"] }
+      proof: { label: "Przebieg prac", title: "Tu jeszcze stała ścianka.", text: "Na pierwszym zdjęciu po prawej jeszcze stoi ścianka, która oddzielała oba lokale. Usunęliśmy starą posadzkę, wyburzyliśmy ściankę, a potem wylaliśmy nową posadzkę.", captions: ["Usuwanie starej posadzki", "Po wyburzeniu ścianki i wylaniu posadzki"] }
+      contact: { title: "Przenosicie sklep do większego lokalu?", text: "Napiszcie nam, gdzie będzie sklep, jaką ma powierzchnię i od kiedy musicie przyjmować towar." }
+    seo: { title: "INTERSPORT Galerie Teplice – przebudowa sklepu | RASCON", description: "W Galerie Teplice z dwóch lokali stworzyliśmy jeden sklep INTERSPORT. Meble rozebraliśmy i przenieśliśmy dwa piętra niżej." }
     projectType: "Połączenie dwóch lokali"
     summary: "Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
   sv:
     title: "INTERSPORT"
+    caseStudy:
+      heading: ["Två lokaler.", "En butik."]
+      lead: "I Galerie Teplice byggde vi en större butik åt INTERSPORT och flyttade in den ursprungliga inredningen."
+      place: "Galerie Teplice"
+      caption: "INTERSPORT · Teplice"
+      process: "Så gick uppdraget till"
+      steps:
+        - { label: "Före", title: "Två intilliggande lokaler.", text: "Två våningar ner tog vi över två intilliggande butikslokaler. Båda återställde vi först till shell & core." }
+        - { label: "Under", title: "En större lokal.", text: "Vi rev mellanväggarna, lade golven och byggde personalutrymmen. Vi installerade vattenledningar, ventilation och en elcentral." }
+        - { label: "Efter", title: "Inredning två våningar ner.", text: "En del av inredningen hade INTERSPORT redan i sin ursprungliga butik. Där monterade vi ner möblerna och flyttade dem till den nya butiken." }
+      note: "Schematisk bild av ombyggnaden och flytten av inredningen."
+      schematic: { alt: "Schema över två våningar mellan den ursprungliga och den nya butiken i köpcentret", original: "Ursprunglig butik", unitA: "Lokal A", unitB: "Lokal B", joined: "Ny butik", floors: ["våningar", "ner"] }
+      proof: { label: "Arbetets gång", title: "Här stod en mellanvägg.", text: "På den första bilden står mellanväggen som skilde de två lokalerna fortfarande kvar till höger. Vi tog bort de gamla golvplattorna, rev väggen och göt sedan ett nytt golv.", captions: ["Borttagning av de gamla golvplattorna", "Efter att mellanväggen rivits och golvet gjutits"] }
+      contact: { title: "Flyttar ni butiken till en större lokal?", text: "Berätta var butiken ska ligga, hur stor den är och när ni behöver börja ta emot varor." }
+    seo: { title: "INTERSPORT Galerie Teplice – ombyggnad av butik | RASCON", description: "I Galerie Teplice gjorde vi en INTERSPORT-butik av två lokaler. Vi monterade ner inredningen och flyttade den två våningar ner." }
     projectType: "Två lokaler blev en butik"
     summary: "Vi återställde två butikslokaler till Shell & Core och rev mellanväggarna för att skapa en större butik. Vi byggde golv och personalutrymmen och installerade vattenledningar, ventilation och elcentral. Vi monterade ner inredningen i den gamla butiken och flyttade den två våningar ner till den nya."

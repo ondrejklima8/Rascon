@@ -54,7 +54,7 @@ for (const file of htmlFiles) {
 
 for (const f of ['sitemap.xml', 'robots.txt']) if (!existsSync(join(dist, f))) fail(`chybí ${f}`);
 const sitemap = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : '';
-for (const code of locales) if (!sitemap.includes(`hreflang="${code}"`)) fail(`sitemap: chybí jazyk ${code}`);
+if (process.env.NOINDEX !== 'true') for (const code of locales) if (!sitemap.includes(`hreflang="${code}"`)) fail(`sitemap: chybí jazyk ${code}`);
 const site = process.env.SITE_URL;
 if (sitemap && !sitemap.startsWith('<?xml') ) fail('sitemap: není XML');
 for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -63,16 +63,25 @@ for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const target = toFile(u.pathname);
   if (!target || !existsSync(target)) fail(`sitemap: odkazuje na neexistující stránku ${loc}`);
 }
-if (!sitemap.includes('<loc>')) fail('sitemap: neobsahuje žádné stránky');
+if (!sitemap.includes('<loc>') && process.env.NOINDEX !== 'true') fail('sitemap: neobsahuje žádné stránky');
+if (sitemap.includes('<loc>') && process.env.NOINDEX === 'true') fail('sitemap: testovací verze nemá posílat adresy');
 const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';
 if (process.env.NOINDEX === 'true') {
-  if (!/Disallow: \/\s*$/m.test(robots)) fail('robots.txt: testovací verze má zakázat indexaci');
+  // Testovací verze procházení nezakazuje, aby roboti viděli noindex v každé stránce.
+  if (/Disallow: \/\s*$/m.test(robots)) fail('robots.txt: testovací verze nesmí zakázat procházení (roboti by neviděli noindex)');
+  for (const f of htmlFiles) if (!/<meta name="robots" content="noindex/.test(readFileSync(f, 'utf8'))) fail(`noindex: chybí v ${f}`);
 } else {
   const m = robots.match(/^Sitemap: (\S+)$/m);
   if (!m) fail('robots.txt: chybí odkaz na sitemap');
   else if (!existsSync(toFile(new URL(m[1]).pathname) ?? '')) fail(`robots.txt: sitemap ${m[1]} neexistuje`);
   else if (site && new URL(m[1]).origin !== new URL(site).origin) fail(`robots.txt: sitemap na jiné doméně ${m[1]}`);
   if (/Disallow: \/\s*$/m.test(robots)) fail('robots.txt: produkční verze nesmí zakazovat indexaci');
+  for (const f of htmlFiles) if (/<meta name="robots" content="noindex/.test(readFileSync(f, 'utf8'))) fail(`noindex: veřejná stránka ${f} nesmí mít noindex`);
+  // Produkční sestavení (vlastní doména): v SEO značkách nesmí zbýt adresy GitHub Pages ani náhledu.
+  if (site && !site.includes('github.io')) for (const f of htmlFiles) {
+    const head = readFileSync(f, 'utf8').split('</head>')[0];
+    if (/github\.io|\/Rascon\/|\/nahled\//.test(head)) fail(`produkce: ${f} obsahuje v <head> adresu GitHub Pages nebo náhledu`);
+  }
 }
 
 if (errors.length) { console.error('✗ Chyby:\n  ' + errors.join('\n  ')); process.exit(1); }

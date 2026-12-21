@@ -53,7 +53,7 @@ const pl: Dictionary = {
   "serviceTitle": "Co robimy",
   "services": [
     "Sklepy",
-    "Biura i lokale użytkowe",
+    "Biura i przestrzenie przemysłowe",
     "Rozbiórki"
   ],
   "scope": "Realizujemy inwestycje pod klucz i poszczególne etapy budowy.",
@@ -96,42 +96,55 @@ const pl: Dictionary = {
     "meeting": "Albo spotkajmy się osobiście.",
     "start": "Na początek wystarczą lokalizacja, przybliżona powierzchnia, opis prac i oczekiwany termin przekazania lokalu.",
     "project": "Jeśli macie już projekt, dołączcie go do wiadomości. Chętnie skontaktujemy się z Waszym architektem lub projektantem. Dokumentację mogą też przygotować nasi partnerzy.",
-    "enquiries": "Zapytania ofertowe i dokumentacja projektowa",
     "position": "Dyrektor zarządzający i główny kierownik projektów",
     "companyId": "Nr identyfikacyjny",
     "vatId": "Nr VAT",
     "back": "Do góry"
   },
-  "projects": [
-    [
-      "Demontaż schodów ruchomych · Pardubice",
-      "Demontaż schodów ruchomych w sklepie C&A w centrum handlowym Pyramida w Pardubicach."
-    ],
-    [
-      "Przygotowanie lokalu",
-      "Przygotowanie lokalu handlowego dla sieci Hervis."
-    ],
-    [
-      "Budowa piekarni · Liberec",
-      "Budowa piekarni dla Lagardère na dworcu kolejowym w Libercu."
-    ],
-    [
-      "Demontaż schodów ruchomych · Praga",
-      "Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze."
-    ],
-    [
-      "Połączenie dwóch lokali · Galerie Teplice",
-      "Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
-    ],
-    [
-      "2023 · Remont toalet · RASCON",
-      "Na drugim piętrze przy strefie gastronomicznej wyremontowaliśmy toalety, umywalnie i kącik do przewijania dzieci. Wymieniliśmy płytki ścienne i podłogowe, kabiny, sufit oraz oświetlenie."
-    ],
-    [
-      "2020 · Central Most · Doświadczenie zespołu",
-      "Jeszcze przed powstaniem firmy RASCON członkowie naszego zespołu brali udział w przebudowie strefy gastronomicznej Central Bistro. Powstały tam miejsca przy biblioteczce, lady barowe i kącik zabaw dla dzieci."
-    ]
-  ],
+  "projects": {
+    "ca": {
+      "type": "Demontaż schodów ruchomych",
+      "location": "Pardubice",
+      "text": "Demontaż schodów ruchomych w sklepie C&A w centrum handlowym Pyramida w Pardubicach."
+    },
+    "hervis": {
+      "type": "Przekazanie lokalu w stanie Shell & Core",
+      "text": "Dla sieci Hervis przygotowaliśmy pusty lokal handlowy do przekazania. Właśnie tak miał wyglądać zgodnie z zamówieniem."
+    },
+    "lagardere": {
+      "type": "Budowa piekarni",
+      "location": "Liberec",
+      "text": "Budowa piekarni dla Lagardère na dworcu kolejowym w Libercu."
+    },
+    "hamleys": {
+      "type": "Demontaż schodów ruchomych",
+      "location": "Praga",
+      "text": "Demontaż schodów ruchomych w sklepie Hamleys przy ulicy Na Příkopě w Pradze."
+    },
+    "intersport": {
+      "type": "Połączenie dwóch lokali",
+      "location": "Galerie Teplice",
+      "text": "Dwa lokale handlowe doprowadziliśmy do stanu Shell & Core. Po wyburzeniu ścian działowych powstał jeden większy sklep. Wykonaliśmy posadzki i zaplecze, zamontowaliśmy instalację wodną, wentylację i rozdzielnicę elektryczną. Meble ze starego sklepu zdemontowaliśmy i przenieśliśmy dwa piętra niżej do nowego lokalu."
+    },
+    "centralMost": {
+      "type": "Remont toalet",
+      "location": "Most",
+      "text": "Na drugim piętrze przy strefie gastronomicznej wyremontowaliśmy toalety, umywalnie i kącik do przewijania dzieci. Wymieniliśmy płytki ścienne i podłogowe, kabiny, sufit oraz oświetlenie."
+    },
+    "centralBistro": {
+      "location": "Central Most",
+      "text": "Jeszcze przed powstaniem firmy RASCON członkowie naszego zespołu brali udział w przebudowie strefy gastronomicznej Central Bistro. Powstały tam miejsca przy biblioteczce, lady barowe i kącik zabaw dla dzieci."
+    }
+  },
+  "projectKinds": {
+    "rascon": "Realizacja RASCON",
+    "team": "Doświadczenie zespołu"
+  },
+  "projectFacts": {
+    "area": "Powierzchnia",
+    "duration": "Czas realizacji",
+    "scope": "Zakres prac"
+  },
   "ui": [
     "Przejdź do treści",
     "Strona główna",
@@ -201,7 +214,29 @@ const pl: Dictionary = {
       "Przejście między strefami",
       "Lampy wiszące nad barem"
     ]
-  }
+  },
+  "servicePage": {
+    "label": "Usługi",
+    "jump": "Jak działamy",
+    "process": "Przebieg prac",
+    "drawing": "Rysunek poglądowy",
+    "next": "Przejdź do następnego etapu",
+    "nextShort": "Następny etap",
+    "phases": "Etapy prac",
+    "faq": "Częste pytania",
+    "photo": "Zdjęcie",
+    "enlarge": "Powiększ zdjęcie",
+    "close": "Zamknij",
+    "detail": "Szczegół zdjęcia",
+    "office": "BIURO",
+    "locker": "SZATNIA",
+    "more": [
+      "Więcej o sklepach",
+      "Więcej o biurach i przestrzeniach przemysłowych",
+      "Więcej o rozbiórkach"
+    ]
+  },
+  "homeSeo": {"title": "RASCON Construction | Generalny wykonawca sklepów i biur", "description": "Budujemy i przebudowujemy sklepy, biura i przestrzenie przemysłowe w całych Czechach. Realizujemy całe inwestycje lub poszczególne etapy."}
 };
 
 export default pl;

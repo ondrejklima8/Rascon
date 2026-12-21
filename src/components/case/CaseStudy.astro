@@ -1,0 +1,84 @@
+---
+// Případová studie „Příběh přestavby“ (INTERSPORT, Galerie Teplice) podle podkladu kreativního
+// týmu INTERSPORT-Teplice-prubeh.html: úvod s fotkou, schéma dvou podlaží s přepínačem
+// Před / Během / Po, dvojice fotek z průběhu prací a kontakt. Přepínač a zvětšení fotek
+// obsluhuje scripts/service-page.js.
+import Contact from '../sections/Contact.astro';
+import schema from './intersport-teplice.svg?raw';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../../i18n/locales';
+import type { Dictionary } from '../../i18n/types';
+import { asset, page } from '../../utils/paths';
+import { routePath } from '../../i18n/routes';
+
+interface Props { entry: CollectionEntry<'projects'>; locale: Locale; t: Dictionary; services: CollectionEntry<'services'>[] }
+const { entry, locale, t, services } = Astro.props;
+const d = entry.data;
+const c = d.translations[locale]!.caseStudy!;
+const ui = t.servicePage;
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const s = c.schematic;
+const svg = schema
+  .replace('{ALT}', escape(s.alt)).replace('{ORIGINAL}', escape(s.original)).replace('{UNITA}', escape(s.unitA))
+  .replace('{UNITB}', escape(s.unitB)).replace('{JOINED}', escape(s.joined)).replace('{F1}', escape(s.floors[0])).replace('{F2}', escape(s.floors[1]));
+const hero = d.photos.after[0];
+const accent = (text: string) => (/[.?!]$/.test(text) ? [text.slice(0, -1), text.slice(-1)] : [text, '']);
+const [proofTitle, proofEnd] = accent(c.proof.title);
+---
+<article class="case" id={entry.id}>
+  <section class="case-first pad">
+    <div>
+      <div class="small svc-label">{d.client}<i></i>{c.place}</div>
+      <h1>{c.heading[0]}<br><span>{c.heading[1]}</span></h1>
+      <p class="case-lead">{c.lead}</p>
+    </div>
+    {hero && (
+      <figure>
+        <img src={asset(hero.src)} width={hero.width} height={hero.height} alt={hero.alt?.[locale] ?? ''} fetchpriority="high" decoding="async">
+        <figcaption><span>{c.caption}</span>{d.credit && <a href={d.credit.url} target="_blank" rel="noopener">{ui.photo} · {d.credit.name}</a>}</figcaption>
+      </figure>
+    )}
+  </section>
+  <section class="case-blue pad" data-step="0">
+    <div class="case-drawing"><Fragment set:html={svg} /><p class="case-note">{c.note}</p></div>
+    <div class="case-diagram">
+      <div class="small svc-label">{c.process}</div>
+      <div class="case-switch" role="group" aria-label={c.process}>
+        {c.steps.map((step, k) => <button type="button" aria-pressed={k === 0 ? 'true' : 'false'} aria-controls={`krok-${k + 1}`}>{`0${k + 1} ${step.label}`}</button>)}
+      </div>
+      <div class="case-desc" aria-live="polite">
+        {c.steps.map((step, k) => {
+          const [title, end] = accent(step.title);
+          return <article id={`krok-${k + 1}`} hidden={k !== 0}><h2>{title}<span>{end}</span></h2><p>{step.text}</p></article>;
+        })}
+      </div>
+    </div>
+  </section>
+  <section class="case-proof pad">
+    <div class="small svc-label">{c.place}<i></i>{c.proof.label}</div>
+    <h2>{proofTitle}<span>{proofEnd}</span></h2>
+    <p>{c.proof.text}</p>
+    <div class="svc-duo">
+      {d.photos.during.map((photo, k) => (
+        <figure>
+          <button type="button" class="svc-enlarge" aria-label={`${ui.enlarge}: ${photo.alt?.[locale] ?? ''}`} data-full={asset(photo.src)} data-caption={`${d.client} · ${c.place} · 0${k + 1}`}>
+            <img src={asset(photo.src.replace(/\.webp$/, '-700.webp'))} srcset={`${asset(photo.src.replace(/\.webp$/, '-700.webp'))} 700w, ${asset(photo.src)} ${photo.width}w`} sizes="(max-width: 900px) 45vw, 46vw" width={photo.width} height={photo.height} alt={photo.alt?.[locale] ?? ''} loading="lazy" decoding="async">
+          </button>
+          {c.proof.captions[k] && <figcaption><b>{`0${k + 1}`}</b> {c.proof.captions[k]}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </section>
+  {services.length > 0 && (
+    <aside class="svc-next svc-related case-related">
+      <span>{t.nav[1]}</span>
+      <span class="svc-links">{services.map((svc) => <a href={page(routePath(locale, { type: 'service', id: svc.id, slug: svc.data.slugs }))}>{svc.data.translations[locale]?.title ?? svc.data.translations.cs!.title}<svg class="svc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>)}</span>
+    </aside>
+  )}
+</article>
+<Contact t={t} title={c.contact.title} text={[c.contact.text]} number={false} />
+<dialog class="svc-lightbox" aria-label={ui.detail}>
+  <form method="dialog"><span></span><button>{ui.close} ×</button></form>
+  <img alt="">
+</dialog>
+<script src="../../scripts/service-page.js"></script>

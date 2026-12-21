@@ -15,14 +15,14 @@ export async function getStaticPaths() {
     const related = projects.filter((p) => p.data.services.some((ref) => ref.id === entry.id));
     const others = services.filter((s) => s.id !== entry.id);
     for (const locale of available) {
-      const path = routePath(locale, { type: 'service', id: entry.id, slug: entry.data.slug }).replace(/\/$/, '');
+      const path = routePath(locale, { type: 'service', id: entry.id, slug: entry.data.slugs }).replace(/\/$/, '');
       paths.push({ params: { path }, props: { kind: 'service' as const, entry, locale, available, related, others } });
     }
   }
   for (const entry of projects) {
     const available = entryLocales(entry);
     for (const locale of available) {
-      const path = routePath(locale, { type: 'project', id: entry.id, slug: entry.data.slug }).replace(/\/$/, '');
+      const path = routePath(locale, { type: 'project', id: entry.id, slug: entry.data.slugs }).replace(/\/$/, '');
       paths.push({ params: { path }, props: { kind: 'project' as const, entry, locale, available, services } });
     }
   }
