@@ -164,3 +164,15 @@ body:has(.svc-lightbox[open]) {overflow:hidden}
   .trade.active .service-more svg {animation:none}
   .service-more svg {transition:none}
 }
+
+/* Související realizace (na službě) a služby (na realizaci): stejný řádek jako odkaz na další službu. */
+.svc-related {font-size:1.16em}
+.svc-related .svc-links {display:flex;flex-wrap:wrap;gap:.2em 1.6em;justify-content:flex-end}
+.case .svc-next {display:flex;align-items:center;justify-content:space-between;gap:1em;margin:0 var(--edge);padding:3vw 0;border-top:1px solid var(--line);font-weight:510;letter-spacing:-.03em}
+.case .svc-next a {display:flex;align-items:center;gap:.65em;min-height:44px;color:var(--sub)}
+.case .svc-arr {width:1.04em;height:1.04em;transition:transform .28s}
+.case a:hover .svc-arr {transform:translate(2px,-2px)}
+@media (max-width:900px) {
+  .svc-related .svc-links {justify-content:flex-start}
+  .case .svc-next {display:block;padding-block:28px}
+}

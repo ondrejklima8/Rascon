@@ -28,7 +28,8 @@ export const caption = (text: string) => text.replaceAll(' · ', '\u00a0· ');
 /** Titulek a popis úvodní stránky (shodné s původním webem). */
 export function homeMeta(t: Dictionary) {
   return {
-    title: `RASCON Construction — ${t.title} ${t.words[0]}`,
-    description: `RASCON Construction – ${t.description}`,
+    // Titulek a popis pro vyhledávače (zadání SEO). Slogan „Stavíme na důvěře.“ zůstává na stránce.
+    title: t.homeSeo.title,
+    description: t.homeSeo.description,
   };
 }

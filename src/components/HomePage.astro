@@ -29,7 +29,8 @@ const alternates = alternatesFor({ type: 'home' });
 const languageLinks = Object.fromEntries(Object.entries(alternates).map(([code, path]) => [code, page(path)])) as Record<Locale, string>;
 const homeUrl = absolute(page(alternates[locale]), Astro.site);
 const assetUrl = (p: string) => absolute(asset(p), Astro.site);
-const jsonLd = [organizationLd(t, locale, absolute(page(''), Astro.site), assetUrl), websiteLd(homeUrl, locale)];
+const rootUrl = absolute(page(''), Astro.site);
+const jsonLd = [organizationLd(t, locale, rootUrl, assetUrl), websiteLd(rootUrl, homeUrl, locale)];
 ---
 <BaseLayout locale={locale} title={meta.title} description={meta.description} alternates={alternates} jsonLd={jsonLd} intro>
 <a href="#obsah" class="skip">{t.ui[0]}</a>

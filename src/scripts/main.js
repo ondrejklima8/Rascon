@@ -3,6 +3,7 @@
 import { translations, privacyCopy, photoAlts, albumText, animationNames, clientTitles } from '../i18n/client';
 import { motionPreference } from './core/motion.js';
 import { $, $$ } from './core/dom.js';
+import { localeInfo } from '../i18n/locales';
 import { projectById } from '../data/projects';
 import { projectCaption, projectText, projectFacts } from '../i18n/projects';
 import { assembly } from './animations/assembly.js';
@@ -574,7 +575,34 @@ function syncLocaleUrl(code){
   url.search=params.toString();
   try{history.replaceState(null,'',url)}catch{/* Some local file viewers disallow URL changes. */}
   const canonical=document.querySelector('link[rel=canonical]');
-  if(canonical)canonical.href=new URL(choice.dataset.href,location.href).href;
+  // Absolutní adresa na stejném webu, jaký uvádí canonical (u náhledu i produkce stejně jako v HTML z Astra).
+  const href=new URL(choice.dataset.href,canonical?canonical.href:location.href).href;
+  if(canonical)canonical.href=href;
+  syncHeadMeta(code,href);
+}
+// Po přepnutí jazyka bez načtení odpovídají Open Graph a strukturovaná data stejné stránce,
+// jakou pro daný jazyk sestavilo Astro (titulek, popis, adresa, jazyk).
+function syncHeadMeta(code,href){
+  const t=translations[code];
+  const set=(sel,value)=>{const el=document.querySelector(sel);if(el)el.setAttribute('content',value)};
+  set('meta[property="og:title"]',t.homeSeo.title);
+  set('meta[property="og:description"]',t.homeSeo.description);
+  set('meta[property="og:url"]',href);
+  set('meta[property="og:locale"]',localeInfo[code].og);
+  const alternates=$$('meta[property="og:locale:alternate"]');
+  const others=Object.keys(localeInfo).filter(c=>c!==code);
+  alternates.forEach((el,i)=>others[i]&&el.setAttribute('content',localeInfo[others[i]].og));
+  for(const script of $$('script[type="application/ld+json"]')){
+    try{
+      const data=JSON.parse(script.textContent);
+      if(data['@type']==='WebSite'){data.url=href;data.inLanguage=localeInfo[code].hreflang}
+      else if(data['@type']==='GeneralContractor'){
+        data.description=t.description;data.knowsLanguage=localeInfo[code].hreflang;
+        (data.makesOffer||[]).forEach((offer,i)=>{if(t.services[i])offer.itemOffered.name=t.services[i]});
+      }else continue;
+      script.textContent=JSON.stringify(data);
+    }catch{}
+  }
 }
 function setLocale(code,save=false){
   const t=translations[code];
@@ -584,8 +612,8 @@ function setLocale(code,save=false){
   const before=save?readingAnchor():null;
   document.documentElement.lang=code;
   setText('.locale span',code==='cs'?'CZ':code.toUpperCase());
-  document.title='RASCON Construction — '+t.title+' '+t.words[0];
-  $('meta[name=description]').content='RASCON Construction – '+t.description;
+  document.title=t.homeSeo.title;
+  $('meta[name=description]').content=t.homeSeo.description;
   setText('.skip',t.ui[0]);
   aria('.logo','RASCON Construction — '+t.ui[1]);
   aria('#nav',t.ui[2]);

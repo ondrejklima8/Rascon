@@ -14,7 +14,7 @@ jobs:
       matrix:
         target:
           - { name: 'GitHub Pages', site: 'https://ondrejklima8.github.io', base: '/Rascon/' }
-          - { name: 'rascon.cz', site: 'https://rascon.cz', base: '/' }
+          - { name: 'rascon.cz', site: 'https://www.rascon.cz', base: '/' }
     name: Sestavení (${{ matrix.target.name }})
     steps:
       - uses: actions/checkout@v4

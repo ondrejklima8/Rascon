@@ -240,7 +240,8 @@ const cs = {
       "Více o kancelářích a průmyslových prostorech",
       "Více o demolicích"
     ]
-  }
+  },
+  "homeSeo": {"title": "RASCON Construction | Generální dodavatel prodejen a kanceláří", "description": "Stavíme a přestavujeme prodejny, kanceláře a průmyslové prostory po celé ČR. Zajistíme celou realizaci i jednotlivé etapy."}
 };
 
 export default cs;

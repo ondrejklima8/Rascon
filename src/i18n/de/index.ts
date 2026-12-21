@@ -235,7 +235,8 @@ const de: Dictionary = {
       "Mehr zu Büros und Industrieräumen",
       "Mehr zum Rückbau"
     ]
-  }
+  },
+  "homeSeo": {"title": "RASCON Construction | Generalunternehmer für Ladenbau und Büros", "description": "Wir bauen und modernisieren Geschäfte, Büros und Industrieräume in ganz Tschechien. Wir übernehmen das gesamte Projekt oder einzelne Bauabschnitte."}
 };
 
 export default de;

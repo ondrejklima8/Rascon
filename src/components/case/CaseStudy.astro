@@ -8,10 +8,11 @@ import schema from './intersport-teplice.svg?raw';
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../../i18n/locales';
 import type { Dictionary } from '../../i18n/types';
-import { asset } from '../../utils/paths';
+import { asset, page } from '../../utils/paths';
+import { routePath } from '../../i18n/routes';
 
-interface Props { entry: CollectionEntry<'projects'>; locale: Locale; t: Dictionary }
-const { entry, locale, t } = Astro.props;
+interface Props { entry: CollectionEntry<'projects'>; locale: Locale; t: Dictionary; services: CollectionEntry<'services'>[] }
+const { entry, locale, t, services } = Astro.props;
 const d = entry.data;
 const c = d.translations[locale]!.caseStudy!;
 const ui = t.servicePage;
@@ -68,6 +69,12 @@ const [proofTitle, proofEnd] = accent(c.proof.title);
       ))}
     </div>
   </section>
+  {services.length > 0 && (
+    <aside class="svc-next svc-related case-related">
+      <span>{t.nav[1]}</span>
+      <span class="svc-links">{services.map((svc) => <a href={page(routePath(locale, { type: 'service', id: svc.id, slug: svc.data.slugs }))}>{svc.data.translations[locale]?.title ?? svc.data.translations.cs!.title}<svg class="svc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>)}</span>
+    </aside>
+  )}
 </article>
 <Contact t={t} title={c.contact.title} text={[c.contact.text]} number={false} />
 <dialog class="svc-lightbox" aria-label={ui.detail}>

@@ -39,7 +39,7 @@ const crumbs = [
 const title = c.seo?.title ?? `${c.title} | RASCON Construction`;
 const description = c.seo?.description ?? c.lead ?? c.intro ?? t.description;
 const jsonLd = [
-  serviceLd(c.title, description, url, absolute(homePath, Astro.site)),
+  serviceLd(c.title, description, url, absolute(page(''), Astro.site)),
   breadcrumbLd(crumbs.map((b) => ({ name: b.name, url: absolute(b.href, Astro.site) }))),
   ...(c.faq?.length ? [faqLd(c.faq)] : []),
 ];
@@ -61,11 +61,13 @@ const heading = c.heading ?? [c.title, ''];
 const phases = c.phases ?? [];
 const story = data.story;
 const storyProject = story?.project ? related.find((p) => p.id === story.project) : undefined;
+// Další zveřejněné realizace k této službě (ta z příběhu už má vlastní odkaz).
+const otherProjects = related.filter((p) => p.id !== storyProject?.id);
 const next = data.next ? others.find((s) => s.id === data.next) : undefined;
 const arrow = 'M4 20 20 4M5 4h15v15';
 const process = accent(c.process ?? ui.process);
 ---
-<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={data.hero?.src}>
+<SubpageLayout locale={locale} title={title} description={description} alternates={alternates} breadcrumbs={crumbs} jsonLd={jsonLd} image={data.hero?.src ?? (data.heroIllustration ? `assets/og-kancelare-${locale}.jpg` : undefined)} imageAlt={c.heroAlt}>
 <article class="svc" id={id} data-animation={data.animation} data-times={data.times ? JSON.stringify(data.times) : undefined}>
   <section class="svc-hero pad">
     <div class="svc-intro">
@@ -158,6 +160,12 @@ const process = accent(c.process ?? ui.process);
     </section>
   ) : null}
 
+  {otherProjects.length > 0 && (
+    <aside class="svc-next svc-related">
+      <span>{t.work[0]}</span>
+      <span class="svc-links">{otherProjects.map((p) => <a href={page(routePath(locale, { type: 'project', id: p.id, slug: p.data.slugs }))}>{p.data.client ?? p.data.translations[locale]?.title}{p.data.translations[locale]?.caseStudy?.place && ` · ${p.data.translations[locale]!.caseStudy!.place}`}<svg class="svc-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d={arrow}/></svg></a>)}</span>
+    </aside>
+  )}
   {next && c.next && (
     <aside class="svc-next">
       <span>{c.next.question}</span>

@@ -235,7 +235,8 @@ const sv: Dictionary = {
       "Mer om kontor och industrilokaler",
       "Mer om rivning"
     ]
-  }
+  },
+  "homeSeo": {"title": "RASCON Construction | Totalentreprenör för butiker och kontor", "description": "Vi bygger och bygger om butiker, kontor och industrilokaler i hela Tjeckien. Vi tar hand om hela projektet eller enskilda etapper."}
 };
 
 export default sv;

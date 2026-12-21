@@ -77,9 +77,7 @@ translations:
         answer: "Ano. Převezmeme i navazující stavební práce, technické rozvody a montáž vybavení podle vašeho návrhu."
     next: { question: "Máte pro prostor nového nájemce?", label: "Realizace prodejen" }
     contact: { title: "Kdy jednotku vracíte?", text: "Pošlete nám místo, přibližnou plochu a termín předání. Pokud máte technické podmínky pronajímatele, přiložte je k e-mailu." }
-    seo:
-      title: "Demolice a vrácení jednotky do Shell & Core | RASCON Construction"
-      description: "Vyklizení prodejny a vrácení jednotky pronajímateli ve stavu Shell & Core podle technických podmínek. Pomůžeme vyjednat, co může v prostoru zůstat."
+    seo: { title: "Demolice interiérů a návrat do Shell & Core | RASCON", description: "Před vrácením prodejny pomůžeme s obchodním centrem a dalším nájemcem domluvit, co může zůstat. Zajistíme demontáž vybavení i bourání příček." }
   en:
     title: "Demolition"
     heading: ["We get the space ready", "for the next tenant."]
@@ -124,9 +122,7 @@ translations:
         answer: "Yes. We also take on the follow-on construction work, building services and installation of fixtures to your design."
     next: { question: "Do you have a new tenant for the space?", label: "Store fit-outs" }
     contact: { title: "When are you returning the unit?", text: "Send us the location, approximate floor area and handover date. If you have the landlord's technical requirements, attach them to your email." }
-    seo:
-      title: "Strip-out and return to shell and core | RASCON Construction"
-      description: "Store strip-out and return of the unit to the landlord in shell and core condition to their technical requirements. We help negotiate what can stay in the space."
+    seo: { title: "Interior strip-out and return to shell and core | RASCON", description: "Before you hand back a store, we help you agree with the shopping centre and the next tenant what can stay. We remove fixtures and knock down partitions." }
   de:
     title: "Rückbau"
     heading: ["Wir machen die Fläche frei", "für den Nächsten."]
@@ -171,9 +167,7 @@ translations:
         answer: "Ja. Wir übernehmen auch die anschließenden Bauarbeiten, die Haustechnik und die Montage der Einrichtung nach Ihrem Entwurf."
     next: { question: "Haben Sie einen neuen Mieter für die Fläche?", label: "Ladenbau" }
     contact: { title: "Wann geben Sie die Einheit zurück?", text: "Schicken Sie uns Standort, ungefähre Fläche und Übergabetermin. Wenn Sie die technischen Bedingungen des Vermieters haben, hängen Sie sie an die E-Mail an." }
-    seo:
-      title: "Rückbau und Rückgabe in Shell & Core | RASCON Construction"
-      description: "Räumung von Geschäften und Rückgabe der Einheit an den Vermieter im Zustand Shell & Core nach seinen technischen Vorgaben. Wir helfen auszuhandeln, was bleiben kann."
+    seo: { title: "Innenrückbau und Rückbau auf Shell & Core | RASCON", description: "Vor der Rückgabe Ihres Geschäfts klären wir mit dem Einkaufszentrum und dem Nachmieter, was bleiben kann. Wir demontieren die Einrichtung und brechen Trennwände ab." }
   hu:
     title: "Bontás"
     heading: ["Előkészítjük a teret", "a következő bérlőnek."]
@@ -218,9 +212,7 @@ translations:
         answer: "Igen. Vállaljuk a kapcsolódó építési munkákat, az épületgépészetet és a berendezés beépítését is az Ön terve szerint."
     next: { question: "Van már új bérlő a térre?", label: "Üzletépítés" }
     contact: { title: "Mikor adják vissza az egységet?", text: "Küldje el a helyszínt, a hozzávetőleges alapterületet és az átadás időpontját. Ha megvannak a bérbeadó műszaki feltételei, csatolja őket az e-mailhez." }
-    seo:
-      title: "Bontás és visszaadás Shell & Core állapotban | RASCON Construction"
-      description: "Üzletek kiürítése és az egység visszaadása a bérbeadónak Shell & Core állapotban, a műszaki feltételek szerint. Segítünk egyeztetni, mi maradhat a térben."
+    seo: { title: "Belső bontás és visszaállítás Shell & Core állapotba | RASCON", description: "Az üzlet visszaadása előtt segítünk megegyezni a bevásárlóközponttal és a következő bérlővel, mi maradhat. Leszereljük a berendezést és elbontjuk a válaszfalakat." }
   pl:
     title: "Rozbiórki"
     heading: ["Przygotujemy lokal", "dla następnego najemcy."]
@@ -265,9 +257,7 @@ translations:
         answer: "Tak. Przejmiemy także dalsze prace budowlane, instalacje i montaż wyposażenia według Waszego projektu."
     next: { question: "Macie nowego najemcę dla lokalu?", label: "Sklepy" }
     contact: { title: "Kiedy zwracacie lokal?", text: "Przyślijcie nam lokalizację, przybliżoną powierzchnię i termin przekazania. Jeśli macie warunki techniczne wynajmującego, dołączcie je do e-maila." }
-    seo:
-      title: "Rozbiórki i zwrot lokalu w stanie Shell & Core | RASCON Construction"
-      description: "Opróżnienie sklepu i zwrot lokalu wynajmującemu w stanie Shell & Core zgodnie z warunkami technicznymi. Pomożemy wynegocjować, co może zostać w lokalu."
+    seo: { title: "Rozbiórki wnętrz i powrót do stanu Shell & Core | RASCON", description: "Przed zwrotem sklepu pomożemy uzgodnić z centrum handlowym i kolejnym najemcą, co może zostać. Zdemontujemy wyposażenie i wyburzymy ścianki." }
   sv:
     title: "Rivning"
     heading: ["Vi gör lokalen redo", "för nästa hyresgäst."]
@@ -312,6 +302,4 @@ translations:
         answer: "Ja. Vi tar även hand om efterföljande byggarbeten, installationer och montering av inredning enligt ert förslag."
     next: { question: "Har ni en ny hyresgäst till lokalen?", label: "Butiker" }
     contact: { title: "När lämnar ni tillbaka lokalen?", text: "Skicka plats, ungefärlig yta och datum för överlämning. Om ni har hyresvärdens tekniska villkor, bifoga dem i mejlet." }
-    seo:
-      title: "Rivning och återställning till shell & core | RASCON Construction"
-      description: "Utrymning av butiker och återlämning av lokalen till hyresvärden i skicket shell & core enligt de tekniska villkoren. Vi hjälper till att förhandla om vad som kan vara kvar."
+    seo: { title: "Invändig rivning och återställning till shell & core | RASCON", description: "Innan ni lämnar tillbaka butiken hjälper vi er att komma överens med köpcentret och nästa hyresgäst om vad som kan vara kvar. Vi demonterar inredning och river mellanväggar." }

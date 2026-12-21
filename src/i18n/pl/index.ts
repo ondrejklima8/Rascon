@@ -235,7 +235,8 @@ const pl: Dictionary = {
       "Więcej o biurach i przestrzeniach przemysłowych",
       "Więcej o rozbiórkach"
     ]
-  }
+  },
+  "homeSeo": {"title": "RASCON Construction | Generalny wykonawca sklepów i biur", "description": "Budujemy i przebudowujemy sklepy, biura i przestrzenie przemysłowe w całych Czechach. Realizujemy całe inwestycje lub poszczególne etapy."}
 };
 
 export default pl;

@@ -235,7 +235,8 @@ const hu: Dictionary = {
       "Bővebben az irodákról és ipari terekről",
       "Bővebben a bontásról"
     ]
-  }
+  },
+  "homeSeo": {"title": "RASCON Construction | Generálkivitelező üzletekhez és irodákhoz", "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk."}
 };
 
 export default hu;

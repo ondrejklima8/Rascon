@@ -75,9 +75,7 @@ translations:
         answer: "Záleží na dispozici a na tom, které rozvody jsou společné. Při prohlídce domluvíme, co můžeme oddělit a kdy bude nutné provoz omezit."
     next: { question: "Chystáte i novou prodejnu?", label: "Retail" }
     contact: { title: "Co se u vás mění?", text: "Napište nám, kde máte provozovnu, co potřebujete upravit a odkdy chcete prostor používat." }
-    seo:
-      title: "Kanceláře, šatny a zázemí v provozech | RASCON Construction"
-      description: "Nové kanceláře, jejich rozšíření i přestavba pro menší tým. V průmyslových provozech rekonstruujeme šatny, sociální zařízení a zázemí zaměstnanců."
+    seo: { title: "Rekonstrukce kanceláří a průmyslových prostor | RASCON", description: "Při plánování kanceláří s vámi projdeme dispozici, akustiku i umístění zásuvek. V průmyslových provozech upravíme také šatny a sociální zázemí." }
   en:
     title: "Offices and industrial premises"
     heading: ["From the first partition", "to the last plant."]
@@ -124,9 +122,7 @@ translations:
         answer: "It depends on the layout and which services are shared. During the site visit we agree on what can be separated and when operations will need to be limited."
     next: { question: "Planning a new store as well?", label: "Retail" }
     contact: { title: "What is changing for you?", text: "Tell us where your premises are, what needs to change and from when you want to use the space." }
-    seo:
-      title: "Offices, changing rooms and staff facilities | RASCON Construction"
-      description: "New offices, office expansions and refits for a smaller team. On industrial sites we refurbish changing rooms, washrooms and staff facilities."
+    seo: { title: "Office refurbishment and industrial premises | RASCON", description: "When planning offices, we go through the layout, acoustics and socket positions with you. On industrial sites we also refurbish changing rooms and staff facilities." }
   de:
     title: "Büros und Industrieräume"
     heading: ["Von der ersten Trennwand", "bis zur letzten Pflanze."]
@@ -173,9 +169,7 @@ translations:
         answer: "Das hängt vom Grundriss ab und davon, welche Leitungen gemeinsam genutzt werden. Bei der Begehung vereinbaren wir, was sich abtrennen lässt und wann der Betrieb eingeschränkt werden muss."
     next: { question: "Planen Sie auch ein neues Geschäft?", label: "Ladenbau" }
     contact: { title: "Was ändert sich bei Ihnen?", text: "Schreiben Sie uns, wo sich Ihr Betrieb befindet, was angepasst werden soll und ab wann Sie die Räume nutzen möchten." }
-    seo:
-      title: "Büros, Umkleiden und Sozialräume | RASCON Construction"
-      description: "Neue Büros, Erweiterungen und Umbauten für kleinere Teams. In Industriebetrieben sanieren wir Umkleiden, Sanitärräume und Sozialbereiche."
+    seo: { title: "Büroumbau und Sanierung von Industrieräumen | RASCON", description: "Bei der Büroplanung gehen wir mit Ihnen Grundriss, Akustik und die Lage der Steckdosen durch. In Industriebetrieben sanieren wir auch Umkleiden und Sozialräume." }
   hu:
     title: "Irodák és ipari terek"
     heading: ["Az első válaszfaltól", "az utolsó virágig."]
@@ -222,9 +216,7 @@ translations:
         answer: "Ez az alaprajztól és attól függ, mely vezetékek közösek. A bejáráskor megbeszéljük, mit tudunk leválasztani, és mikor kell korlátozni a működést."
     next: { question: "Új üzletet is terveznek?", label: "Üzletépítés" }
     contact: { title: "Mi változik Önöknél?", text: "Írja meg, hol van a telephelye, mit kell átalakítani, és mikortól szeretné használni a teret." }
-    seo:
-      title: "Irodák, öltözők és dolgozói helyiségek | RASCON Construction"
-      description: "Új irodák, irodabővítés és átalakítás kisebb csapat számára. Ipari üzemekben öltözőket, vizesblokkokat és dolgozói helyiségeket újítunk fel."
+    seo: { title: "Irodafelújítás és ipari terek átalakítása | RASCON", description: "Az iroda tervezésekor átnézzük Önnel az elrendezést, az akusztikát és a konnektorok helyét. Ipari üzemekben öltözőket és szociális helyiségeket is felújítunk." }
   pl:
     title: "Biura i przestrzenie przemysłowe"
     heading: ["Od pierwszej ścianki", "po ostatni kwiat."]
@@ -271,9 +263,7 @@ translations:
         answer: "To zależy od układu pomieszczeń i od tego, które instalacje są wspólne. Podczas wizji lokalnej ustalimy, co da się oddzielić i kiedy trzeba będzie ograniczyć pracę."
     next: { question: "Planujecie też nowy sklep?", label: "Sklepy" }
     contact: { title: "Co się u Was zmienia?", text: "Napiszcie nam, gdzie jest Wasz zakład, co trzeba zmienić i od kiedy chcecie korzystać z pomieszczeń." }
-    seo:
-      title: "Biura, szatnie i zaplecze pracowników | RASCON Construction"
-      description: "Nowe biura, ich rozbudowa i przebudowa dla mniejszego zespołu. W zakładach przemysłowych remontujemy szatnie, węzły sanitarne i zaplecze pracowników."
+    seo: { title: "Remonty biur i przestrzeni przemysłowych | RASCON", description: "Planując biuro, omawiamy z Wami układ, akustykę i rozmieszczenie gniazdek. W zakładach przemysłowych remontujemy też szatnie i zaplecze socjalne." }
   sv:
     title: "Kontor och industrilokaler"
     heading: ["Från första väggen", "till sista blomman."]
@@ -320,6 +310,4 @@ translations:
         answer: "Det beror på planlösningen och vilka installationer som är gemensamma. Vid besiktningen kommer vi överens om vad som kan avskiljas och när verksamheten behöver begränsas."
     next: { question: "Planerar ni även en ny butik?", label: "Butiker" }
     contact: { title: "Vad förändras hos er?", text: "Berätta var er verksamhet finns, vad som behöver ändras och från när ni vill använda lokalen." }
-    seo:
-      title: "Kontor, omklädningsrum och personalutrymmen | RASCON Construction"
-      description: "Nya kontor, utbyggnader och ombyggnader för mindre team. I industrilokaler renoverar vi omklädningsrum, sanitetsutrymmen och personalutrymmen."
+    seo: { title: "Kontorsrenovering och industrilokaler | RASCON", description: "När vi planerar kontor går vi igenom planlösning, akustik och placering av eluttag med er. I industrilokaler renoverar vi även omklädningsrum och personalutrymmen." }

@@ -235,7 +235,8 @@ const en: Dictionary = {
       "More about offices and industrial premises",
       "More about demolition"
     ]
-  }
+  },
+  "homeSeo": {"title": "RASCON Construction | General contractor for retail stores and offices", "description": "We build and refit retail stores, offices and industrial premises across the Czech Republic. We handle the whole project or individual stages."}
 };
 
 export default en;

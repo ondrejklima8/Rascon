@@ -87,9 +87,7 @@ translations:
         answer: "K první schůzce stačí místo, přibližná plocha, rozsah prací a termín předání. Rádi se spojíme s vaším architektem. Projektovou dokumentaci pro vás mohou připravit také naši partneři."
     next: { question: "Končí vám nájemní smlouva?", label: "Demolice a Shell & Core" }
     contact: { title: "Kdy otevíráte?", text: "Napište nám, kde prodejna bude, jak je velká a kdy potřebujete začít navážet zboží." }
-    seo:
-      title: "Výstavba a přestavba prodejen | RASCON Construction"
-      description: "Přestavby a fit-out prodejen na klíč, i za provozu obchodního centra. Předáme vám hotovou prodejnu včetně vybavení v termínu, kdy potřebujete navážet zboží."
+    seo: { title: "Výstavba a rekonstrukce prodejen | RASCON", description: "Plánujete otevření prodejny nebo přestavbu za provozu obchodního centra? Práce naplánujeme tak, abyste mohli včas začít navážet zboží." }
   en:
     title: "Retail"
     heading: ["From strip-out", "to opening."]
@@ -130,9 +128,7 @@ translations:
         answer: "For a first meeting, the location, approximate floor area, scope of work and handover date are enough. We are happy to work with your architect, and our partners can also prepare the design documents for you."
     next: { question: "Is your lease coming to an end?", label: "Demolition and shell & core" }
     contact: { title: "When are you opening?", text: "Tell us where the store will be, how big it is and when you need to start bringing in stock." }
-    seo:
-      title: "Retail store construction and refits | RASCON Construction"
-      description: "Turnkey store fit-outs and refits, including while the shopping centre stays open. We hand over a finished, fitted store by the date you need to bring in stock."
+    seo: { title: "Retail store construction and fit-out | RASCON", description: "Planning a store opening or a refit while the shopping centre stays open? We plan the work so you can start bringing in stock on time." }
   de:
     title: "Ladenbau"
     heading: ["Vom Rückbau", "bis zur Eröffnung."]
@@ -173,9 +169,7 @@ translations:
         answer: "Für das erste Gespräch genügen Standort, ungefähre Fläche, Umfang der Arbeiten und Übergabetermin. Gern stimmen wir uns mit Ihrem Architekten ab. Die Planung können auch unsere Partner für Sie erstellen."
     next: { question: "Läuft Ihr Mietvertrag aus?", label: "Rückbau und Shell & Core" }
     contact: { title: "Wann eröffnen Sie?", text: "Schreiben Sie uns, wo das Geschäft sein wird, wie groß es ist und ab wann Sie Ware anliefern möchten." }
-    seo:
-      title: "Ladenbau und Umbau von Geschäften | RASCON Construction"
-      description: "Schlüsselfertiger Ladenbau und Umbau, auch bei laufendem Betrieb des Einkaufszentrums. Wir übergeben ein fertig eingerichtetes Geschäft zu dem Termin, an dem Sie Ware anliefern."
+    seo: { title: "Ladenbau und Umbau von Geschäften | RASCON", description: "Sie planen eine Neueröffnung oder einen Umbau bei laufendem Betrieb des Einkaufszentrums? Wir planen die Arbeiten so, dass Sie rechtzeitig Ware anliefern können." }
   hu:
     title: "Üzletépítés"
     heading: ["A bontástól", "a nyitásig."]
@@ -216,9 +210,7 @@ translations:
         answer: "Az első találkozóhoz elég a helyszín, a hozzávetőleges alapterület, a munkák köre és az átadás időpontja. Szívesen egyeztetünk az építészével, a tervdokumentációt partnereink is elkészíthetik."
     next: { question: "Lejár a bérleti szerződése?", label: "Bontás és Shell & Core" }
     contact: { title: "Mikor nyitnak?", text: "Írja meg, hol lesz az üzlet, mekkora, és mikortól kell beszállítani az árut." }
-    seo:
-      title: "Üzletek építése és átépítése | RASCON Construction"
-      description: "Kulcsrakész üzletépítés és átépítés, akár a bevásárlóközpont nyitvatartása alatt is. Berendezett, kész üzletet adunk át, mire az árut be kell szállítani."
+    seo: { title: "Üzletépítés és üzletfelújítás | RASCON", description: "Üzletnyitást vagy átépítést tervez a bevásárlóközpont nyitvatartása alatt? Úgy ütemezzük a munkát, hogy időben megkezdhesse az áru beszállítását." }
   pl:
     title: "Sklepy"
     heading: ["Od wyburzenia", "do otwarcia."]
@@ -259,9 +251,7 @@ translations:
         answer: "Na pierwsze spotkanie wystarczy lokalizacja, przybliżona powierzchnia, zakres prac i termin przekazania. Chętnie skontaktujemy się z Waszym architektem. Dokumentację projektową mogą przygotować także nasi partnerzy."
     next: { question: "Kończy się Wam umowa najmu?", label: "Rozbiórki i Shell & Core" }
     contact: { title: "Kiedy otwieracie?", text: "Napiszcie nam, gdzie będzie sklep, jaką ma powierzchnię i od kiedy musicie przyjmować towar." }
-    seo:
-      title: "Budowa i przebudowa sklepów | RASCON Construction"
-      description: "Budowa i przebudowa sklepów pod klucz, także w czynnym centrum handlowym. Przekażemy gotowy, wyposażony sklep na dzień, w którym musicie przyjąć towar."
+    seo: { title: "Budowa i przebudowa sklepów | RASCON", description: "Planujecie otwarcie sklepu albo przebudowę w czynnym centrum handlowym? Zaplanujemy prace tak, abyście mogli na czas zacząć przyjmować towar." }
   sv:
     title: "Butiker"
     heading: ["Från rivning", "till öppning."]
@@ -302,6 +292,4 @@ translations:
         answer: "Till ett första möte räcker plats, ungefärlig yta, arbetets omfattning och datum för överlämning. Vi samarbetar gärna med er arkitekt, och våra partner kan också ta fram projekthandlingarna."
     next: { question: "Går ert hyresavtal ut?", label: "Rivning och shell & core" }
     contact: { title: "När öppnar ni?", text: "Berätta var butiken ska ligga, hur stor den är och när ni behöver börja ta emot varor." }
-    seo:
-      title: "Butiksbyggen och ombyggnader | RASCON Construction"
-      description: "Butiksinredning och ombyggnader med totalansvar, även medan köpcentret är öppet. Vi lämnar över en färdig, inredd butik till dagen då ni ska ta emot varor."
+    seo: { title: "Butiksbyggen och butiksombyggnad | RASCON", description: "Planerar ni att öppna en butik eller bygga om medan köpcentret är öppet? Vi planerar arbetet så att ni hinner börja ta emot varor i tid." }

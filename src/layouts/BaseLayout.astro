@@ -13,12 +13,14 @@ interface Props {
   alternates: Partial<Record<Locale, string>>;
   /** Obrázek pro sdílení (cesta v public/). */
   image?: string;
+  /** Popis obrázku pro sdílení (co skutečně ukazuje). */
+  imageAlt?: string;
   jsonLd?: object[];
   /** Úvodní animace loga (jen hlavní stránka). */
   intro?: boolean;
   noindex?: boolean;
 }
-const { locale, title, description, alternates, image = 'assets/intersport-teplice.webp', jsonLd = [], intro = false } = Astro.props;
+const { locale, title, description, alternates, image = 'assets/intersport-teplice.webp', imageAlt, jsonLd = [], intro = false } = Astro.props;
 const noindex = Astro.props.noindex || import.meta.env.NOINDEX === 'true' || process.env.NOINDEX === 'true';
 const site = Astro.site;
 const canonical = absolute(page(alternates[locale] ?? ''), site);
@@ -51,6 +53,7 @@ const noscript = `<style>.corner,.foot-cookies{display:none!important}.footer .f
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={absolute(asset(image), site)}>
+  {imageAlt && <meta property="og:image:alt" content={imageAlt}>}
   <meta property="og:locale" content={localeInfo[locale].og}>
   {links.filter(([code]) => code !== locale).map(([code]) => <meta property="og:locale:alternate" content={localeInfo[code].og}>)}
   <meta name="twitter:card" content="summary_large_image">
