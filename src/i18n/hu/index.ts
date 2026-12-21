@@ -67,13 +67,11 @@ const hu: Dictionary = {
       "Új üzletek teljes belső kialakítását és meglévő üzletek átépítését vállaljuk, akár a bevásárlóközpont nyitvatartása alatt is."
     ],
     [
-      "Új irodákat alakítunk ki, a meglévőket kibővítjük vagy kisebb csapat igényeihez igazítjuk.",
-      "Elkészítjük a válaszfalakat, a padlókat, az álmennyezeteket, a műszaki hálózatokat és a világítást – a tárgyalók akusztikájával és hangszigetelésével együtt.",
+      "Új irodákat és ipari üzemekben kiszolgáló helyiségeket építünk – a válaszfalaktól, padlóktól és műszaki hálózatoktól a világításig, az akusztikáig és a tárgyalók hangszigeteléséig.",
       {
-        "text": "Igény szerint az utolsó részletig berendezzük az irodát.",
+        "text": "Igény szerint mindent az utolsó részletig előkészítünk.",
         "emphasis": "Az első válaszfaltól az utolsó virágig."
-      },
-      "Ipari helyiségek, öltözők, mosdók és egyéb kiszolgálóhelyiségek felújítását és átalakítását is vállaljuk."
+      }
     ],
     [
       "Válaszfalakat bontunk, berendezéseket szerelünk le és teljes üzemeket ürítünk ki. A bérleményt a bérbeadó műszaki előírásai szerint állítjuk vissza Shell & Core állapotba. A padlót az előírt szintig bontjuk vissza, a bérlő által kiépített vezetékeket és légtechnikai rendszereket gondosan leszereljük."
@@ -230,9 +228,9 @@ const hu: Dictionary = {
     "office": "IRODA",
     "locker": "ÖLTÖZŐ",
     "more": [
-      "Bővebben az üzletépítésről",
-      "Bővebben az irodákról és ipari terekről",
-      "Bővebben a bontásról"
+      "Bővebben a szolgáltatásról",
+      "Bővebben a szolgáltatásról",
+      "Bővebben a szolgáltatásról"
     ]
   },
   "homeSeo": {"title": "RASCON Construction | Generálkivitelező üzletekhez és irodákhoz", "description": "Üzleteket, irodákat és ipari tereket építünk és alakítunk át Csehország egész területén. A teljes kivitelezést vagy egyes szakaszokat is vállaljuk."}

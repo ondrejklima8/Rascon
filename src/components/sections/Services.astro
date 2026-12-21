@@ -41,19 +41,19 @@ const links = [0, 1, 2].map((i) => {
       <div class="trade active">
         <h3><button type="button" aria-expanded="true" aria-controls="info-0" id="service-0"><span>{t.services[0]}</span><i aria-hidden="true"></i></button></h3>
         <div class="answer" id="info-0" aria-labelledby="service-0" role="region">
-          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[0]} /></div>{links[0] && <p class="service-more"><a href={links[0].href} data-hrefs={links[0].hrefs}>{t.servicePage.more[0]}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></p>}</div>
+          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[0]} /></div>{links[0] && <p class="service-more"><a href={links[0].href} data-hrefs={links[0].hrefs} aria-label={`${t.servicePage.more[0]}: ${t.services[0]}`}>{t.servicePage.more[0]}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></p>}</div>
         </div>
       </div>
       <div class="trade">
         <h3><button type="button" aria-expanded="false" aria-controls="info-1" id="service-1"><span>{t.services[1]}</span><i aria-hidden="true"></i></button></h3>
         <div class="answer" id="info-1" aria-labelledby="service-1" role="region">
-          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[1]} /></div>{links[1] && <p class="service-more"><a href={links[1].href} data-hrefs={links[1].hrefs}>{t.servicePage.more[1]}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></p>}</div>
+          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[1]} /></div>{links[1] && <p class="service-more"><a href={links[1].href} data-hrefs={links[1].hrefs} aria-label={`${t.servicePage.more[1]}: ${t.services[1]}`}>{t.servicePage.more[1]}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></p>}</div>
         </div>
       </div>
       <div class="trade">
         <h3><button type="button" aria-expanded="false" aria-controls="info-2" id="service-2"><span>{t.services[2]}</span><i aria-hidden="true"></i></button></h3>
         <div class="answer" id="info-2" aria-labelledby="service-2" role="region">
-          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[2]} /></div>{links[2] && <p class="service-more"><a href={links[2].href} data-hrefs={links[2].hrefs}>{t.servicePage.more[2]}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></p>}</div>
+          <div><div class="art-slot"></div><div class="answer-copy"><AnswerCopy lines={t.answers[2]} /></div>{links[2] && <p class="service-more"><a href={links[2].href} data-hrefs={links[2].hrefs} aria-label={`${t.servicePage.more[2]}: ${t.services[2]}`}>{t.servicePage.more[2]}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></p>}</div>
         </div>
       </div>
     </div>

@@ -67,13 +67,11 @@ const pl: Dictionary = {
       "Kompleksowo wykańczamy nowe sklepy i przebudowujemy istniejące, również podczas normalnej pracy centrum handlowego."
     ],
     [
-      "Tworzymy nowe biura, powiększamy dotychczasowe lub dostosowujemy je do potrzeb mniejszego zespołu.",
-      "Zajmujemy się ściankami działowymi, podłogami, sufitami podwieszanymi, instalacjami i oświetleniem – łącznie z akustyką i wyciszeniem sal konferencyjnych.",
+      "Budujemy nowe biura i zaplecza w zakładach przemysłowych – od ścianek działowych, podłóg i instalacji po oświetlenie, akustykę i wyciszenie sal konferencyjnych.",
       {
-        "text": "Na życzenie przygotujemy biuro w najdrobniejszych szczegółach.",
+        "text": "Zgodnie z założeniami przygotujemy wszystko w najdrobniejszych szczegółach.",
         "emphasis": "Od pierwszej ścianki po ostatni kwiat."
-      },
-      "Remontujemy i przebudowujemy również pomieszczenia przemysłowe, szatnie, sanitariaty i zaplecza pracownicze."
+      }
     ],
     [
       "Wyburzamy ścianki działowe, demontujemy urządzenia i opróżniamy całe obiekty. Przywracamy lokale do stanu Shell & Core zgodnie z wymaganiami technicznymi wynajmującego. Skuwamy podłogi do wymaganej rzędnej i ostrożnie demontujemy instalacje oraz wentylację najemcy."
@@ -230,9 +228,9 @@ const pl: Dictionary = {
     "office": "BIURO",
     "locker": "SZATNIA",
     "more": [
-      "Więcej o sklepach",
-      "Więcej o biurach i przestrzeniach przemysłowych",
-      "Więcej o rozbiórkach"
+      "Więcej o usłudze",
+      "Więcej o usłudze",
+      "Więcej o usłudze"
     ]
   },
   "homeSeo": {"title": "RASCON Construction | Generalny wykonawca sklepów i biur", "description": "Budujemy i przebudowujemy sklepy, biura i przestrzenie przemysłowe w całych Czechach. Realizujemy całe inwestycje lub poszczególne etapy."}
