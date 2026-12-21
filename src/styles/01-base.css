@@ -74,8 +74,12 @@ header::after {content:"";position:absolute;height:1px;left:var(--edge);right:va
 .nav a:hover::after,.nav a[aria-current]::after {transform:scaleX(1)}
 .contact-link {display:flex;gap:1.75em;align-items:center;color:var(--paper);background:var(--ink);padding:.87em 1.28em;line-height:1.3;transition:background .25s,color .25s}
 .contact-link .arrow {width:1.23em;height:1.23em}
-.contact-link:hover {background:var(--blue);color:var(--ink)}
-.contact-link:hover .arrow {translate:2px -2px}
+/* Jen pro myš: na iPhonu by po klepnutí zůstal „hover“ (modrý obdélník) viset. */
+@media (hover:hover){
+ .contact-link:hover {background:var(--blue);color:var(--ink)}
+ .contact-link:hover .arrow {translate:2px -2px}
+}
+.contact-link {-webkit-tap-highlight-color:transparent}
 .mobile-toggle {display:none}
 
 /* The heading keeps the same two baselines for all four values. */
