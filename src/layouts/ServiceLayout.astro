@@ -71,7 +71,6 @@ const process = accent(c.process ?? ui.process);
 <article class="svc" id={id} data-animation={data.animation} data-times={data.times ? JSON.stringify(data.times) : undefined}>
   <section class="svc-hero pad">
     <div class="svc-intro">
-      <div class="small svc-label">{ui.label}<i></i>{c.title}</div>
       <h1>{heading[0]}{heading[1] && <><br><span>{heading[1]}</span></>}</h1>
       {c.lead && <p class="svc-lead">{c.lead}</p>}
       {c.intro && <p>{c.intro}</p>}
