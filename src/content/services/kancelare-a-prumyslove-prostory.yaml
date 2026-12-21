@@ -18,7 +18,7 @@ next: retail
 translations:
   cs:
     title: "Kanceláře a průmyslové prostory"
-    heading: ["Od první příčky", "po poslední květinu."]
+    heading: ["Kanceláře a zázemí", "pro vaši firmu."]
     lead: "Vybudujeme vám nové kanceláře, upravíme ty stávající i zázemí v průmyslových provozech."
     intro: "Ať jde o kanceláře na klíč, šatny nebo sociální zařízení, zajistíme všechny profese pod jednou střechou."
     heroAlt: "Řez pracovištěm s kanceláří, kuchyňkou a šatnou ve výrobní hale"
@@ -58,7 +58,7 @@ translations:
     seo: { title: "Rekonstrukce kanceláří a průmyslových prostor | RASCON", description: "Při plánování kanceláří s vámi projdeme dispozici, akustiku i umístění zásuvek. V průmyslových provozech upravíme také šatny a sociální zázemí." }
   en:
     title: "Offices and industrial premises"
-    heading: ["From the first partition", "to the last plant."]
+    heading: ["Offices and facilities", "for your company."]
     lead: "We build new offices for you and upgrade existing ones, as well as staff facilities on industrial sites."
     intro: "Whether it is turnkey offices, changing rooms or washrooms, we handle all trades under one roof."
     heroAlt: "Section through a workplace with an office, kitchenette and changing room inside a production hall"
@@ -98,7 +98,7 @@ translations:
     seo: { title: "Office refurbishment and industrial premises | RASCON", description: "When planning offices, we go through the layout, acoustics and socket positions with you. On industrial sites we also refurbish changing rooms and staff facilities." }
   de:
     title: "Büros und Industrieräume"
-    heading: ["Von der ersten Trennwand", "bis zur letzten Pflanze."]
+    heading: ["Büros und Sozialräume", "für Ihr Unternehmen."]
     lead: "Wir bauen neue Büros für Sie und modernisieren bestehende Büros sowie Sozialräume in Industriebetrieben."
     intro: "Ob schlüsselfertige Büros, Umkleiden oder Sanitärräume – wir übernehmen alle Gewerke aus einer Hand."
     heroAlt: "Schnitt durch einen Arbeitsbereich mit Büro, Teeküche und Umkleide in einer Produktionshalle"
@@ -138,7 +138,7 @@ translations:
     seo: { title: "Büroumbau und Sanierung von Industrieräumen | RASCON", description: "Bei der Büroplanung gehen wir mit Ihnen Grundriss, Akustik und die Lage der Steckdosen durch. In Industriebetrieben sanieren wir auch Umkleiden und Sozialräume." }
   hu:
     title: "Irodák és ipari terek"
-    heading: ["Az első válaszfaltól", "az utolsó virágig."]
+    heading: ["Irodák és kiszolgáló terek", "az Ön cége számára."]
     lead: "Új irodát építünk Önnek, felújítjuk a meglévőt, valamint az ipari üzemek kiszolgáló helyiségeit is."
     intro: "Legyen szó kulcsrakész irodáról, öltözőről vagy vizesblokkról, minden szakágat egy kézben tartunk."
     heroAlt: "Metszet egy gyártócsarnokban kialakított irodáról, teakonyháról és öltözőről"
@@ -178,7 +178,7 @@ translations:
     seo: { title: "Irodafelújítás és ipari terek átalakítása | RASCON", description: "Az iroda tervezésekor átnézzük Önnel az elrendezést, az akusztikát és a konnektorok helyét. Ipari üzemekben öltözőket és szociális helyiségeket is felújítunk." }
   pl:
     title: "Biura i przestrzenie przemysłowe"
-    heading: ["Od pierwszej ścianki", "po ostatni kwiat."]
+    heading: ["Biura i zaplecze", "dla Państwa firmy."]
     lead: "Zbudujemy dla Państwa nowe biura, odnowimy istniejące, a także zaplecze w zakładach przemysłowych."
     intro: "Niezależnie od tego, czy chodzi o biura pod klucz, szatnie czy węzły sanitarne, zapewniamy wszystkie branże w jednym miejscu."
     heroAlt: "Przekrój stanowiska pracy z biurem, aneksem kuchennym i szatnią w hali produkcyjnej"
@@ -218,7 +218,7 @@ translations:
     seo: { title: "Remonty biur i przestrzeni przemysłowych | RASCON", description: "Planując biuro, omawiamy z Wami układ, akustykę i rozmieszczenie gniazdek. W zakładach przemysłowych remontujemy też szatnie i zaplecze socjalne." }
   sv:
     title: "Kontor och industrilokaler"
-    heading: ["Från första väggen", "till sista blomman."]
+    heading: ["Kontor och personalutrymmen", "för ert företag."]
     lead: "Vi bygger nya kontor åt er, bygger om befintliga och rustar upp personalutrymmen i industrilokaler."
     intro: "Oavsett om det gäller nyckelfärdiga kontor, omklädningsrum eller sanitetsutrymmen samordnar vi alla yrkesgrupper under ett tak."
     heroAlt: "Sektion genom en arbetsplats med kontor, pentry och omklädningsrum i en produktionshall"
