@@ -18,6 +18,7 @@ function setup() {
   const buttons = $$('.svc-steps button', board);
   const panels = $$('.svc-explain > div', board);
   const drawing = $('.svc-drawing', board);
+  const accButtons = $$('.svc-acc button', board);
   const instant = () => !motionPreference.autoplay || motionPreference.gentle;
   const model = kind === 'office'
     ? officeDrawing($('canvas', drawing), motionPreference)
@@ -36,6 +37,7 @@ function setup() {
     cancelAnimationFrame(frame);
     current = k;
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
+    accButtons.forEach((b, j) => b.setAttribute('aria-expanded', String(j === k)));
     panels.forEach((p, j) => { p.hidden = j !== k; });
     page.dataset.phase = String(k + 1);
     const start = t;
@@ -63,6 +65,27 @@ function setup() {
       const n = (next + 6) % 6;
       buttons[n].focus();
       choose(n);
+    });
+  });
+  // Mobilní rozbalovací seznam kroků (Demolice): otevře krok, přepne výkres, druhé klepnutí krok zavře.
+  accButtons.forEach((button, k) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-expanded') === 'true') { button.setAttribute('aria-expanded', 'false'); return; }
+      // Krok otevřený nad tímto se zavře, takže tlačítko po animaci poskočí nahoru o jeho výšku.
+      const open = accButtons.findIndex((b) => b.getAttribute('aria-expanded') === 'true');
+      const shift = open > -1 && open < k ? $$('.svc-acc-panel', board)[open].getBoundingClientRect().height : 0;
+      choose(k);
+      // Otevřený krok má být vidět pod výkresem, který drží nahoře.
+      const sticky = $('.svc-blueprint', board).getBoundingClientRect();
+      const top = button.getBoundingClientRect().top - shift;
+      const delta = top - sticky.bottom - 4;
+      if (delta < 0 || top > innerHeight - 160) window.scrollBy({ top: delta, behavior: instant() ? 'instant' : 'smooth' });
+    });
+    button.addEventListener('keydown', (e) => {
+      const next = { ArrowDown: k + 1, ArrowUp: k - 1, Home: 0, End: 5 }[e.key];
+      if (next == null) return;
+      e.preventDefault();
+      accButtons[(next + 6) % 6].focus();
     });
   });
   drawing.addEventListener('click', () => choose((current + 1) % 6));

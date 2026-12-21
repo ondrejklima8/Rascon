@@ -96,7 +96,7 @@ const process = accent(c.process ?? ui.process);
     <section class="svc-process pad" id="postup" aria-labelledby="postup-nadpis">
       <div class="small svc-label">{ui.process}</div>
       <h2 id="postup-nadpis">{process.text}<span>{process.end}</span></h2>
-      <div class="svc-board">
+      <div class={data.animation === 'demolition' ? 'svc-board has-acc' : 'svc-board'}>
         <div class="svc-blueprint">
           <button type="button" class="svc-drawing" aria-label={ui.next} title={ui.nextShort}><ServiceSketch animation={data.animation} /></button>
           <small>{ui.drawing}</small>
@@ -111,6 +111,17 @@ const process = accent(c.process ?? ui.process);
             <div id={`faze-${k + 1}`} hidden={k !== 0}><h3>{phase.title}</h3>{phase.text && <p>{phase.text}</p>}</div>
           ))}
         </div>
+        {data.animation === 'demolition' && (
+          /* Mobil (do 768 px): kroky jako rozbalovací seznam, stejně jako „Co děláme“ na hlavní stránce. */
+          <div class="svc-acc">
+            {phases.map((phase, k) => (
+              <div class="svc-acc-item">
+                <h3><button type="button" id={`krok-${k + 1}`} aria-expanded={k === 0 ? 'true' : 'false'} aria-controls={`krok-${k + 1}-text`}><b>{String(k + 1).padStart(2, '0')}</b><span>{phase.title}</span><i aria-hidden="true"></i></button></h3>
+                <div class="svc-acc-panel" id={`krok-${k + 1}-text`} role="region" aria-labelledby={`krok-${k + 1}`}><div>{phase.text && <p>{phase.text}</p>}</div></div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )}
