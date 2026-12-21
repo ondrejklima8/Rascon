@@ -15,14 +15,16 @@ interface Props {
   image?: string;
   /** Popis obrázku pro sdílení (co skutečně ukazuje). */
   imageAlt?: string;
+  imageInfo?: { width: number; height: number; type: string };
   jsonLd?: object[];
   /** Úvodní animace loga (jen hlavní stránka). */
   intro?: boolean;
   noindex?: boolean;
 }
-const { locale, title, description, alternates, image = 'assets/intersport-teplice.webp', imageAlt, jsonLd = [], intro = false } = Astro.props;
+const { locale, title, description, alternates, image = 'assets/intersport-teplice.webp', imageAlt, imageInfo, jsonLd = [], intro = false } = Astro.props;
 const noindex = Astro.props.noindex || import.meta.env.NOINDEX === 'true' || process.env.NOINDEX === 'true';
 const site = Astro.site;
+const imageUrl = absolute(asset(image), site);
 const canonical = absolute(page(alternates[locale] ?? ''), site);
 const links = Object.entries(alternates) as [Locale, string][];
 const xDefault = alternates[defaultLocale];
@@ -52,11 +54,18 @@ const noscript = `<style>.corner,.foot-cookies{display:none!important}.footer .f
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
-  <meta property="og:image" content={absolute(asset(image), site)}>
+  <meta property="og:image" content={imageUrl}>
+  {imageInfo && <>
+    <meta property="og:image:type" content={imageInfo.type}>
+    <meta property="og:image:width" content={String(imageInfo.width)}>
+    <meta property="og:image:height" content={String(imageInfo.height)}>
+  </>}
   {imageAlt && <meta property="og:image:alt" content={imageAlt}>}
   <meta property="og:locale" content={localeInfo[locale].og}>
   {links.filter(([code]) => code !== locale).map(([code]) => <meta property="og:locale:alternate" content={localeInfo[code].og}>)}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content={imageUrl}>
+  {imageAlt && <meta name="twitter:image:alt" content={imageAlt}>}
   <noscript set:html={noscript} />
   {rememberedHomes && <script is:inline define:vars={{ homes: rememberedHomes }}>try{var u=new URL(location.href),l=localStorage.getItem('rascon-lang');if(l&&l!=='cs'&&homes[l]&&!u.searchParams.has('lang'))location.replace(homes[l]+u.search+u.hash)}catch(e){}</script>}
   {intro && <script is:inline>if(!location.hash&&new URL(location.href).searchParams.get('motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');if(matchMedia('(max-width:720px)').matches)document.documentElement.classList.add('hero-build')}</script>}
