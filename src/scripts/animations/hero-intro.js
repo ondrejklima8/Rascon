@@ -29,13 +29,14 @@ export function heroIntro({ model, svg, narrow, onEnd }) {
   const line = cover && cover.querySelector('.intro-line');
   const stage = document.querySelector('.showcase .stage');
   const startY = scrollY;
-  const delay = root.classList.contains('intro') ? 1.26 : 0; // počká na úvodní logo jako desktop
-  let frame = 0, ended = false, t0 = performance.now(), coverHeight = 0;
+  // Počká na úvodní logo jako desktop; když se skript načetl pozdě (pomalá síť), logo už dohrálo.
+  let delay = root.classList.contains('intro') ? Math.max(0, 1.26 - performance.now() / 1000) : 0;
+  let frame = 0, ended = false, started = false, t0 = performance.now(), coverHeight = 0;
 
   const events = [
     // Posun stránky úvod nepřeruší: doběhne sám, rozvržení se nemění, takže nic neposkočí.
     [window, 'pagehide', end],
-    [document, 'visibilitychange', () => { if (document.hidden) end(); }],
+    [document, 'visibilitychange', () => { if (document.hidden && started) end(); }],
     [document.querySelector('.showcase'), 'pointerdown', settle],
     [cover, 'pointerdown', settle],
   ];
@@ -86,9 +87,10 @@ export function heroIntro({ model, svg, narrow, onEnd }) {
     if (onEnd) onEnd();
   }
 
-  // Pozdě načtený skript, skrytá karta nebo už posunutá stránka: rovnou konečný stav.
-  if (!cover || !line || !stage || !narrow.matches || !motionPreference.autoplay || document.hidden
-      || startY > 2 || performance.now() > 3000
+  // Už posunutá stránka nebo hodně pozdě načtený skript: rovnou konečný stav.
+  // Na telefonu s pomalejší sítí se skript běžně načte až po 3 s, proto limit 10 s (iPhone, 2026-12-21).
+  if (!cover || !line || !stage || !narrow.matches || !motionPreference.autoplay
+      || startY > 2 || performance.now() > 10000
       // Telefon na šířku: výkres by se hrál až pod okrajem obrazovky.
       || hero.getBoundingClientRect().bottom > innerHeight - 120) { end(); return; }
 
@@ -126,5 +128,16 @@ export function heroIntro({ model, svg, narrow, onEnd }) {
     frame = requestAnimationFrame(step);
   }
   model.paint(0);
-  frame = requestAnimationFrame(step);
+  // Stránka otevřená na pozadí (např. odkaz z aplikace): stavba začne, až bude karta vidět.
+  function start() {
+    if (ended || started || document.hidden) return;
+    // CSS pojistka (14-mobile-intro.css) po 16 s schová kryt, pak už stavbu nehrát.
+    if (scrollY > 2 || performance.now() > 14000) { end(); return; }
+    started = true;
+    document.removeEventListener('visibilitychange', start);
+    t0 = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+  if (document.hidden) { delay = 0; document.addEventListener('visibilitychange', start); }
+  else start();
 }
